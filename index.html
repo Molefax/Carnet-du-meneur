@@ -188,7 +188,7 @@ const R0=[
 ['enfant','Enfant Sauvage','a','Devient loup si son modèle meurt.'],
 ['servante','Servante Dévouée','a','Peut prendre la carte d’un joueur éliminé par le vote.'],
 ['flute','Joueur de Flûte','s','Charme 2 joueurs par nuit. Gagne si tous les survivants sont charmés.'],
-['ange','Ange','s','Gagne s’il est éliminé au premier vote.'],
+['ange','Ange','s','Gagne s’il est éliminé au premier tour (vote, loups ou poison). Ensuite, simple villageois.'],
 ['sectaire','Abominable Sectaire','s','Gagne quand le groupe opposé au sien a disparu.']];
 // cartes Événement de Nouvelle Lune : id, nom, type (p permanent, i immédiat, d différé), effet
 const EV=[
@@ -259,7 +259,8 @@ const P=id=>S.players.find(p=>p.id===id),nm=id=>P(id)?.name||'?';
 const live=()=>S.players.filter(p=>!p.dead);
 const wolfCard=r=>role(r)?.camp==='l';
 const isWolf=p=>wolfCard(p.role)||p.turned||(p.role==='chienloup'&&p.choice==='loup');
-const camp=p=>isWolf(p)?'l':role(p.role)?.camp;
+// passé le premier tour, l'Ange devient simple villageois
+const camp=p=>isWolf(p)?'l':p.role==='ange'&&S.n>1?'v':role(p.role)?.camp;
 const log=t=>S.log.push({w:S.n?(S.phase==='nuit'||S.reveil?'Nuit ':'Jour ')+S.n:'Début',t});
 const mut=f=>{H.push(JSON.stringify(S));if(H.length>60)H.shift();f();trier();save();draw()};
 const held=r=>S.players.filter(p=>p.role===r);
@@ -384,7 +385,7 @@ const reponse=()=>!trioOk()?'':flair().map(P).some(sent)?'oui':known()?'non':S.a
 const trier=()=>S.q.sort((a,b)=>rang(a.t)-rang(b.t));
 const lever=d=>{S.reveil=true;d.forEach(x=>kill(x.id,x.c));if(S.capW&&!S.cap)S.q.push({t:'cap',id:S.capW});if(S.tambW&&!S.tamb)S.q.push({t:'tamb',id:S.tambW});S.capW=S.tambW=null;S.reveil=false;evs().forEach((x,i)=>{if(x.s===S.n&&!x.off)S.q.push({t:'carte',i})});trier()};
 const rang=k=>({cap:1,tamb:2,carte:3})[k]||0;
-function kill(id,c){const p=P(id);if(p.dead)return;p.dead=c;S.dern=id;S.prem=S.prem||id;p.nuit=S.n;p.quand=(S.phase==='nuit'||S.reveil?'Nuit ':'Jour ')+S.n;log(p.name+(p.role?' ('+rn(p.role)+')':'')+' est éliminé : '+Maj(c)+'.');
+function kill(id,c){const p=P(id);if(p.dead)return;p.dead=c;if(p.role==='ange'&&!p.pris&&!p.turned&&S.n===1&&['vote','loups','poison'].includes(c))S.win='L’Ange';S.dern=id;S.prem=S.prem||id;p.nuit=S.n;p.quand=(S.phase==='nuit'||S.reveil?'Nuit ':'Jour ')+S.n;log(p.name+(p.role?' ('+rn(p.role)+')':'')+' est éliminé : '+Maj(c)+'.');
   if(p.role){if(!p.pris)after(p)}else S.q.push({t:'role',id});
   if(p.role==='loup'&&S.comp.ipl&&!held('ipl').length){if(S.comp.loup)S.q.push({t:'ipl',id});else p.role='ipl'}
   // capitaine mort de jour : son successeur n'est désigné qu'au réveil suivant
@@ -400,7 +401,7 @@ function after(p){
   if(p.role==='artificier'&&ok(p))live().filter(x=>x.bomb).forEach(x=>kill(x.id,'bombe de l’Artificier'))
   if(p.role==='chevalier'&&p.dead==='loups'&&ok(p)){const n=S.players.length,i=S.players.indexOf(p);for(let k=1;k<n;k++){const w=S.players[(i+k)%n];if(!w.dead&&isWolf(w)&&w.nl!==S.n){S.rust=w.id;log(w.name+' est contaminé : il mourra de l’épée rouillée à la fin de la nuit prochaine.');break}}}
   if(pouv(p)==='ancien'&&['vote','poison','Chasseur'].includes(p.dead)&&ok(p)){S.noPow=true;log('L’Ancien est tué par les siens : les villageois perdent leurs pouvoirs.')}}
-const clan=p=>isWolf(p)?'l':camp(p)==='s'?p.role:'v';
+const clan=p=>p.role==='lgb'?'lgb':isWolf(p)?'l':camp(p)==='s'?p.role:'v';
 function winner(){
   if(S.win)return S.win;if(!S.n||S.q.length||!['jour','aube'].includes(S.phase)||(S.phase==='aube'&&S.dawn))return;
   const l=live(),w=l.filter(isWolf);if(!l.length)return'Personne : le village est vide';
@@ -745,7 +746,7 @@ chienloup:'Cette première nuit, tu choisis ton camp pour toute la partie : vill
 enfant:'Cette première nuit, tu choisis un modèle. Tu es villageois tant qu’il est en vie. S’il meurt, tu deviens loup.',
 servante:'Quand le village élimine un joueur, tu peux te montrer avant que sa carte soit retournée et prendre son rôle.',
 flute:'Chaque nuit, tu charmes deux joueurs. Tu gagnes seul si tous les survivants sont charmés.',
-ange:'Tu gagnes si tu es éliminé au tout premier vote du village. Sinon, tu deviens un simple villageois.',
+ange:'Tu gagnes tout de suite si tu es éliminé dès le premier tour, par le vote, les loups ou le poison. Sinon, tu deviens simple villageois.',
 sectaire:'Le village est divisé en deux groupes. Tu gagnes si tous ceux du groupe opposé au tien sont éliminés.'};
 const aideOk=()=>['pret','roles','nuit0','election','nuit'].includes(S.phase);
 const aideListe=()=>{$('dlg').className='evs';$('dlg').innerHTML=`<div class="row"><h2 class="g">Quelle carte ?</h2>${btn('close','Fermer','','ghost')}</div><p class="dim">Touche sa carte : l’explication s’affiche en grand pour lui.</p><div class="grid duo2">${present().map(x=>btn('aide1',esc(x.nom),x.id)).join('')}</div>`;if(!$('dlg').open)$('dlg').showModal();$('dlg').scrollTop=0};
@@ -817,7 +818,7 @@ let piece='';
 const cites=()=>{const m=carteOn('mefiance');if(m)return(m.who||[]).filter(i=>!P(i).dead);const l=S.acc||[],x=Math.max(0,...l.map(a=>a.n));return x?l.filter(a=>a.n===x).map(a=>a.id):[]};
 const vote=(id=sel)=>{if(!S.voted&&S.acc?.some(x=>x.n))log('Voix : '+S.acc.filter(x=>x.n).sort((a,b)=>b.n-a.n).map(x=>nm(x.id)+' '+x.n).join(', ')+'.');const p=P(id);if(!p.role)p.role=selRole;if(!S.voted)S.votes++;
   if(!p.pris&&p.role==='idiot'&&!p.graced&&ok(p)){p.graced=p.noVote=true;if(S.cap===p.id)S.cap=null;log(p.name+' est l’Idiot du Village : gracié, mais il ne vote plus.')}
-  else{if(!p.pris&&p.role==='ange'&&S.votes===1)S.win='L’Ange';kill(p.id,'vote');S.cond=[...(S.cond||[]),p.id]}
+  else{kill(p.id,'vote');S.cond=[...(S.cond||[]),p.id]}
   S.voted=true;sel=null;selRole='';T.run=0};
 const names=t=>t.split(/[,;\n]/).map(x=>x.trim()).filter(Boolean).forEach(name=>S.players.push({id:S.uid++,name}));
 const garde=()=>{if(S.n&&S.phase!=='fin')ranger()};
