@@ -61,6 +61,7 @@ label{display:block;margin:10px 0}label.row{display:flex}
 .bar{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) 28px;gap:10px;align-items:center;padding:5px 0}.bar i{height:16px;border-radius:4px;background:var(--red)}
 .tui{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.tui button{background:var(--pan);padding:8px;display:block}.tui svg,.tui img{display:block;width:100%;aspect-ratio:5/6;object-fit:cover;border-radius:8px}.tui b{display:block;margin-top:6px;line-height:1.15;font-size:16px;overflow-wrap:anywhere}.tui small{color:var(--dim)}
 dialog.dia{width:100vw;max-width:none;height:100dvh;max-height:none;border-radius:0;background:var(--bg);padding:16px;text-align:center}.dia .im{width:min(78vw,calc(50dvh*.83),420px);margin:0 auto 14px}.dia .im svg,.dia .im img{display:block;width:100%;max-height:54dvh;object-fit:contain;border-radius:14px}.dia .ph{margin:8px auto 18px;font-size:20px}.dia .row{max-width:480px;margin:10px auto}.ge{color:#8fd6b4;font-weight:700}.me{color:#ff827c;font-weight:700}
+.avecph .im{width:min(100%,560px)!important}.avecph .im img{max-height:66dvh!important}.grandph{display:block;max-width:100%;max-height:44dvh;margin:12px auto;border-radius:14px}.gros{background:var(--red)!important;color:#1d0606;font-weight:700;font-size:20px;min-height:60px!important;margin-bottom:10px!important}.aid{width:46px;padding:0;flex:none;border-radius:50%;color:var(--dim)}.mot{font:600 clamp(44px,14vw,72px)/1 "Grenze Gotisch",Georgia,serif!important;overflow-wrap:anywhere}.plein .ge,.plein .me{font-size:20px}
 .fbtn{position:relative;background:var(--hi);border-radius:10px;min-height:46px;display:flex;align-items:center;justify-content:center;margin:0;padding:8px 12px;overflow:hidden;cursor:pointer}.fbtn input{position:absolute;inset:0;opacity:0;height:100%;cursor:pointer}.fbtn:focus-within{outline:3px solid var(--red)}
 .coche{background:var(--pan);border-radius:14px;padding:16px;font-size:20px;gap:14px;cursor:pointer}.coche input{width:30px;min-height:30px;height:30px}
 .rep{font:600 40px/1.05 "Grenze Gotisch",Georgia,serif;margin:0}.pre{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}.pre button{padding:8px 4px}.pre button[aria-pressed=true]{background:var(--bone);color:#0d2224;font-weight:700}
@@ -428,14 +429,21 @@ const face=id=>{const p=photo(id);return p?`<img src="${esc(p)}" alt="Ta carte $
 const mechant=r=>r.camp==='l'||r.camp==='s';
 const present=()=>{const l=roles().filter(r=>S.comp[r.id]);return[...l.filter(r=>!mechant(r)),...l.filter(mechant)]};
 const cote=r=>r.camp==='l'?'Méchant, camp des loups':r.camp==='s'?'Méchant, joue seul':['enfant','chienloup'].includes(r.id)?'Gentil, mais peut devenir méchant':'Gentil';
-let dia=0,pherr='';
-const diapo=i=>{const l=present();dia=(i+l.length)%l.length;const x=l[dia],n=S.comp[x.id];$('dlg').className='dia';$('dlg').innerHTML=`<div class="im">${face(x.id)}</div><h2>${esc(x.nom)}${n>1&&x.k<2?` <span class="dim">x${n}</span>`:''}</h2><p class="${mechant(x)?'me':'ge'}">${cote(x)}</p><p class="ph">${esc(x.d)}</p>
+let dia=0,pherr='',attente=[],phDe='',phDit='';
+// écran « mes cartes en photo » : on prend la photo, puis on touche le rôle qui va avec
+function photosVue(){const l=roles(),fait=l.filter(x=>photo(x.id)),ordre=[...l.filter(x=>S.comp[x.id]),...l.filter(x=>!S.comp[x.id]&&FREQ.has(x.id)),...l.filter(x=>!S.comp[x.id]&&!FREQ.has(x.id))],al=pherr?`<p role="alert" class="res al">${esc(pherr)}</p>`:'';pherr='';
+  if(attente.length)return`<h2>C’est quelle carte ?</h2>${al}<img class="grandph" src="${esc(attente[0])}" alt="Photo à associer">${attente.length>1?`<p class="dim">Encore ${attente.length-1} photo${attente.length>2?'s':''} après celle-ci.</p>`:''}<div class="grid duo2">${ordre.map(x=>btn('phok',esc(x.nom)+(photo(x.id)?'<br><small>remplacer la photo</small>':''),x.id)).join('')}</div><p>${btn('phno','Jeter cette photo','','ghost','style="width:100%"')}</p>`;
+  return`<p>${btn('phret',phDe?'Retour aux rôles':'Retour au menu','','ghost')}</p><h2>Mes cartes en photo</h2><p class="dim">Elles s’affichent quand tu présentes les rôles. Elles restent sur ce téléphone.</p>${al}${phDit?`<p class="res" role="status">${esc(phDit)}</p>`:''}
+  <label class="fbtn gros">Prendre une photo<input id="ph1" type="file" accept="image/*" capture="environment"></label><label class="fbtn">Choisir dans la galerie<input id="ph2" type="file" accept="image/*" multiple></label>
+  <h3>${fait.length} carte${fait.length>1?'s':''} en photo</h3>${fait.length?`<div class="tui">${fait.map(x=>`<button data-a="phvoir" data-v="${esc(x.id)}">${face(x.id)}<b>${esc(x.nom)}</b></button>`).join('')}</div>`:'<p class="dim">Aucune pour l’instant.</p>'}
+  ${S.comp&&cards()?(m=>m.length?`<p class="dim" style="margin-top:18px">Sans photo dans ta compo : ${m.map(x=>esc(x.nom)).join(', ')}.</p>`:'')(l.filter(x=>S.comp[x.id]&&!photo(x.id))):''}`}
+const diapo=i=>{const l=present();dia=(i+l.length)%l.length;const x=l[dia],n=S.comp[x.id];$('dlg').className='dia'+(photo(x.id)?' avecph':'');$('dlg').innerHTML=`<div class="im">${face(x.id)}</div><h2>${esc(x.nom)}${n>1&&x.k<2?` <span class="dim">x${n}</span>`:''}</h2><p class="${mechant(x)?'me':'ge'}">${cote(x)}</p><p class="ph">${esc(x.d)}</p>
 <div class="row">${btn('dia','Précédent',dia-1,'g')}<span class="dim">${dia+1}/${l.length}</span>${btn('dia','Suivant',dia+1,'g')}</div>
-<div class="row"><label class="fbtn g">${photo(x.id)?'Changer la photo':'Photo de ma carte'}<input id="ph" type="file" accept="image/*"></label>${photo(x.id)?btn('phx','Retirer',x.id,'ghost'):''}${btn('close','Fermer','','ghost')}</div>${pherr?`<p role="alert">${esc(pherr)}</p>`:''}`;pherr='';if(!$('dlg').open)$('dlg').showModal();$('dlg').scrollTop=0};
-const tuiles=l=>`<div class="tui">${l.map(x=>`<button data-a="dia" data-v="${present().indexOf(x)}">${face(x.id)}<b>${esc(x.nom)}</b>${S.comp[x.id]>1&&x.k<2?`<small>x${S.comp[x.id]}</small>`:''}</button>`).join('')}</div>`;
+<p>${btn('close','Fermer','','ghost')}</p>`;pherr='';if(!$('dlg').open)$('dlg').showModal();$('dlg').scrollTop=0};
+const tuiles=l=>`<div class="tui">${l.map(x=>`<button data-a="dia" data-v="${present().findIndex(y=>y.id===x.id)}">${face(x.id)}<b>${esc(x.nom)}</b>${S.comp[x.id]>1&&x.k<2?`<small>x${S.comp[x.id]}</small>`:''}</button>`).join('')}</div>`;
 const V={
 pret(){return`<h2>Tout est prêt</h2><p class="dim">${S.players.length} joueurs, ${cards()} cartes.</p><div class="menu">${btn('toRoles','Présenter les rôles<small>Montre aux joueurs les cartes en jeu</small>')}${btn('toNuit0','Commencer la nuit 0','','main')}${btn('retourJ','Modifier les joueurs','','ghost')}</div>`},
-roles(){const l=present();return`<h2>Les rôles en jeu</h2><p>${btn('dia','Présenter un par un',0,'','style="width:100%"')}</p><h3>Gentils</h3>${tuiles(l.filter(r=>!mechant(r)))}<h3>Méchants</h3>${tuiles(l.filter(mechant))}<p class="dim" style="margin-top:22px">Pour afficher ta vraie carte, touche un rôle, puis « Photo de ma carte ». La photo reste sur ce téléphone.</p>`},
+roles(){const l=present();return`<h2>Les rôles en jeu</h2><p>${btn('dia','Présenter un par un',0,'','style="width:100%"')}</p><h3>Gentils</h3>${tuiles(l.filter(r=>!mechant(r)))}<h3>Méchants</h3>${tuiles(l.filter(mechant))}<p style="margin-top:22px">${btn('photos','Mettre mes cartes en photo','jeu','ghost','style="width:100%"')}</p>`},
 joueurs(){const n=S.players.length,k=cards()-(S.comp.voleur?2:0);return`<h2>${n} joueur${n>1?'s':''} sur ${k}</h2><p class="dim">Ta compo est prévue pour ${k} joueurs. Entre-les dans l’ordre des places autour de la table, en tournant vers la gauche.</p>
 <form id="fa" class="row"><input id="na" class="g" placeholder="Prénom, ou plusieurs avec des virgules" autocomplete="off" aria-label="Prénoms"><button class="main">Ajouter</button></form>
 <ul>${S.players.map((p,i)=>`<li class="row"><span class="g">${esc(p.name)}</span>${btn('up','↑',i,'ic ghost',`aria-label="Monter ${esc(p.name)}" ${i?'':'disabled'}`)}${btn('down','↓',i,'ic ghost',`aria-label="Descendre ${esc(p.name)}" ${i<n-1?'':'disabled'}`)}${btn('del','×',i,'ic ghost',`aria-label="Retirer ${esc(p.name)}"`)}</li>`).join('')}</ul>
@@ -604,6 +612,48 @@ const aCarte=(id,l=evOn())=>l.some(x=>x.id===id);
 const NT={s:'Secret, pour toi',a:'À annoncer au village',f:'À faire maintenant',r:'Récap du matin',e:'Juste après l’annonce',c:'Conseil',m:'À ne pas oublier, carte du Tambour'};
 const note=(k,l)=>l.length?`<section class="note n-${k}"><h3>${NT[k]}</h3><ul>${l.map(x=>`<li>${x}</li>`).join('')}</ul></section>`:'';
 const Maj=t=>t?t[0].toUpperCase()+t.slice(1):'',cause=t=>`<span class="cause">${esc(Maj(t))}</span>`;
+// explications montrées en secret à un joueur qui n'a pas compris sa carte
+const AIDE={
+villageois:'Tu n’as pas de pouvoir. Le jour, débats et vote pour éliminer les loups.',
+vv:'Tu n’as pas de pouvoir, mais ta carte montre un villageois des deux côtés : tout le monde sait que tu es gentil.',
+loup:'Chaque nuit, tu te réveilles avec les autres loups pour choisir une victime. Le jour, fais semblant d’être un villageois.',
+gml:'Tu chasses avec les loups. Tant qu’aucun loup n’est mort, tu te réveilles une seconde fois, seul, pour dévorer un autre joueur.',
+ipl:'Tu chasses avec les loups. Une seule fois dans la partie, pendant leur tour, fais-moi signe : la victime devient loup au lieu de mourir.',
+lgb:'Tu chasses avec les loups, mais tu joues pour toi seul. Une nuit sur deux, tu peux éliminer un loup. Tu gagnes si tu es le dernier survivant.',
+mere:'Tu chasses avec les loups. Les nuits 1 et 2, tu te réveilles aussi seule pour retirer son pouvoir à un joueur.',
+voyante:'Chaque nuit, tu désignes un joueur et je te montre sa carte. Aide le village sans te faire repérer par les loups.',
+sorciere:'Tu as deux potions, une seule fois chacune. L’une sauve la victime des loups, l’autre élimine le joueur de ton choix.',
+chasseur:'Quand tu meurs, tu élimines aussitôt un joueur de ton choix.',
+cupidon:'Cette première nuit, tu désignes deux amoureux. Si l’un meurt, l’autre meurt aussi. Tu peux te choisir.',
+fille:'Tu peux entrouvrir les yeux pendant le tour des loups pour les espionner. Ne te fais pas prendre.',
+salvateur:'Chaque nuit, tu protèges un joueur de l’attaque des loups. Tu peux te protéger, mais jamais la même personne deux nuits de suite.',
+ancien:'Tu survis à la première attaque des loups. Mais si le village t’élimine, les villageois perdent leurs pouvoirs.',
+bouc:'S’il y a égalité au vote du village, c’est toi qui meurs. Tu choisis alors qui pourra voter le lendemain.',
+idiot:'Si le village vote contre toi, tu montres ta carte et tu restes en vie. Mais tu ne votes plus.',
+soeurs:'Vous êtes deux sœurs. Vous vous reconnaissez la nuit et vous pouvez vous faire confiance.',
+freres:'Vous êtes trois frères. Vous vous reconnaissez la nuit et vous pouvez vous faire confiance.',
+renard:'La nuit, tu désignes trois joueurs voisins et je te dis s’il y a un loup parmi eux. S’il n’y en a aucun, tu perds ton flair.',
+ours:'Tu ne te réveilles pas. Chaque matin, je grogne si l’un de tes deux voisins est un loup.',
+juge:'Cette première nuit, montre-moi un signe secret. Une fois dans la partie, refais-le le jour pour imposer un second vote.',
+chevalier:'Si les loups te dévorent, le premier loup à ta gauche mourra la nuit suivante.',
+singe:'Une seule nuit, celle de ton choix, tu découvres les cartes d’autant de joueurs que tu veux. Si tu tombes sur un loup, tu meurs.',
+colosse:'Si les loups te dévorent, tu emportes avec toi le loup de ton choix.',
+marionnettiste:'La première fois que les loups t’attaquent, ta marionnette meurt à ta place. Ensuite tu ne parles plus, mais tu votes encore.',
+artificier:'Les nuits 2 et 3, tu poses une bombe chez un joueur. Quand tu meurs, elles explosent et les joueurs piégés meurent aussi.',
+corbeau:'Chaque nuit, tu peux désigner un joueur : il aura deux voix contre lui au prochain vote.',
+pyromane:'Une seule fois dans la partie, la nuit, tu peux incendier un bâtiment.',
+gitane:'La nuit, tu peux désigner un joueur. Le lendemain, il posera une question aux morts.',
+voleur:'Cette première nuit, tu peux échanger ta carte contre l’une des deux cartes posées au centre.',
+comedien:'Trois cartes sont exposées. Chaque nuit, tu en choisis une et tu utilises son pouvoir.',
+chienloup:'Cette première nuit, tu choisis ton camp pour toute la partie : villageois ou loup.',
+enfant:'Cette première nuit, tu choisis un modèle. Tu es villageois tant qu’il est en vie. S’il meurt, tu deviens loup.',
+servante:'Quand le village élimine un joueur, tu peux te montrer avant que sa carte soit retournée et prendre son rôle.',
+flute:'Chaque nuit, tu charmes deux joueurs. Tu gagnes seul si tous les survivants sont charmés.',
+ange:'Tu gagnes si tu es éliminé au tout premier vote du village. Sinon, tu deviens un simple villageois.',
+sectaire:'Le village est divisé en deux groupes. Tu gagnes si tous ceux du groupe opposé au tien sont éliminés.'};
+const aideOk=()=>['pret','roles','nuit0','election','nuit'].includes(S.phase);
+const aideListe=()=>{$('dlg').className='evs';$('dlg').innerHTML=`<div class="row"><h2 class="g">Quelle carte ?</h2>${btn('close','Fermer','','ghost')}</div><p class="dim">Touche sa carte : l’explication s’affiche en grand pour lui.</p><div class="grid duo2">${present().map(x=>btn('aide1',esc(x.nom),x.id)).join('')}</div>`;if(!$('dlg').open)$('dlg').showModal();$('dlg').scrollTop=0};
+const aideMot=id=>{const x=role(id);plein(`<b class="mot">${esc(x.nom)}</b><span class="${mechant(x)?'me':'ge'}">${cote(x).replace('Gentil, mais peut','Tu es gentil, mais tu peux').replace('Méchant,','Tu es méchant,').replace(/^Gentil$/,'Tu es gentil')}</span><span class="ph">${esc(AIDE[id]||x.d||'Demande au meneur.')}</span>`)};
 // ce que le village doit savoir au réveil, en plus des morts
 const grogne=()=>{const o=live().find(p=>p.role==='ours');return o&&ok(o)?(isWolf(o)||isWolf(near(o.id,-1))||isWolf(near(o.id,1))?1:2):0};
 const annonces=()=>{const nv=live().filter(p=>p.noVote),o=S.ours??grogne();return[o&&(o===1?'<b>L’ours grogne</b> : un loup est à côté du Montreur.':'<b>L’ours reste calme</b> : pas de loup à côté du Montreur.'),
@@ -632,9 +682,9 @@ const etat=()=>S.phase==='fin'?'Partie terminée':S.phase==='election'?'Électio
 const enCours=()=>S.players.length>0||cards()>0;
 function accueil(){const g=enCours(),k=(a,t,d,c='')=>btn(a,t+(d?`<small>${d}</small>`:''),'',c);
   $('hd').className='';$('ti').textContent='Carnet du meneur';$('su').textContent='Partie de loup-garou';$('nav').hidden=$('ft').hidden=true;
-  if(vue){$('m').innerHTML=historique();return}
+  if(vue){$('m').innerHTML=vue==='photos'?photosVue():historique();return}
   $('m').innerHTML=`<div class="trio">${['voyante','loup','sorciere'].map(pic).join('')}</div><div class="menu">`+(neuf?`<h2>Nouvelle partie</h2><p class="dim">Elle remplace la partie enregistrée.</p>${k('memes','Mêmes joueurs, même compo','','main')}${k('zero','Repartir de zéro','','')}${k('retour','Retour','','ghost')}`
-   :(g?k('reprendre',S.phase==='fin'?'Revoir la partie':'Reprendre',etat(),'main'):'')+k('neuve','Nouvelle partie','',g?'':'main')+k('hist','Historique',hist.length?hist.length+' partie'+(hist.length>1?'s':''):'Aucune partie pour l’instant'))+(stock?'':'<p class="dim">Ce navigateur ne permet pas d’enregistrer : la partie sera perdue si tu fermes la page.</p>')+'</div>'}
+   :(g?k('reprendre',S.phase==='fin'?'Revoir la partie':'Reprendre',etat(),'main'):'')+k('neuve','Nouvelle partie','',g?'':'main')+k('photos','Prendre mes cartes en photo',(n=>n?n+' carte'+(n>1?'s':'')+' en photo':'')(roles().filter(x=>photo(x.id)).length))+k('hist','Historique',hist.length?hist.length+' partie'+(hist.length>1?'s':''):'Aucune partie pour l’instant'))+(stock?'':'<p class="dim">Ce navigateur ne permet pas d’enregistrer : la partie sera perdue si tu fermes la page.</p>')+'</div>'}
 function draw(){
   if(home)return accueil();$('nav').hidden=$('ft').hidden=false;
   const g=!!S.n||['nuit0','election'].includes(S.phase),day=['aube','jour','election'].includes(S.phase);
@@ -648,7 +698,7 @@ function draw(){
   else h=(w&&S.phase!=='fin'?`<div class="res al"><b>Victoire : ${esc(w)}</b><p>${btn('end','Terminer la partie',w)}</p></div>`:'')+V[S.phase]();
   $('m').innerHTML=h;
   const f=tab==='partie'&&!q&&F[S.phase];
-  $('ft').innerHTML=`<div class="row">${btn('undo','Annuler','','ghost',H.length?'':'disabled')}${tab!=='partie'?btn('tab','Revenir à la partie','partie','main'):q?(q.t==='bouc'?btn('qdone','Valider','','main'):q.t==='serv'?btn('servok','Continuer','','main',q.on&&!q.s?'disabled':''):q.t==='carte'?btn('qdone','Garder, continuer','','main'):['role','ipl'].includes(q.t)?'<span class="g"></span>':btn('qdone','Personne','','main')):f?btn(f[0],typeof f[1]==='function'?f[1]():f[1],'','main',f[2]()?'':'disabled'):'<span class="g"></span>'}</div>`}
+  $('ft').innerHTML=`<div class="row">${btn('undo','Annuler','','ghost',H.length?'':'disabled')}${tab==='partie'&&!q&&aideOk()?btn('aide','?','','ghost aid','aria-label="Un joueur n’a pas compris sa carte"'):''}${tab!=='partie'?btn('tab','Revenir à la partie','partie','main'):q?(q.t==='bouc'?btn('qdone','Valider','','main'):q.t==='serv'?btn('servok','Continuer','','main',q.on&&!q.s?'disabled':''):q.t==='carte'?btn('qdone','Garder, continuer','','main'):['role','ipl'].includes(q.t)?'<span class="g"></span>':btn('qdone','Personne','','main')):f?btn(f[0],typeof f[1]==='function'?f[1]():f[1],'','main',f[2]()?'':'disabled'):'<span class="g"></span>'}</div>`}
 function sheet(id){const p=P(id);$('dlg').className='';$('dlg').innerHTML=`<form id="fs" data-v="${id}"><label>Prénom<input id="s_n" value="${esc(p.name)}"></label><label>Carte<select id="s_r">${opts(inGame(),p.role,'À identifier')}</select></label>${p.role?`<p class="dim">${esc(role(p.role).d)}</p>`:''}
 <label>Métier ou charge<select id="s_m">${opts(MET.map(m=>({id:m,nom:m})),p.metier,'Aucun')}</select></label>
 ${[['c','Capitaine',S.cap===id],['t','Devenu loup',p.turned],['h','Charmé',p.charmed],['l','Amoureux',S.lovers?.includes(id)],['v','Ne vote pas',p.noVote],['p','Pouvoir perdu',p.nul],['b','Bombe posée',p.bomb],...(p.role==='renard'?[['f','Flair perdu',S.used.renard]]:[])].map(([k,t,v])=>`<label class="row"><input type="checkbox" id="s_${k}" ${v?'checked':''}> ${t}</label>`).join('')}
@@ -674,7 +724,10 @@ const garde=()=>{if(S.n&&S.phase!=='fin')ranger()};
 const top=()=>scrollTo(0,0);
 const A={
 tab(v){tab=v;sel=null;draw();top()},undo(){if(H.length){S=JSON.parse(H.pop());old();sel=null;selRole='';peek=false;save();draw()}},
-demo:()=>mut(()=>{const l='Inès,Hugo,Salomé,Karim,Jeanne,Théo,Lina,Paul,Maëlle,Oscar,Nora,Malo,Alice,Yanis,Zoé,Adam,Rose,Léo'.split(',');for(let i=0,m=cards()-need();i<m;i++)names(l[S.players.length]||'Joueur '+(S.players.length+1))}),toPret:()=>{mut(()=>S.phase='pret');top()},toRoles:()=>{mut(()=>S.phase='roles');top()},retourJ:()=>{mut(()=>S.phase='joueurs');top()},dia:v=>diapo(+v),phx(v){try{localStorage.removeItem(PH+v)}catch{}draw();diapo(dia)},toJoueurs:()=>{mut(()=>S.phase='joueurs');top()},
+demo:()=>mut(()=>{const l='Inès,Hugo,Salomé,Karim,Jeanne,Théo,Lina,Paul,Maëlle,Oscar,Nora,Malo,Alice,Yanis,Zoé,Adam,Rose,Léo'.split(',');for(let i=0,m=cards()-need();i<m;i++)names(l[S.players.length]||'Joueur '+(S.players.length+1))}),toPret:()=>{mut(()=>S.phase='pret');top()},toRoles:()=>{mut(()=>S.phase='roles');top()},retourJ:()=>{mut(()=>S.phase='joueurs');top()},dia:v=>diapo(+v),photos(v){phDe=v;phDit='';home=true;vue='photos';draw();top()},phret(){vue=null;phDit='';if(phDe){home=false;phDe=''}draw();top()},
+phok(v){try{localStorage.setItem(PH+v,attente[0]);phDit=rn(v)+' : photo enregistrée.';attente.shift()}catch{pherr='Plus de place pour les photos sur ce téléphone. Retire-en une, puis recommence.';attente=[]}draw();top()},phno(){attente.shift();draw();top()},
+phvoir(v){$('dlg').className='dia avecph';$('dlg').innerHTML=`<div class="im">${face(v)}</div><h2>${esc(rn(v))}</h2><div class="row">${btn('phx','Retirer la photo',v,'g')}${btn('close','Fermer','','ghost g')}</div>`;$('dlg').showModal()},phx(v){try{localStorage.removeItem(PH+v)}catch{}$('dlg').close();phDit='';draw()},
+aide:()=>aideListe(),aide1:v=>aideMot(v),toJoueurs:()=>{mut(()=>S.phase='joueurs');top()},
 up:v=>mut(()=>{const l=S.players;[l[v-1],l[v]]=[l[v],l[v-1]]}),down:v=>mut(()=>{const l=S.players;v=+v;[l[v+1],l[v]]=[l[v],l[v+1]]}),del:v=>mut(()=>S.players.splice(v,1)),
 toNuit0:()=>{mut(zero);top()},toCartes:()=>{mut(()=>S.phase='cartes');top()},more:v=>mut(()=>{const k=role(v).k;S.comp[v]=(S.comp[v]||0)+k;if(k>1)S.comp[v]=k}),less:v=>mut(()=>{S.comp[v]-=role(v).k;if(S.comp[v]<=0)delete S.comp[v]}),
 autres(){autres=!autres;draw()},nb:v=>mut(()=>S.nb=Math.min(24,Math.max(6,(S.nb||12)+ +v))),auto:v=>mut(()=>{S.comp=proposer(S.nb||12,v);S.idee=v}),
@@ -733,13 +786,15 @@ const C={
 serv:(v,x,e)=>mut(()=>{const q=S.q[0],l=servantes(q.id);q.on=e.checked;q.s=q.on&&l.length===1?l[0].id:null}),ck:(v,x,e)=>mut(()=>S.a[v+'_k']=e.checked)};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b&&!b.disabled)A[b.dataset.a](b.dataset.v)});
 // réduit la photo avant de l'enregistrer
-async function prendre(fi){const id=present()[dia].id;try{const b=await createImageBitmap(fi),k=Math.min(1,520/Math.max(b.width,b.height)),c=document.createElement('canvas');c.width=Math.round(b.width*k);c.height=Math.round(b.height*k);c.getContext('2d').drawImage(b,0,0,c.width,c.height);localStorage.setItem(PH+id,c.toDataURL('image/jpeg',.78))}catch{pherr='La photo n’a pas pu être enregistrée. Essaie une autre image, ou retire une ancienne photo.'}draw();diapo(dia)}
-document.addEventListener('change',e=>{if(e.target.id==='ph'){if(e.target.files[0])prendre(e.target.files[0]);return}const c=e.target.dataset.c;if(c)C[c](e.target.dataset.v,e.target.value,e.target)});
+async function reduire(fi){const b=await createImageBitmap(fi),k=Math.min(1,640/Math.max(b.width,b.height)),c=document.createElement('canvas');c.width=Math.round(b.width*k);c.height=Math.round(b.height*k);c.getContext('2d').drawImage(b,0,0,c.width,c.height);return c.toDataURL('image/jpeg',.76)}
+async function prendre(l){for(const fi of l)try{attente.push(await reduire(fi))}catch{pherr='Une image n’a pas pu être lue. Essaie avec une autre.'}draw();top()}
+document.addEventListener('change',e=>{if(['ph1','ph2'].includes(e.target.id)){prendre([...e.target.files]);return}const c=e.target.dataset.c;if(c)C[c](e.target.dataset.v,e.target.value,e.target)});
 document.addEventListener('submit',e=>{e.preventDefault();const f=e.target.id;
   if(f==='fa'){const v=$('na').value;if(v.trim())mut(()=>names(v));$('na').focus()}
   if(f==='fr'){const nom=$('rn').value.trim();if(!nom)return $('rn').focus();const o={id:'x'+Date.now(),nom,d:$('rd').value.trim(),camp:$('rc').value,when:$('rw').value};mut(()=>{S.custom.push(o);S.comp[o.id]=1})}
   if(f==='fs'){const id=+e.target.dataset.v,g=k=>$('s_'+k),d={name:g('n').value.trim(),role:g('r').value||null,metier:g('m').value,note:g('o').value.trim(),turned:g('t').checked,charmed:g('h').checked,noVote:g('v').checked,nul:g('p').checked,bomb:g('b').checked},fl=g('f')?.checked,cap=g('c').checked,lo=g('l').checked;$('dlg').close();
     mut(()=>{const p=P(id);if(!d.name)delete d.name;Object.assign(p,d);if(fl!==undefined){if(fl)S.used.renard=1;else delete S.used.renard}if(cap)S.cap=id;else if(S.cap===id)S.cap=null;const L=S.lovers||[];if(lo!==L.includes(id)){S.lovers=lo?[...L,id]:L.filter(x=>x!==id);if(!S.lovers.length)S.lovers=null}})}});
+let gx=null;$('dlg').addEventListener('touchstart',e=>gx=e.touches[0].clientX,{passive:true});$('dlg').addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-gx;if($('dlg').classList.contains('dia')&&$('dlg').querySelector('[data-a=dia]')&&Math.abs(d)>60)diapo(dia+(d<0?1:-1))},{passive:true});
 setInterval(()=>{if(!T.run)return;const t=$('tm');if(t)t.textContent=clock();if(Date.now()>=T.run){T.run=0;T.left=0;try{const o=T.ac.createOscillator(),g=T.ac.createGain();g.gain.value=.2;o.frequency.value=520;o.connect(g).connect(T.ac.destination);o.start();o.stop(T.ac.currentTime+.9)}catch{}if(t)draw()}},500);
 let loc=null;try{loc=JSON.parse(localStorage.getItem(KEY))}catch{}
 const start=d=>{load(loc||d);draw()};
