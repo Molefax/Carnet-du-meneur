@@ -64,6 +64,8 @@ dialog.dia{width:100vw;max-width:none;height:100dvh;max-height:none;border-radiu
 .avecph .im{width:min(100%,560px)!important}.avecph .im img{max-height:66dvh!important}.grandph{display:block;max-width:100%;max-height:44dvh;margin:12px auto;border-radius:14px}.gros{background:var(--red)!important;color:#1d0606;font-weight:700;font-size:20px;min-height:60px!important;margin-bottom:10px!important}.aid{width:46px;padding:0;flex:none;border-radius:50%;color:var(--dim)}.mot{font:600 clamp(44px,14vw,72px)/1 "Grenze Gotisch",Georgia,serif!important;overflow-wrap:anywhere}.plein .ge,.plein .me{font-size:20px}
 .fbtn{position:relative;background:var(--hi);border-radius:10px;min-height:46px;display:flex;align-items:center;justify-content:center;margin:0;padding:8px 12px;overflow:hidden;cursor:pointer}.fbtn input{position:absolute;inset:0;opacity:0;height:100%;cursor:pointer}.fbtn:focus-within{outline:3px solid var(--red)}
 .coche{background:var(--pan);border-radius:14px;padding:16px;font-size:20px;gap:14px;cursor:pointer}.coche input{width:30px;min-height:30px;height:30px}
+.pli{display:flex;width:100%;align-items:center;gap:12px;background:var(--pan);text-align:left;margin:14px 0 0}.pli span{flex:1;font-weight:700}.pli b{font-variant-numeric:tabular-nums}.pli i{font-style:normal;font-size:24px;color:var(--dim)}.acc li{padding:8px 0}.acc small{color:var(--dim)}.acc .max b,.acc .max .n{color:#ff827c}
+.bas{position:sticky;top:46px;z-index:2;display:grid;grid-template-columns:1fr 1fr;gap:4px;background:#081718;border-radius:12px;padding:4px;margin:-6px 0 18px}.bas button{background:none;color:var(--dim);font-weight:700}.bas button[aria-pressed=true]{background:var(--bone);color:#0d2224}.bas small{font-size:15px;opacity:.8;margin-left:4px}
 .rep{font:600 40px/1.05 "Grenze Gotisch",Georgia,serif;margin:0}.pre{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}.pre button{padding:8px 4px}.pre button[aria-pressed=true]{background:var(--bone);color:#0d2224;font-weight:700}
 .fil{display:grid;gap:4px}.fil button{display:flex;justify-content:space-between;align-items:center;gap:12px;text-align:left;background:var(--pan);min-height:44px;padding:6px 12px}.fil small{color:var(--dim);font-size:15px;text-align:right}.fil [aria-current]{box-shadow:inset 0 0 0 2px var(--bone);opacity:1}.fil button:disabled{opacity:.65}
 .mort{padding:10px 0;border-bottom:1px solid #234448;gap:14px}.mort svg{width:64px;flex:none;border-radius:8px}.mort b{font-size:20px}.mort p{margin:0}
@@ -240,7 +242,7 @@ const old=()=>{
   if(['saisie','distrib','montrer'].includes(S.phase)||(S.phase==='nuit'&&!all().includes(S.step))){S.phase='nuit0';S.n=0;S.a={}}
   if(S.phase==='nuit0'&&!rows0().includes(S.z))S.z=rows0()[0]};
 const load=d=>{if(d?.S?.players){S=d.S;H=d.H||[];old()}};
-let stock=true;
+let stock=true,chrono=false;const defil={};
 const save=()=>{suivi();try{localStorage.setItem(KEY,JSON.stringify({S,H:H.slice(-15)}))}catch{stock=false}};
 // ---------- historique : une fiche par partie finie, gardée sur ce téléphone
 let hist=[],vue=null,suppr=false;
@@ -290,12 +292,16 @@ const who0=k=>k==='lovers'?(S.lovers||(S.a.l1?[S.a.l1]:[])).map(P):k==='voleur'&
 const cap0=k=>k==='lovers'?2:k==='loup'?(S.comp.loup||0)+(S.comp.ipl||0):S.comp[k]||0;
 const iplOn=()=>S.comp.ipl>0&&!S.used.infect&&(held('ipl').length?held('ipl').some(p=>!p.dead):live().some(p=>p.role==='loup')||!known());
 const sub0=k=>['comedien','enfant','chienloup','sectaire','voleur'].includes(k)&&who0(k).length>0;
-const nul=p=>!!p.nul||(!['villageois','vv'].includes(p.role)&&!!S.a.mere&&S.a.mere===p.id&&['v','a'].includes(camp(p)||'v'));
+// loup contaminé par le Chevalier : il joue encore cette nuit, mais son pouvoir propre reste sans effet
+const EFFET=['ipl','gml','lgb','mere','sorciere','salvateur','corbeau','artificier','pyromane'];
+const vide=k=>!!S.rust&&EFFET.includes(k)&&P(S.rust)?.role===k&&!P(S.rust).dead;
+const nul=p=>!!p.nul||(!vide('mere')&&!['villageois','vv'].includes(p.role)&&!!S.a.mere&&S.a.mere===p.id&&['v','a'].includes(camp(p)||'v'));
 const ok=p=>!nul(p)&&!(S.noPow&&role(p.role)?.camp==='v');
 const spent=k=>({renard:S.used.renard,singe:S.used.singe,pyromane:S.used.pyro,sorciere:S.used.soin&&S.used.poison})[k];
 const titre=k=>k==='loups'?'Les loups':k==='boulanger'?'Le Boulanger':rn(k);
 const muet=k=>['soeurs','freres','boulanger'].includes(k)||spent(k)||(k!=='loups'&&live().some(p=>p.role===k)&&live().filter(p=>p.role===k).every(nul));
 // ce qui a été choisi à cette étape, en clair
+const loupVu=p=>isWolf(p)&&!(p.turned&&p.role!=='enfant'&&!wolfCard(p.role));
 const fait=k=>{const a=S.a,l=x=>(x||[]).map(nm).join(', ');
   if(k==='loups')return a.loups?nm(a.loups)+(infecte()?' (infecté)':a.infect?' (infection ratée)':'')+(a.loups2?', '+nm(a.loups2):''):'';
   if(k==='sorciere')return[a.soin&&'sauve '+nm(a.soin),a.poison&&'tue '+nm(a.poison)].filter(Boolean).join(', ');
@@ -306,35 +312,38 @@ const fait=k=>{const a=S.a,l=x=>(x||[]).map(nm).join(', ');
 const DUR=['salvateur','voyante','renard','corbeau','pyromane','artificier','singe'];
 // première attaque encaissée : ni mort ni infection possible (Ancien : livret du Pacte p.10 ; Marionnettiste : même logique)
 const resiste=p=>['ancien','marionnettiste'].includes(p.role)&&!p.hit&&ok(p);
-// l'infection passe malgré le Salvateur (livret du Pacte), mais pas sur celui qui résiste
-const infecte=()=>!!(S.a.infect&&S.a.loups&&!resiste(P(S.a.loups)));
+// choix de la table : l'infection échoue sur un joueur protégé ou sur celui qui encaisse sa première attaque, et elle est perdue
+const rate=()=>!S.a.infect||!S.a.loups?'':S.a.faux||vide('ipl')?'c':saved(S.a.loups)?'s':resiste(P(S.a.loups))?'r':'';
+const infecte=()=>!!(S.a.infect&&S.a.loups&&!rate());
+// l'Infect Père est noté parmi les loups : c'est peut-être lui le contaminé, seul le meneur le voit
+const doute=()=>!!S.rust&&!P(S.rust).dead&&P(S.rust).role==='loup'&&S.comp.ipl>0&&!held('ipl').length;
 const VIC=['loups','loups2','gml'];
-const saved=v=>S.a.salvateur===v&&P(v).role!=='fille';
+const saved=v=>S.a.salvateur===v&&!vide('salvateur')&&P(v).role!=='fille';
 
 function startNight(){S.phase='nuit';S.n++;S.a={};S.corbeau=null;S.ours=null;S.dawn=null;S.voted=false;S.step=steps()[0];if(!S.step)dawn()}
 function dawn(){
   const a=S.a,d=[],info=[],pub=[],perdu=reponse()==='non';
   rest();const l=steps(),sans=l.filter(k=>!fait(k)&&!muet(k));l.forEach(k=>fait(k)&&log(titre(k)+' : '+fait(k)+'.'));
   const add=(id,c)=>{if(id&&!P(id).dead&&!d.some(x=>x.id===id))d.push({id,c})};
-  const inf=infecte();if(a.infect&&!inf&&a.loups)info.push({n:nm(a.loups),t:'a résisté à l’infection. Le pouvoir de l’Infect Père est perdu.'});
-  for(const k of VIC){const v=a[k];if(!v)continue;const p=P(v);
+  const inf=infecte();if(a.infect&&!inf&&a.loups)info.push({n:nm(a.loups),t:({c:'n’est pas infecté : l’Infect Père était contaminé.',s:'n’est pas infecté : le Salvateur le protégeait. L’infection est perdue.',r:'a résisté à l’infection, qui est perdue.'})[rate()]});
+  for(const k of VIC){const v=a[k];if(!v||(k==='gml'&&vide('gml')))continue;const p=P(v);
     if(k==='loups'&&inf){p.turned=true;p.nl=S.n;info.push({n:p.name,t:'infecté, il est maintenant loup.'})}
     else if(saved(v))info.push({n:p.name,t:'protégé par le Salvateur, il survit.'});
-    else if(a.soin===v)info.push({n:p.name,t:'sauvé par la Sorcière, il survit.'});
+    else if(a.soin===v&&!vide('sorciere'))info.push({n:p.name,t:'sauvé par la Sorcière, il survit.'});
     else if(resiste(p)){p.hit=true;if(p.role==='ancien')info.push({n:p.name,t:'(Ancien) attaqué, il lui reste une vie.'});else pub.push({n:p.name,t:'(Marionnettiste) survit, mais ne peut plus parler.'})}
     else add(v,'loups')}
   if(a.mere&&nul(P(a.mere))&&!['villageois','vv'].includes(P(a.mere).role)){P(a.mere).nul=true;info.push({n:nm(a.mere),t:'a perdu son pouvoir (Mère des Loups).'})}
-  if(a.singe?.length){S.used.singe=1;const w=live().find(p=>p.role===(a.comedien==='singe'?'comedien':'singe'));if(w&&a.singe.some(i=>isWolf(P(i))))add(w.id,'découverte d’un loup')}
-  if(a.artificier){P(a.artificier).bomb=true;info.push({n:nm(a.artificier),t:'a une bombe chez lui.'})}
-  add(a.lgb,'Loup Blanc');add(a.poison,'poison');
-  if(S.rust){add(S.rust,'épée rouillée');S.rust=null}
+  if(a.singe?.length){S.used.singe=1;const w=live().find(p=>p.role===(a.comedien==='singe'?'comedien':'singe'));if(w&&a.singe.some(i=>loupVu(P(i))))add(w.id,'découverte d’un loup')}
+  if(a.artificier&&!vide('artificier')){P(a.artificier).bomb=true;info.push({n:nm(a.artificier),t:'a une bombe chez lui.'})}
+  if(!vide('lgb'))add(a.lgb,'Loup Blanc');if(!vide('sorciere'))add(a.poison,'poison');
+  if(S.rust)add(S.rust,'épée rouillée');
   S.custom.forEach(c=>{if(a[c.id]&&a[c.id+'_k'])add(a[c.id],c.nom)});
   if(a.soin)S.used.soin=1;if(a.poison)S.used.poison=1;if(a.infect)S.used.infect=1;if(a.pyromane)S.used.pyro=1;
   if(perdu&&a.comedien!=='renard'){S.used.renard=1;const w=live().find(p=>p.role==='renard');info.push({n:w?w.name:'Le Renard',t:(w?'(Renard) ':'')+'a perdu son flair.'})}
-  if(a.comedien)S.comU=[...(S.comU||[]),a.comedien];if(a.pyromane)pub.push({n:nm(a.pyromane),t:'a son bâtiment incendié.'});S.spirite=a.gitane||null;
-  S.lastSalv=a.salvateur||null;S.corbeau=a.corbeau||null;
+  if(a.comedien)S.comU=[...(S.comU||[]),a.comedien];if(a.pyromane&&!vide('pyromane'))pub.push({n:nm(a.pyromane),t:'a son bâtiment incendié.'});S.spirite=a.gitane||null;
+  S.lastSalv=a.salvateur||null;S.corbeau=vide('corbeau')?null:a.corbeau||null;
   (a.flute||[]).forEach(i=>P(i).charmed=true);
-  S.phase='aube';S.dawn={d,info,pub,sans};[...info,...pub].forEach(x=>log(x.n+' '+x.t))}
+  S.rust=null;S.phase='aube';S.dawn={d,info,pub,sans};[...info,...pub].forEach(x=>log(x.n+' '+x.t))}
 // un joueur infecté cette nuit compte déjà comme loup pour le Renard, appelé après
 const sent=p=>isWolf(p)||(infecte()&&S.a.loups===p.id);
 const flair=()=>[].concat(S.a.renard||[]),trioOk=()=>flair().length>=Math.min(3,live().length);
@@ -354,11 +363,11 @@ function kill(id,c){const p=P(id);if(p.dead)return;p.dead=c;p.nuit=S.n;p.quand=(
   S.players.forEach(e=>{if(e.role==='enfant'&&e.model===id&&!e.turned&&!e.dead){e.turned=true;e.nl=S.n;log(e.name+' (Enfant Sauvage) devient loup.')}});
   if(S.lovers?.includes(id))S.lovers.forEach(o=>o!==id&&kill(o,'chagrin d’amour'))}
 function after(p){
-  if(isWolf(p)||['enfant','chienloup'].includes(p.role))S.wolfDead=true;
+  if(isWolf(p))S.wolfDead=true;
   if(p.role==='chasseur'&&ok(p))S.q.push({t:'chasseur',id:p.id});
   if(p.role==='colosse'&&p.dead==='loups'&&ok(p)&&live().some(isWolf))S.q.push({t:'colosse',id:p.id});
   if(p.role==='artificier'&&ok(p))live().filter(x=>x.bomb).forEach(x=>kill(x.id,'bombe de l’Artificier'))
-  if(p.role==='chevalier'&&p.dead==='loups'&&ok(p)){const n=S.players.length,i=S.players.indexOf(p);for(let k=1;k<n;k++){const w=S.players[(i+k)%n];if(!w.dead&&isWolf(w)){S.rust=w.id;log(w.name+' mourra de l’épée rouillée à la fin de la nuit prochaine.');break}}}
+  if(p.role==='chevalier'&&p.dead==='loups'&&ok(p)){const n=S.players.length,i=S.players.indexOf(p);for(let k=1;k<n;k++){const w=S.players[(i+k)%n];if(!w.dead&&isWolf(w)&&w.nl!==S.n){S.rust=w.id;log(w.name+' est contaminé : il mourra de l’épée rouillée à la fin de la nuit prochaine.');break}}}
   if(p.role==='ancien'&&['vote','poison','Chasseur'].includes(p.dead)&&ok(p)){S.noPow=true;log('L’Ancien est tué par les siens : les villageois perdent leurs pouvoirs.')}}
 const clan=p=>isWolf(p)?'l':camp(p)==='s'?p.role:'v';
 function winner(){
@@ -441,16 +450,19 @@ const diapo=i=>{const l=present();dia=(i+l.length)%l.length;const x=l[dia],n=S.c
 <div class="row">${btn('dia','Précédent',dia-1,'g')}<span class="dim">${dia+1}/${l.length}</span>${btn('dia','Suivant',dia+1,'g')}</div>
 <p>${btn('close','Fermer','','ghost')}</p>`;pherr='';if(!$('dlg').open)$('dlg').showModal();$('dlg').scrollTop=0};
 const tuiles=l=>`<div class="tui">${l.map(x=>`<button data-a="dia" data-v="${present().findIndex(y=>y.id===x.id)}">${face(x.id)}<b>${esc(x.nom)}</b>${S.comp[x.id]>1&&x.k<2?`<small>x${S.comp[x.id]}</small>`:''}</button>`).join('')}</div>`;
+// bascule rapide entre la compo et les joueurs, chacun garde sa position de défilement
+const bascule=()=>{const k=cards()-(S.comp.voleur?2:0),n=S.players.length;return`<div class="bas" role="group" aria-label="Compo ou joueurs">${btn('bas',`Compo <small>${k}</small>`,'cartes','',`aria-pressed="${S.phase==='cartes'}"`)}${btn('bas',`Joueurs <small>${n}</small>`,'joueurs','',`aria-pressed="${S.phase==='joueurs'}"`)}</div>`};
+const nbj=()=>S.nb||(S.players.length>=6?Math.min(24,S.players.length):12);
 const V={
 pret(){return`<h2>Tout est prêt</h2><p class="dim">${S.players.length} joueurs, ${cards()} cartes.</p><div class="menu">${btn('toRoles','Présenter les rôles<small>Montre aux joueurs les cartes en jeu</small>')}${btn('toNuit0','Commencer la nuit 0','','main')}${btn('retourJ','Modifier les joueurs','','ghost')}</div>`},
 roles(){const l=present();return`<h2>Les rôles en jeu</h2><p>${btn('dia','Présenter un par un',0,'','style="width:100%"')}</p><h3>Gentils</h3>${tuiles(l.filter(r=>!mechant(r)))}<h3>Méchants</h3>${tuiles(l.filter(mechant))}<p style="margin-top:22px">${btn('photos','Mettre mes cartes en photo','jeu','ghost','style="width:100%"')}</p>`},
-joueurs(){const n=S.players.length,k=cards()-(S.comp.voleur?2:0);return`<h2>${n} joueur${n>1?'s':''} sur ${k}</h2><p class="dim">Ta compo est prévue pour ${k} joueurs. Entre-les dans l’ordre des places autour de la table, en tournant vers la gauche.</p>
+joueurs(){const n=S.players.length,k=cards()-(S.comp.voleur?2:0);return bascule()+`<h2>${n} joueur${n>1?'s':''}${k?' sur '+k:''}</h2><p class="dim">${k?`Ta compo est prévue pour ${k} joueur${k>1?'s':''}. `:''}Entre-les dans l’ordre des places autour de la table, en tournant vers la gauche.</p>
 <form id="fa" class="row"><input id="na" class="g" placeholder="Prénom, ou plusieurs avec des virgules" autocomplete="off" aria-label="Prénoms"><button class="main">Ajouter</button></form>
 <ul>${S.players.map((p,i)=>`<li class="row"><span class="g">${esc(p.name)}</span>${btn('up','↑',i,'ic ghost',`aria-label="Monter ${esc(p.name)}" ${i?'':'disabled'}`)}${btn('down','↓',i,'ic ghost',`aria-label="Descendre ${esc(p.name)}" ${i<n-1?'':'disabled'}`)}${btn('del','×',i,'ic ghost',`aria-label="Retirer ${esc(p.name)}"`)}</li>`).join('')}</ul>
-${n&&n!==k&&(S.comp.villageois||0)+n-k>=0?`<p>${btn('fill',n>k?`Ajouter ${n-k} Villageois à la compo`:`Retirer ${k-n} Villageois de la compo`,'','','style="width:100%"')}</p>`:''}
-<p class="row">${btn('toCartes','Modifier la compo','','ghost g')}${n<k?btn('demo','Joueurs fictifs','','ghost g'):''}</p>`},
-cartes(){const k=cards(),n=k-(S.comp.voleur?2:0);return`<h2>${k?`Compo pour ${n} joueur${n>1?'s':''}`:'Choisis ta compo'}</h2><p class="dim">${k} carte${k>1?'s':''}, dont ${nWolf()} loup${nWolf()>1?'s':''}.${S.comp.voleur?' Le Voleur ajoute 2 cartes au centre.':''}${S.comp.comedien?' Les 3 cartes du Comédien ne comptent pas.':''}</p>
-<h3>Proposer une compo</h3><div class="row"><button class="ic" data-a="nb" data-v="-1" aria-label="Un joueur de moins">−</button><span class="g" style="text-align:center;font-size:20px"><b>${S.nb||12}</b> joueurs</span><button class="ic" data-a="nb" data-v="1" aria-label="Un joueur de plus">+</button></div>
+${n&&k&&n!==k&&(S.comp.villageois||0)+n-k>=0?`<p>${btn('fill',n>k?`Ajouter ${n-k} Villageois à la compo`:`Retirer ${k-n} Villageois de la compo`,'','','style="width:100%"')}</p>`:''}
+${n<k?`<p>${btn('demo','Compléter avec des joueurs fictifs','','ghost','style="width:100%"')}</p>`:''}`},
+cartes(){const k=cards(),n=k-(S.comp.voleur?2:0);return bascule()+`<h2>${k?`Compo pour ${n} joueur${n>1?'s':''}`:'Choisis ta compo'}</h2><p class="dim">${k} carte${k>1?'s':''}, dont ${nWolf()} loup${nWolf()>1?'s':''}.${S.comp.voleur?' Le Voleur ajoute 2 cartes au centre.':''}${S.comp.comedien?' Les 3 cartes du Comédien ne comptent pas.':''}${S.players.length&&k?`<br>${S.players.length} joueur${S.players.length>1?'s':''} entré${S.players.length>1?'s':''} : ${S.players.length===n?'le compte est bon':S.players.length>n?`il manque ${S.players.length-n} carte${S.players.length-n>1?'s':''}`:`${n-S.players.length} carte${n-S.players.length>1?'s':''} en trop`}.`:''}</p>
+<h3>Proposer une compo</h3><div class="row"><button class="ic" data-a="nb" data-v="-1" aria-label="Un joueur de moins">−</button><span class="g" style="text-align:center;font-size:20px"><b>${nbj()}</b> joueurs</span><button class="ic" data-a="nb" data-v="1" aria-label="Un joueur de plus">+</button></div>
 <div class="pre">${[['hab','Habituelle'],['var','Variante'],['sur','Surprise']].map(([a,b])=>btn('auto',b,a,'',`aria-pressed="${S.idee===a&&k>0}"`)).join('')}</div><p class="dim">Variante et Surprise changent à chaque appui. Surprise ajoute un ou deux rôles que vous jouez moins.</p>
 ${k?`<section class="note n-s"><h3>${penche()} <span class="dim">(estimation)</span></h3><p style="font-size:19px"><b>${mechants(S.comp)}</b> méchant${mechants(S.comp)>1?'s':''}, <b>${n-mechants(S.comp)}</b> gentil${n-mechants(S.comp)>1?'s':''}</p><p>${roles().filter(r=>S.comp[r.id]).map(r=>`<span class="tag">${S.comp[r.id]>1&&r.k<2?S.comp[r.id]+' ':''}${esc(r.nom)}</span>`).join('')}</p></section>${n<6?'':note('c',tropDe(S.comp,n).map(f=>`<b>Beaucoup de ${f.t} pour ${n} joueurs</b> : ${Object.keys(f.c).filter(k=>S.comp[k]).map(rn).map(esc).join(', ')}. Risque : ${f.e}. Enlèves-en un pour rééquilibrer.`))}`:''}
 ${listeRoles(r=>FREQ.has(r.id)||S.custom.some(x=>x.id===r.id))}
@@ -464,6 +476,7 @@ nuit(){const k=S.step,c=role(k),l=steps(),i=l.indexOf(k);let h=`<p class="dim">R
   const who=k==='loups'?live().filter(isWolf):live().filter(p=>p.role===k),rp=rappel(k),cu=S.custom.some(x=>x.id===k);
   if(who.length)h+=`<p class="dim">${list(who)}</p>`;else if(k==='sorciere'&&S.a.comedien===k)h+='<p class="dim">Jouée cette nuit par le Comédien</p>';if(cu&&c.d)h+=`<p>${esc(c.d)}</p>`;
   h+=rp;
+  if(S.rust&&!P(S.rust).dead){const c=P(S.rust);if(k==='loups')h+=note('s',[`<b>${esc(c.name)}</b> est contaminé par le Chevalier. Il joue normalement et mourra au réveil.${EFFET.includes(c.role)?' Son pouvoir n’aura aucun effet.':''}`]);else if(vide(k))h+=note('s',[`<b>${esc(c.name)}</b> est contaminé : note son choix et fais comme si son pouvoir marchait. Il n’aura aucun effet.`])}
   if(k==='loups'){const nl=live().filter(p=>isWolf(p)&&p.nl===S.n-1);if(nl.length)h+=note('f',nl.map(p=>`<b>${esc(p.name)}</b> (${p.role==='enfant'?'Enfant Sauvage, modèle mort':p.turned?'infecté':'Servante devenue loup'}) se réveille avec la meute pour la première fois.`))+nl.filter(p=>p.role==='enfant').map(p=>ecran('enfant',p.id,'à '+esc(p.name))).join('');const f=live().find(p=>p.role==='fille');if(f&&ok(f))h+=`<p class="dim">${esc(f.name)} (Petite Fille) peut espionner.</p>`}
   if(k==='sorciere'&&evOn().some(x=>x.id==='cueil'&&!x.fait)&&(S.used.soin||S.used.poison))h+=`<h3>Potion en plus</h3><div class="row">${[['soin','Potion de vie'],['poison','Potion de mort']].filter(x=>S.used[x[0]]).map(x=>btn('potion',x[1],x[0],'g')).join('')}</div>`;
   if(who.length&&!wolfCard(k)&&k!=='loups'&&who.every(nul))h+=note('s',['<b>Pouvoir perdu</b> (Mère des Loups). Appelle-le quand même, sans effet, pour ne rien révéler.']);
@@ -482,12 +495,16 @@ jour(){let h=`<h2>${S.voted?'Le vote est passé':'Débat et vote'}</h2>`;
   h+=`<p>Capitaine : ${S.cap?esc(nm(S.cap))+' (vote double)':S.capW?'aucun, successeur au prochain jour':'aucun'} ${btn('capo',S.cap?'Changer':'Élire','','ghost')}</p>`;
   if(sel==='cap')h+=grid('cap',live(),p=>p.id===S.cap);
   if(S.cap||S.tamb||evs().length)h+=tambour();
-  if(!S.voted)h+=`<div class="big" id="tm">${clock()}</div><div class="row">${btn('tmin','− 1 min','','ghost g')}${btn('trun',T.run?'Pause':'Lancer','','g')}${btn('tplus','+ 1 min','','ghost g')}</div>
-  ${rappel('vote')}<h3>Qui est éliminé par le vote ?</h3>${grid('vsel',live(),p=>sel===p.id)}`;
+  if(S.rust&&!P(S.rust).dead)h+=note('s',[`<b>${esc(nm(S.rust))}</b> est contaminé par le Chevalier : il jouera la nuit prochaine, puis mourra au réveil.`]);
+  if(!S.voted){const ac=S.acc||[],mx=Math.max(0,...ac.map(x=>x.n)),tot=ac.reduce((a,x)=>a+x.n,0);
+  h+=`<button class="pli" data-a="chrono" aria-expanded="${chrono}"><span>Chrono</span><b id="${chrono?'':'tm'}">${chrono?'':clock()}</b><i>${chrono?'−':'+'}</i></button>${chrono?`<div class="big" id="tm">${clock()}</div><div class="row">${btn('tmin','− 1 min','','ghost g')}${btn('trun',T.run?'Pause':'Lancer','','g')}${btn('tplus','+ 1 min','','ghost g')}</div>`:''}
+  <h3>Accusations</h3>${ac.length?`<ul class="acc">${ac.map((x,i)=>`<li class="row ${x.n===mx&&mx?'max':''}"><span class="g"><b>${esc(nm(x.id))}</b>${S.corbeau===x.id?'<br><small>dont 2 du Corbeau</small>':''}</span>${btn('acm','−',i,'ic',`aria-label="Une voix de moins pour ${esc(nm(x.id))}" ${x.n?'':'disabled'}`)}<span class="n">${x.n}</span>${btn('acp','+',i,'ic',`aria-label="Une voix de plus pour ${esc(nm(x.id))}"`)}${btn('acx','×',i,'ic ghost',`aria-label="Retirer ${esc(nm(x.id))}"`)}</li>`).join('')}</ul><p class="dim">${tot} voix notée${tot>1?'s':''}.${mx&&ac.filter(x=>x.n===mx).length>1?(S.cap?` Égalité en tête : ${esc(nm(S.cap))} (Capitaine) tranche.`:' Égalité en tête.'):''}</p>`:'<p class="dim">Ton mémo : ajoute les joueurs accusés, puis leurs voix.</p>'}
+  <p>${btn('acc',sel==='acc'?'Terminé':'Ajouter un accusé','','ghost','style="width:100%"')}</p>${sel==='acc'?grid('aca',live(),p=>ac.some(x=>x.id===p.id)):''}
+  ${rappel('vote')}<h3>Qui meurt ?</h3>${grid('vsel',live(),p=>sel===p.id)}`}
   const p=!S.voted&&P(sel);
   if(p){if(!p.role)h+=`<h3>Quelle carte avait ${esc(p.name)} ?</h3>${gridR('vrole',left(),selRole)}`;
     h+=`<p>${btn('vote','Éliminer '+esc(p.name),'','main','style="width:100%" '+(p.role||selRole?'':'disabled'))}</p>`}
-  if(!S.voted)h+=`<p class="row">${btn('egal','Égalité','','ghost g')}${btn('novote','Personne','','ghost g')}</p>`;
+  if(!S.voted)h+=`<p class="row">${live().some(p=>p.role==='bouc'&&ok(p))?btn('egal','Égalité, le Bouc meurt','','ghost g'):''}${btn('novote','Personne','','ghost g')}</p>`;
   else{const rv=evOn().filter(x=>['mecont','enthou'].includes(x.id)&&!x.fait);if(rv.length)h+=rappel('apres',rv)+`<p>${btn('revote','Revoter maintenant','','','style="width:100%"')}</p>`}
   if(S.voted&&live().some(x=>x.role==='juge'&&ok(x))&&!S.used.juge)h+=`<p>${btn('juge','Le Juge Bègue impose un second vote','','ghost','style="width:100%"')}</p>`;
   return h},
@@ -530,13 +547,13 @@ pyromane:()=>'<h3>Bâtiment de</h3>'+pick('pyromane')+'<p class="dim">Utilisable
 salvateur:()=>pick('salvateur',live().filter(p=>p.id!==S.lastSalv))+(S.lastSalv?`<p class="dim">${esc(nm(S.lastSalv))} a été protégé la nuit dernière.</p>`:''),
 loups:()=>(known()?'':`<h3>Noter les loups (facultatif)</h3>${grid('set0',live().filter(p=>!p.role||p.role==='loup'),p=>p.role==='loup','loup')}`)+'<h3>La victime</h3>'+pick('loups',live().filter(p=>!isWolf(p)))+(S.a.loups&&iplOn()?'<h3>L’Infect Père fait signe ?</h3>'+N.ipl():S.a.loups?'':none('loups'))+(aCarte('deluge')&&S.a.loups&&live().length>=6?'<h3>Seconde victime (Déluge)</h3>'+pick('loups2',live().filter(p=>!isWolf(p)&&p.id!==S.a.loups)):'')+touches('loups'),
 lgb:()=>pick('lgb',live().filter(p=>isWolf(p)&&p.role!=='lgb'))+none('lgb'),
-ipl:()=>btn('infect',(S.a.infect?infecte()?'Infecté : ':'Infection tentée : ':'Infecter ')+esc(nm(S.a.loups)),'','',`aria-pressed="${!!S.a.infect}" style="width:100%${S.a.infect?';background:var(--bone);color:#0d2224':''}"`)+'<p class="dim">Utilisable une seule fois.</p>'+(!S.a.infect?'':!infecte()?note('s',[`<b>${esc(nm(S.a.loups))}</b> (${esc(rn(P(S.a.loups).role))}) ne peut pas être infecté : c’est sa première attaque. L’infection est perdue. N’en dis rien aux loups.`]):ecran('infect',S.a.loups,'à '+esc(nm(S.a.loups)))),
+ipl:()=>btn('infect',(S.a.infect?infecte()?'Infecté : ':'Infection tentée : ':'Infecter ')+esc(nm(S.a.loups)),'','',`aria-pressed="${!!S.a.infect}" style="width:100%${S.a.infect?';background:var(--bone);color:#0d2224':''}"`)+'<p class="dim">Utilisable une seule fois.</p>'+(S.a.infect&&doute()?`<label class="row coche" style="margin:14px 0"><input type="checkbox" data-c="faux" ${S.a.faux?'checked':''}><span>C’est <b>${esc(nm(S.rust))}</b>, contaminé, qui a fait signe</span></label>`:'')+(!S.a.infect?'':!infecte()?note('s',[`<b>${esc(nm(S.a.loups))}</b> n’est pas infecté : ${({c:'l’Infect Père est contaminé, son pouvoir est sans effet. La victime est dévorée normalement.',s:'le Salvateur le protège. L’infection est perdue.',r:'c’est sa première attaque ('+rn(P(S.a.loups).role)+'). L’infection est perdue.'})[rate()]} N’en dis rien aux loups.`]):ecran('infect',S.a.loups,'à '+esc(nm(S.a.loups)))),
 gml:()=>'<h3>Seconde victime</h3>'+pick('gml',live().filter(p=>!isWolf(p)&&p.id!==S.a.loups&&p.id!==S.a.loups2))+none('gml')+touches('gml'),
 sorciere(){const v=VIC.map(k=>S.a[k]).filter(x=>x&&!(x===S.a.loups&&infecte())).map(P);return note('s',v.length?v.map(p=>`<b>${esc(p.name)}</b> est attaqué${saved(p.id)?', mais protégé par le Salvateur':''}.`):['Aucune victime des loups cette nuit.'])+v.map(p=>montrer('victime',p.id,'Montrer la victime : '+esc(p.name))).join('')
  +(S.used.soin?'<p class="dim">Potion de vie déjà utilisée.</p>':v.length?'<h3>Potion de vie</h3>'+pick('soin',v):'')+(S.used.poison?'<p class="dim">Potion de mort déjà utilisée.</p>':'<h3>Potion de mort</h3>'+pick('poison'))+touches('sorciere')},
 artificier(){const b=live().filter(p=>p.bomb);return'<h3>Où pose-t-il sa bombe ?</h3>'+pick('artificier',live().filter(p=>!p.bomb&&p.role!=='artificier'))+(b.length?`<p class="dim">Déjà piégé : ${list(b)}</p>`:'')+none('artificier')},
-mere:()=>'<h3>Qui perd son pouvoir ?</h3>'+pick('mere',live().filter(p=>!isWolf(p)))+none('mere')+(S.a.mere&&nul(P(S.a.mere))?ecran('mere',S.a.mere,'à '+esc(nm(S.a.mere))):S.a.mere?note('s',[`<b>${esc(nm(S.a.mere))}</b> n’a pas de pouvoir à perdre.`]):'')+touches('mere'),
-singe(){const v=(S.a.singe||[]).map(P),stop=v.some(isWolf);return'<p class="dim">Il agit une seule nuit dans la partie. Ne touche personne s’il attend.</p>'+grid('singe',live().filter(p=>p.role!=='singe'),p=>v.includes(p))+v.slice(-1).map(p=>p.role?carte(p):`<div class="res">Carte de ${esc(p.name)} pas encore notée.</div>${btn('open','Noter sa carte',p.id,'ghost')}`).join('')+(stop?note('s',['<b>C’est un loup.</b> Le Singe Savant meurt à l’aube.']):'')+(stop&&!held('singe').length&&S.a.comedien!=='singe'?'<p>Note qui est le Singe Savant ci-dessous pour que sa mort soit comptée.</p>':'')},
+mere:()=>'<h3>Qui perd son pouvoir ?</h3>'+pick('mere',live().filter(p=>!isWolf(p)))+none('mere')+(S.a.mere&&nul(P(S.a.mere))?ecran('mere',S.a.mere,'à '+esc(nm(S.a.mere))):S.a.mere&&!vide('mere')?note('s',[`<b>${esc(nm(S.a.mere))}</b> n’a pas de pouvoir à perdre.`]):'')+touches('mere'),
+singe(){const v=(S.a.singe||[]).map(P),stop=v.some(loupVu);return'<p class="dim">Il agit une seule nuit dans la partie. Ne touche personne s’il attend.</p>'+grid('singe',live().filter(p=>p.role!=='singe'),p=>v.includes(p))+v.slice(-1).map(p=>p.role?carte(p):`<div class="res">Carte de ${esc(p.name)} pas encore notée.</div>${btn('open','Noter sa carte',p.id,'ghost')}`).join('')+(stop?note('s',['<b>C’est un loup.</b> Le Singe Savant meurt à l’aube.']):'')+(stop&&!held('singe').length&&S.a.comedien!=='singe'?'<p>Note qui est le Singe Savant ci-dessous pour que sa mort soit comptée.</p>':'')},
 soeurs:()=>'<p>Elles se concertent en silence. Rien à noter.</p>',
 freres:()=>'<p>Ils se concertent en silence. Rien à noter.</p>',
 boulanger:()=>'<p>Il ouvre et referme les yeux. Rien à noter.</p>',
@@ -715,7 +732,7 @@ const passe=()=>{if(S.tamb&&S.tamb===S.cap){S.q.push({t:'tamb',id:S.tamb,c:1});S
 const servantes=v=>{const l=live().filter(p=>p.role==='servante');return(l.length?l:S.comp.servante&&!held('servante').length?live().filter(p=>!p.role):[]).filter(p=>p.id!==v&&!S.lovers?.includes(p.id)&&!nul(p))};
 const reprise=(s,p)=>{const r=p.role;p.pris=s.id;Object.assign(s,{role:r,ex:1,charmed:false,nul:false,hit:false,model:p.model,choice:p.choice});if(r==='enfant'&&p.turned)s.turned=true;if(isWolf(s))s.nl=S.n;
   ({sorciere:['soin','poison'],ipl:['infect'],renard:['renard'],juge:['juge'],pyromane:['pyro'],singe:['singe']}[r]||[]).forEach(k=>delete S.used[k]);if(S.cap===s.id)S.cap=null;log(s.name+' (Servante) récupère la carte '+rn(r)+' de '+p.name+'.')};
-const vote=(id=sel)=>{const p=P(id);if(!p.role)p.role=selRole;S.votes++;
+const vote=(id=sel)=>{if(S.acc?.some(x=>x.n))log('Voix : '+S.acc.filter(x=>x.n).sort((a,b)=>b.n-a.n).map(x=>nm(x.id)+' '+x.n).join(', ')+'.');const p=P(id);if(!p.role)p.role=selRole;S.votes++;
   if(!p.pris&&p.role==='idiot'&&!p.graced&&ok(p)){p.graced=p.noVote=true;if(S.cap===p.id)S.cap=null;log(p.name+' est l’Idiot du Village : gracié, mais il ne vote plus.')}
   else{if(!p.pris&&p.role==='ange'&&S.votes===1)S.win='L’Ange';kill(p.id,'vote')}
   S.voted=true;sel=null;selRole='';T.run=0};
@@ -724,18 +741,18 @@ const garde=()=>{if(S.n&&S.phase!=='fin')ranger()};
 const top=()=>scrollTo(0,0);
 const A={
 tab(v){tab=v;sel=null;draw();top()},undo(){if(H.length){S=JSON.parse(H.pop());old();sel=null;selRole='';peek=false;save();draw()}},
-demo:()=>mut(()=>{const l='Inès,Hugo,Salomé,Karim,Jeanne,Théo,Lina,Paul,Maëlle,Oscar,Nora,Malo,Alice,Yanis,Zoé,Adam,Rose,Léo'.split(',');for(let i=0,m=cards()-need();i<m;i++)names(l[S.players.length]||'Joueur '+(S.players.length+1))}),toPret:()=>{mut(()=>S.phase='pret');top()},toRoles:()=>{mut(()=>S.phase='roles');top()},retourJ:()=>{mut(()=>S.phase='joueurs');top()},dia:v=>diapo(+v),photos(v){phDe=v;phDit='';home=true;vue='photos';draw();top()},phret(){vue=null;phDit='';if(phDe){home=false;phDe=''}draw();top()},
+demo:()=>mut(()=>{const l='Inès,Hugo,Salomé,Karim,Jeanne,Théo,Lina,Paul,Maëlle,Oscar,Nora,Malo,Alice,Yanis,Zoé,Adam,Rose,Léo'.split(',');for(let i=0,m=cards()-need();i<m;i++)names(l[S.players.length]||'Joueur '+(S.players.length+1))}),bas(v){if(S.phase===v)return;defil[S.phase]=scrollY;S.phase=v;save();draw();scrollTo(0,defil[v]||0)},toPret:()=>{mut(()=>S.phase='pret');top()},toRoles:()=>{mut(()=>S.phase='roles');top()},retourJ:()=>{mut(()=>S.phase='joueurs');top()},dia:v=>diapo(+v),photos(v){phDe=v;phDit='';home=true;vue='photos';draw();top()},phret(){vue=null;phDit='';if(phDe){home=false;phDe=''}draw();top()},
 phok(v){try{localStorage.setItem(PH+v,attente[0]);phDit=rn(v)+' : photo enregistrée.';attente.shift()}catch{pherr='Plus de place pour les photos sur ce téléphone. Retire-en une, puis recommence.';attente=[]}draw();top()},phno(){attente.shift();draw();top()},
 phvoir(v){$('dlg').className='dia avecph';$('dlg').innerHTML=`<div class="im">${face(v)}</div><h2>${esc(rn(v))}</h2><div class="row">${btn('phx','Retirer la photo',v,'g')}${btn('close','Fermer','','ghost g')}</div>`;$('dlg').showModal()},phx(v){try{localStorage.removeItem(PH+v)}catch{}$('dlg').close();phDit='';draw()},
 aide:()=>aideListe(),aide1:v=>aideMot(v),toJoueurs:()=>{mut(()=>S.phase='joueurs');top()},
 up:v=>mut(()=>{const l=S.players;[l[v-1],l[v]]=[l[v],l[v-1]]}),down:v=>mut(()=>{const l=S.players;v=+v;[l[v+1],l[v]]=[l[v],l[v+1]]}),del:v=>mut(()=>S.players.splice(v,1)),
 toNuit0:()=>{mut(zero);top()},toCartes:()=>{mut(()=>S.phase='cartes');top()},more:v=>mut(()=>{const k=role(v).k;S.comp[v]=(S.comp[v]||0)+k;if(k>1)S.comp[v]=k}),less:v=>mut(()=>{S.comp[v]-=role(v).k;if(S.comp[v]<=0)delete S.comp[v]}),
-autres(){autres=!autres;draw()},nb:v=>mut(()=>S.nb=Math.min(24,Math.max(6,(S.nb||12)+ +v))),auto:v=>mut(()=>{S.comp=proposer(S.nb||12,v);S.idee=v}),
+autres(){autres=!autres;draw()},nb:v=>mut(()=>S.nb=Math.min(24,Math.max(6,nbj()+ +v))),auto:v=>mut(()=>{S.comp=proposer(nbj(),v);S.idee=v}),
 fill:()=>mut(()=>{const l=need()-cards()+(S.comp.villageois||0);if(l>0)S.comp.villageois=l;else delete S.comp.villageois}),
 next0:()=>{mut(()=>{const l=rows0(),i=l.indexOf(S.z);if(i<l.length-1)S.z=l[i+1];else go()});top()},prev0:()=>{mut(()=>{const l=rows0();S.z=l[l.indexOf(S.z)-1]});top()},
 set0:v=>mut(()=>{const k=v.split('|')[0],p=P(id2(v));if(!cap0(k))return;if(k==='voleur')S.a.voleur=null;if(p.role===k)p.role=null;else{if(held(k).length>=cap0(k))held(k)[0].role=null;p.role=k;if(S.a.loups===p.id)S.a.loups=null}}),
 go:()=>{mut(go);top()},
-pick(v){mut(()=>{const k=v.split('|')[0];tog(S.a,k,id2(v));if(k==='loups'){S.a.soin=null;S.a.infect=null;if(S.a.gml===S.a.loups)S.a.gml=null;if(!S.a.loups||S.a.loups2===S.a.loups)S.a.loups2=null}if(k==='loups2'){S.a.soin=null;if(S.a.gml===S.a.loups2)S.a.gml=null}if(k==='gml')S.a.soin=null})},
+pick(v){mut(()=>{const k=v.split('|')[0];tog(S.a,k,id2(v));if(k==='loups'){S.a.soin=null;S.a.infect=null;S.a.faux=null;if(S.a.gml===S.a.loups)S.a.gml=null;if(!S.a.loups||S.a.loups2===S.a.loups)S.a.loups2=null}if(k==='loups2'){S.a.soin=null;if(S.a.gml===S.a.loups2)S.a.gml=null}if(k==='gml')S.a.soin=null})},
 lover:v=>mut(()=>{const i=id2(v);if(S.lovers){S.a.l1=S.lovers.includes(i)?S.lovers.find(x=>x!==i):i;S.lovers=null}else if(S.a.l1===i)S.a.l1=null;else if(S.a.l1){S.lovers=[S.a.l1,i];S.a.l1=null}else S.a.l1=i}),
 model:v=>mut(()=>tog(held('enfant')[0],'model',id2(v))),choice:v=>mut(()=>held('chienloup')[0].choice=v),sect:v=>mut(()=>S.sect=togL(S.sect,id2(v),99)),flute:v=>mut(()=>S.a.flute=togL(S.a.flute,id2(v),2)),
 vol:x=>mut(()=>{const p=P(S.a.voleur)||held('voleur')[0];S.a.voleur=p.id;if(S.center){const i=S.center.indexOf(x);if(i>=0)S.center[i]=p.role}p.role=x}),
@@ -746,22 +763,23 @@ goto(v){sel=null;mut(()=>S.step=v);top()},
 next(){sel=null;mut(()=>{const l=steps(),o=all(),a=S.a,k=S.step;
   const nx=l.find(x=>o.indexOf(x)>o.indexOf(k));if(nx)S.step=nx;else dawn()});top()},
 spare:v=>mut(()=>S.dawn.d.splice(v,1)),
-apply(){sel=null;T={left:300,run:0};mut(()=>{const d=S.dawn.d,o=suite().ours;S.ours=o;S.dawn=null;S.phase='jour';if(!d.length)log('Aucun mort au réveil.');lever(d)});top()},
+apply(){sel=null;T={left:300,run:0};mut(()=>{const d=S.dawn.d,o=suite().ours;S.ours=o;S.dawn=null;S.phase='jour';if(!d.length)log('Aucun mort au réveil.');lever(d);chrono=false;S.acc=S.corbeau&&!P(S.corbeau).dead?[{id:S.corbeau,n:2}]:[]});top()},
 elec:v=>mut(()=>{tog(S,'cap',id2(v));if(S.tamb===S.cap)S.tamb=null}),nuit1:()=>{mut(()=>{if(S.cap)log(nm(S.cap)+' est élu Capitaine.');startNight()});top()},
 tambo(){sel=sel==='tamb'?null:'tamb';draw()},tamb:v=>{sel=null;mut(()=>{tog(S,'tamb',id2(v));log(S.tamb?nm(S.tamb)+' est nommé Tambour.':'Plus de Tambour.')})},
 stamb:v=>mut(()=>{S.q.shift();S.tamb=id2(v);log(nm(S.tamb)+' est nommé Tambour.')}),
 evl:()=>evListe(),evp:v=>evCarte(v),evn:v=>evAdd(v,0),evt:v=>evAdd(v,1),evoff:v=>mut(()=>{const x=S.ev[v];x.off=1;log('Carte du Tambour terminée : '+ev(x.id).nom+'.');if(S.q[0]?.t==='carte')S.q.shift()}),
 evx:v=>mut(()=>{log('Carte du Tambour retirée : '+ev(S.ev[v].id).nom+'.');S.ev=S.ev.filter((x,i)=>i!==+v)}),
 evu:v=>mut(()=>{S.ev[v].s=S.n;log('Carte du Tambour utilisée : '+ev(S.ev[v].id).nom+'.')}),
+chrono(){chrono=!chrono;draw()},acc(){sel=sel==='acc'?null:'acc';draw()},aca:v=>mut(()=>{const i=id2(v),l=S.acc||[];S.acc=l.some(x=>x.id===i)?l.filter(x=>x.id!==i):[...l,{id:i,n:S.corbeau===i?2:0}]}),acp:v=>mut(()=>S.acc[v].n++),acm:v=>mut(()=>S.acc[v].n--),acx:v=>mut(()=>S.acc.splice(v,1)),
 capo(){sel=sel==='cap'?null:'cap';draw()},cap:v=>{sel=null;mut(()=>{S.cap=id2(v);S.capW=null;passe();log(nm(S.cap)+' devient Capitaine.')})},
 vsel(v){const i=id2(v);sel=sel===i?null:i;selRole='';draw()},vote:()=>{mut(()=>{const p=P(sel);if(!p.role)p.role=selRole;if(servantes(p.id).length){S.q.push({t:'serv',id:p.id});sel=null;selRole=''}else vote()});top()},
 servq:v=>mut(()=>S.q[0].s=S.q[0].s===id2(v)?null:id2(v)),servok:()=>{mut(()=>{const q=S.q.shift();if(q.on&&q.s)reprise(P(q.s),P(q.id));vote(q.id)});top()},
 egal:()=>{mut(()=>{S.votes++;S.voted=true;T.run=0;const b=live().find(p=>p.role==='bouc');log('Égalité au vote.');if(b&&ok(b)){kill(b.id,'égalité (Bouc Émissaire)');S.ban=[];S.q.push({t:'bouc',id:b.id})}});top()},
 novote:()=>{mut(()=>{S.votes++;S.voted=true;T.run=0;log('Personne n’est éliminé par le vote.')});top()},
-revote:()=>mut(()=>{evOn().forEach(x=>{if(['mecont','enthou'].includes(x.id))x.fait=1});S.voted=false;log('Le village revote (carte du Tambour).')}),
+revote:()=>mut(()=>{evOn().forEach(x=>{if(['mecont','enthou'].includes(x.id))x.fait=1});S.voted=false;S.acc=[];log('Le village revote (carte du Tambour).')}),
 potion:v=>mut(()=>{delete S.used[v];evOn().forEach(x=>{if(x.id==='cueil')x.fait=1})}),
-juge:()=>mut(()=>{S.used.juge=1;S.voted=false;log('Le Juge Bègue impose un second vote.')}),
-singe(v){mut(()=>{const l=S.a.singe||[],i=id2(v);if(l.includes(i))S.a.singe=l.filter(x=>x!==i);else if(!l.some(x=>isWolf(P(x))))S.a.singe=[...l,i]})},
+juge:()=>mut(()=>{S.used.juge=1;S.voted=false;S.acc=[];log('Le Juge Bègue impose un second vote.')}),
+singe(v){mut(()=>{const l=S.a.singe||[],i=id2(v);if(l.includes(i))S.a.singe=l.filter(x=>x!==i);else if(!l.some(x=>loupVu(P(x))))S.a.singe=[...l,i]})},
 quel:v=>mut(()=>{const p=P(S.q.shift().id);p.role=v;if(p.pris)P(p.pris).role=v;log(p.name+' était '+rn(v)+'.')}),
 show:v=>montre(P(+v)),vis:v=>visuel(v.split('|')[0],id2(v)),
 flairR:v=>mut(()=>S.a.flairR=v),renard(v){mut(()=>{S.a.flairR=null;const l=flair(),i=id2(v);S.a.renard=l.includes(i)?l.filter(x=>x!==i):l.length<3?[...l,i]:l})},
@@ -783,7 +801,7 @@ open:v=>sheet(+v),close:()=>$('dlg').close(),mkill:v=>{$('dlg').close();mut(()=>
 tmin(){T.run?T.run-=6e4:T.left=Math.max(60,T.left-60);draw()},tplus(){T.run?T.run+=6e4:T.left+=60;draw()},
 trun(){if(T.run){T.left=Math.max(0,(T.run-Date.now())/1000);T.run=0}else{try{T.ac=T.ac||new AudioContext()}catch{}T.run=Date.now()+(T.left||300)*1000}draw()}};
 const C={
-serv:(v,x,e)=>mut(()=>{const q=S.q[0],l=servantes(q.id);q.on=e.checked;q.s=q.on&&l.length===1?l[0].id:null}),ck:(v,x,e)=>mut(()=>S.a[v+'_k']=e.checked)};
+serv:(v,x,e)=>mut(()=>{const q=S.q[0],l=servantes(q.id);q.on=e.checked;q.s=q.on&&l.length===1?l[0].id:null}),faux:(v,x,e)=>mut(()=>S.a.faux=e.checked),ck:(v,x,e)=>mut(()=>S.a[v+'_k']=e.checked)};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b&&!b.disabled)A[b.dataset.a](b.dataset.v)});
 // réduit la photo avant de l'enregistrer
 async function reduire(fi){const b=await createImageBitmap(fi),k=Math.min(1,640/Math.max(b.width,b.height)),c=document.createElement('canvas');c.width=Math.round(b.width*k);c.height=Math.round(b.height*k);c.getContext('2d').drawImage(b,0,0,c.width,c.height);return c.toDataURL('image/jpeg',.76)}
