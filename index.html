@@ -62,6 +62,7 @@ label{display:block;margin:10px 0}label.row{display:flex}
 .tui{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.tui button{background:var(--pan);padding:8px;display:block}.tui svg,.tui img{display:block;width:100%;aspect-ratio:5/6;object-fit:cover;border-radius:8px}.tui b{display:block;margin-top:6px;line-height:1.15;font-size:16px;overflow-wrap:anywhere}.tui small{color:var(--dim)}
 dialog.dia{width:100vw;max-width:none;height:100dvh;max-height:none;border-radius:0;background:var(--bg);padding:16px;text-align:center}.dia .im{width:min(78vw,calc(50dvh*.83),420px);margin:0 auto 14px}.dia .im svg,.dia .im img{display:block;width:100%;max-height:54dvh;object-fit:contain;border-radius:14px}.dia .ph{margin:8px auto 18px;font-size:20px}.dia .row{max-width:480px;margin:10px auto}.ge{color:#8fd6b4;font-weight:700}.me{color:#ff827c;font-weight:700}
 .fbtn{position:relative;background:var(--hi);border-radius:10px;min-height:46px;display:flex;align-items:center;justify-content:center;margin:0;padding:8px 12px;overflow:hidden;cursor:pointer}.fbtn input{position:absolute;inset:0;opacity:0;height:100%;cursor:pointer}.fbtn:focus-within{outline:3px solid var(--red)}
+.coche{background:var(--pan);border-radius:14px;padding:16px;font-size:20px;gap:14px;cursor:pointer}.coche input{width:30px;min-height:30px;height:30px}
 .rep{font:600 40px/1.05 "Grenze Gotisch",Georgia,serif;margin:0}.pre{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}.pre button{padding:8px 4px}.pre button[aria-pressed=true]{background:var(--bone);color:#0d2224;font-weight:700}
 .fil{display:grid;gap:4px}.fil button{display:flex;justify-content:space-between;align-items:center;gap:12px;text-align:left;background:var(--pan);min-height:44px;padding:6px 12px}.fil small{color:var(--dim);font-size:15px;text-align:right}.fil [aria-current]{box-shadow:inset 0 0 0 2px var(--bone);opacity:1}.fil button:disabled{opacity:.65}
 .mort{padding:10px 0;border-bottom:1px solid #234448;gap:14px}.mort svg{width:64px;flex:none;border-radius:8px}.mort b{font-size:20px}.mort p{margin:0}
@@ -344,7 +345,7 @@ const trier=()=>S.q.sort((a,b)=>rang(a.t)-rang(b.t));
 const lever=d=>{S.reveil=true;d.forEach(x=>kill(x.id,x.c));if(S.capW&&!S.cap)S.q.push({t:'cap',id:S.capW});if(S.tambW&&!S.tamb)S.q.push({t:'tamb',id:S.tambW});S.capW=S.tambW=null;S.reveil=false;evs().forEach((x,i)=>{if(x.s===S.n&&!x.off)S.q.push({t:'carte',i})});trier()};
 const rang=k=>({cap:1,tamb:2,carte:3})[k]||0;
 function kill(id,c){const p=P(id);if(p.dead)return;p.dead=c;p.nuit=S.n;p.quand=(S.phase==='nuit'||S.reveil?'Nuit ':'Jour ')+S.n;log(p.name+(p.role?' ('+rn(p.role)+')':'')+' est éliminé : '+Maj(c)+'.');
-  if(p.role)after(p);else S.q.push({t:'role',id});
+  if(p.role){if(!p.pris)after(p)}else S.q.push({t:'role',id});
   if(p.role==='loup'&&S.comp.ipl&&!held('ipl').length){if(S.comp.loup)S.q.push({t:'ipl',id});else p.role='ipl'}
   // capitaine mort de jour : son successeur n'est désigné qu'au réveil suivant
   if(S.cap===id){S.cap=null;if(S.reveil)S.q.push({t:'cap',id});else S.capW=id}
@@ -455,7 +456,7 @@ nuit(){const k=S.step,c=role(k),l=steps(),i=l.indexOf(k);let h=`<p class="dim">R
   const who=k==='loups'?live().filter(isWolf):live().filter(p=>p.role===k),rp=rappel(k),cu=S.custom.some(x=>x.id===k);
   if(who.length)h+=`<p class="dim">${list(who)}</p>`;else if(k==='sorciere'&&S.a.comedien===k)h+='<p class="dim">Jouée cette nuit par le Comédien</p>';if(cu&&c.d)h+=`<p>${esc(c.d)}</p>`;
   h+=rp;
-  if(k==='loups'){const nl=live().filter(p=>p.turned&&p.nl===S.n-1);if(nl.length)h+=note('f',nl.map(p=>`<b>${esc(p.name)}</b> (${p.role==='enfant'?'Enfant Sauvage, modèle mort':'infecté'}) se réveille avec la meute pour la première fois.`))+nl.filter(p=>p.role==='enfant').map(p=>ecran('enfant',p.id,'à '+esc(p.name))).join('');const f=live().find(p=>p.role==='fille');if(f&&ok(f))h+=`<p class="dim">${esc(f.name)} (Petite Fille) peut espionner.</p>`}
+  if(k==='loups'){const nl=live().filter(p=>isWolf(p)&&p.nl===S.n-1);if(nl.length)h+=note('f',nl.map(p=>`<b>${esc(p.name)}</b> (${p.role==='enfant'?'Enfant Sauvage, modèle mort':p.turned?'infecté':'Servante devenue loup'}) se réveille avec la meute pour la première fois.`))+nl.filter(p=>p.role==='enfant').map(p=>ecran('enfant',p.id,'à '+esc(p.name))).join('');const f=live().find(p=>p.role==='fille');if(f&&ok(f))h+=`<p class="dim">${esc(f.name)} (Petite Fille) peut espionner.</p>`}
   if(k==='sorciere'&&evOn().some(x=>x.id==='cueil'&&!x.fait)&&(S.used.soin||S.used.poison))h+=`<h3>Potion en plus</h3><div class="row">${[['soin','Potion de vie'],['poison','Potion de mort']].filter(x=>S.used[x[0]]).map(x=>btn('potion',x[1],x[0],'g')).join('')}</div>`;
   if(who.length&&!wolfCard(k)&&k!=='loups'&&who.every(nul))h+=note('s',['<b>Pouvoir perdu</b> (Mère des Loups). Appelle-le quand même, sans effet, pour ne rien révéler.']);
   else if(spent(k))h+=note('s',[({renard:'<b>Le Renard a perdu son flair.</b>',sorciere:'<b>La Sorcière n’a plus de potion.</b>',singe:'<b>Le Singe Savant a déjà fait ses visites.</b>',pyromane:'<b>Le Pyromane a déjà mis le feu.</b>'})[k]+' Tu peux l’appeler quand même, sans effet, pour ne rien révéler.']);
@@ -477,9 +478,7 @@ jour(){let h=`<h2>${S.voted?'Le vote est passé':'Débat et vote'}</h2>`;
   ${rappel('vote')}<h3>Qui est éliminé par le vote ?</h3>${grid('vsel',live(),p=>sel===p.id)}`;
   const p=!S.voted&&P(sel);
   if(p){if(!p.role)h+=`<h3>Quelle carte avait ${esc(p.name)} ?</h3>${gridR('vrole',left(),selRole)}`;
-    const sv=live().find(x=>x.role==='servante'&&x!==p&&!S.lovers?.includes(x.id));
-    h+=`<p>${btn('vote','Éliminer '+esc(p.name),'','main','style="width:100%" '+(p.role||selRole?'':'disabled'))}</p>`;
-    if(sv)h+=`<p>${btn('serv',esc(sv.name)+' (Servante) prend sa carte',sv.id,'ghost','style="width:100%" '+(p.role||selRole?'':'disabled'))}</p>`}
+    h+=`<p>${btn('vote','Éliminer '+esc(p.name),'','main','style="width:100%" '+(p.role||selRole?'':'disabled'))}</p>`}
   if(!S.voted)h+=`<p class="row">${btn('egal','Égalité','','ghost g')}${btn('novote','Personne','','ghost g')}</p>`;
   else{const rv=evOn().filter(x=>['mecont','enthou'].includes(x.id)&&!x.fait);if(rv.length)h+=rappel('apres',rv)+`<p>${btn('revote','Revoter maintenant','','','style="width:100%"')}</p>`}
   if(S.voted&&live().some(x=>x.role==='juge'&&ok(x))&&!S.used.juge)h+=`<p>${btn('juge','Le Juge Bègue impose un second vote','','ghost','style="width:100%"')}</p>`;
@@ -616,6 +615,7 @@ const carte=p=>`<p class="ecran">${btn('show',`Montrer la carte de ${esc(p.name)
 const montre=p=>plein(`<span class="im">${pic(p.role)}</span><b>${esc(rn(p.role))}</b>`);
 const TOUR={voyante:'la Voyante',loups:'les loups',sorciere:'la Sorcière'};
 const Q={
+serv:q=>{const l=servantes(q.id),p=P(q.id),s=P(q.s);return`<h2>${esc(p.name)} est éliminé</h2><p class="dim">${esc(rn(p.role))}</p><label class="row coche"><input type="checkbox" data-c="serv" ${q.on?'checked':''}><span>${l.length===1?`<b>${esc(l[0].name)}</b> (Servante Dévouée)`:'La Servante Dévouée'} a récupéré son rôle</span></label>${q.on&&l.length>1?`<h3>Qui est la Servante ?</h3>${grid('servq',l,x=>x.id===q.s)}`:''}${q.on&&s?note('s',[`<b>${esc(s.name)}</b> devient <b>${esc(rn(p.role))}</b>, avec un pouvoir tout neuf.`,`La carte de <b>${esc(p.name)}</b> n’a aucun effet à sa mort.`]):''}`},
 carte:q=>{const x=evs()[q.i];if(!x)return'<p>Cette carte a été retirée.</p>';const e=ev(x.id),R=RAP[x.id]||{},t=R.vote?.(x),n=Object.keys(R).filter(k=>TOUR[k]);return`<p class="dim">Carte du Tambour à jouer maintenant</p><h2>${esc(e.nom)}</h2><p class="say">${esc(e.d)}</p>${t?note('f',[t]):''}${n.length?`<p class="dim">Si tu la gardes, elle sera rappelée cette nuit pendant le tour de ${n.map(k=>TOUR[k]).join(' et de ').replace('de les','des')}.</p>`:''}<p>${btn('evoff','C’est fait, effacer la carte',q.i,'','style="width:100%"')}</p><p class="dim">${e.ty==='p'?'Son effet est permanent : si tu la gardes, elle reste affichée toute la partie.':'Si tu la gardes, elle s’effacera toute seule demain.'}</p>`},
 tamb:q=>`<h2>${q.c?esc(nm(q.id))+' devient Capitaine':'Le Tambour est mort'}</h2><h3>Nouveau Tambour, choisi par le Capitaine</h3>${grid('stamb',live().filter(p=>p.id!==S.cap),()=>0)}`,
 ipl:q=>`<h2>Quel loup était ${esc(nm(q.id))} ?</h2><div class="grid duo">${['loup','ipl'].map(k=>btn('quel',pic(k)+esc(rn(k)),k)).join('')}</div>`,
@@ -625,7 +625,7 @@ role:q=>`<h2>Quelle carte avait ${esc(nm(q.id))} ?</h2>${gridR('qrole',left())}`
 chasseur:q=>`<h2>${esc(nm(q.id))} était le Chasseur</h2><h3>Qui emporte-t-il ?</h3>${grid('tir',live(),()=>0)}`,
 cap:q=>`<h2>Le Capitaine est mort</h2><h3>Successeur choisi par ${esc(nm(q.id))}</h3>${grid('succ',live(),()=>0)}`,
 bouc:q=>`<h2>Le Bouc Émissaire est sacrifié</h2><h3>Qui ne votera pas demain ?</h3>${grid('ban',live(),p=>S.ban?.includes(p.id))}`};
-const tags=p=>[p.metier,S.cap===p.id&&'Capitaine',S.tamb===p.id&&'Tambour',S.lovers?.includes(p.id)&&'Amoureux',p.turned&&'Devenu loup',p.role==='chienloup'&&p.choice,p.charmed&&'Charmé',p.noVote&&'Ne vote pas',p.hit&&(p.role==='marionnettiste'?'Ne parle plus':'A perdu sa 1re vie'),p.bomb&&!p.dead&&'Bombe',p.role==='renard'&&S.used.renard&&'Flair perdu',p.nul&&'Pouvoir perdu',S.lastSalv===p.id&&'Protégé cette nuit',S.players.some(e=>e.role==='enfant'&&e.model===p.id)&&'Modèle',S.sect?.includes(p.id)&&'Cible du Sectaire',p.note].filter(Boolean);
+const tags=p=>[p.ex&&'Ancienne Servante',p.pris&&'Carte prise par la Servante',p.metier,S.cap===p.id&&'Capitaine',S.tamb===p.id&&'Tambour',S.lovers?.includes(p.id)&&'Amoureux',p.turned&&'Devenu loup',p.role==='chienloup'&&p.choice,p.charmed&&'Charmé',p.noVote&&'Ne vote pas',p.hit&&(p.role==='marionnettiste'?'Ne parle plus':'A perdu sa 1re vie'),p.bomb&&!p.dead&&'Bombe',p.role==='renard'&&S.used.renard&&'Flair perdu',p.nul&&'Pouvoir perdu',S.lastSalv===p.id&&'Protégé cette nuit',S.players.some(e=>e.role==='enfant'&&e.model===p.id)&&'Modèle',S.sect?.includes(p.id)&&'Cible du Sectaire',p.note].filter(Boolean);
 const clock=()=>{const s=Math.max(0,Math.round(T.run?(T.run-Date.now())/1000:T.left));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
 const F={cartes:['toJoueurs',()=>nWolf()?'Entrer les joueurs':'Ajoute au moins un loup',()=>nWolf()>0],joueurs:['toPret',()=>{const d=cards()-need();return d>0?`Il manque ${d} joueur${d>1?'s':''}`:d<0?`${-d} joueur${d<-1?'s':''} en trop`:'Continuer'},()=>cards()===need()&&nWolf()>0],election:['nuit1',()=>S.cap?'Commencer la nuit 1':'Continuer sans capitaine',()=>1],roles:['toNuit0','Commencer la nuit 0',()=>1],nuit0:['next0',()=>S.z===rows0().at(-1)?'Élire le Capitaine':'Suivant',()=>1],montrer:['nextShow','Joueur suivant',()=>1],nuit:['next',()=>S.step===steps().at(-1)?'Réveiller le village':fait(S.step)||muet(S.step)?'Suivant':'Passer sans choisir',()=>1],aube:['apply','C’est annoncé, continuer',()=>1],jour:['night','Le village s’endort',()=>S.voted],fin:['again','Nouvelle partie',()=>1]};
 const etat=()=>S.phase==='fin'?'Partie terminée':S.phase==='election'?'Élection du Capitaine':S.n||S.phase==='nuit0'?(['aube','jour'].includes(S.phase)?'Jour ':'Nuit ')+S.n+', '+live().length+' en vie':cards()+' cartes choisies';
@@ -644,11 +644,11 @@ function draw(){
   const w=winner(),q=S.q[0];let h='';
   if(tab==='village')h=`<h2>Le village</h2><p class="dim">Touche un joueur pour corriger quoi que ce soit.</p><ul>${S.players.map(p=>`<li><button class="pl ${p.dead?'dead':''}" data-a="open" data-v="${p.id}"><b>${esc(p.name)}</b> ${p.role?esc(rn(p.role)):'<span class="dim">carte à identifier</span>'}<br>${p.dead?`<span class="tag">Mort : ${cause(p.dead)}</span>`:''}${tags(p).map(t=>`<span class="tag">${esc(t)}</span>`).join('')}</button></li>`).join('')}</ul>${g?`<h3>Pouvoirs utilisés</h3><p class="dim">${[['soin','Potion de vie'],['poison','Potion de mort'],['infect','Infection'],['renard','Flair du Renard'],['juge','Second vote'],['pyro','Incendie'],['singe','Visites du Singe']].filter(x=>S.used[x[0]]).map(x=>x[1]).join(', ')||'Aucun pour l’instant'}${S.noPow?'. Les villageois ont perdu leurs pouvoirs.':''}</p>`:''}`;
   else if(tab==='journal')h=`<h2>Journal</h2>${S.log.length?`<ul>${S.log.slice().reverse().map(l=>`<li><span class="dim">${esc(l.w)}</span><br>${esc(l.t)}</li>`).join('')}</ul>`:'<p class="dim">Les événements de la partie s’inscriront ici.</p>'}<p>${btn('stop',sel==='stop'?'Confirmer l’arrêt de la partie':'Arrêter la partie','','ghost')}</p>`;
-  else if(q){const mo=S.phase==='jour'&&!S.voted&&q.t!=='carte'?morts():[];h=Q[q.t](q)+(mo.length?`<h3 style="margin-top:32px">Déjà annoncés</h3><ul>${mo.map(p=>`<li><b>${esc(p.name)}</b> (${esc(rn(p.role))})<br>${cause(p.dead)}</li>`).join('')}</ul>`:'')}
+  else if(q){const mo=S.phase==='jour'&&!S.voted&&!['carte','serv'].includes(q.t)?morts():[];h=Q[q.t](q)+(mo.length?`<h3 style="margin-top:32px">Déjà annoncés</h3><ul>${mo.map(p=>`<li><b>${esc(p.name)}</b> (${esc(rn(p.role))})<br>${cause(p.dead)}</li>`).join('')}</ul>`:'')}
   else h=(w&&S.phase!=='fin'?`<div class="res al"><b>Victoire : ${esc(w)}</b><p>${btn('end','Terminer la partie',w)}</p></div>`:'')+V[S.phase]();
   $('m').innerHTML=h;
   const f=tab==='partie'&&!q&&F[S.phase];
-  $('ft').innerHTML=`<div class="row">${btn('undo','Annuler','','ghost',H.length?'':'disabled')}${tab!=='partie'?btn('tab','Revenir à la partie','partie','main'):q?(q.t==='bouc'?btn('qdone','Valider','','main'):q.t==='carte'?btn('qdone','Garder, continuer','','main'):['role','ipl'].includes(q.t)?'<span class="g"></span>':btn('qdone','Personne','','main')):f?btn(f[0],typeof f[1]==='function'?f[1]():f[1],'','main',f[2]()?'':'disabled'):'<span class="g"></span>'}</div>`}
+  $('ft').innerHTML=`<div class="row">${btn('undo','Annuler','','ghost',H.length?'':'disabled')}${tab!=='partie'?btn('tab','Revenir à la partie','partie','main'):q?(q.t==='bouc'?btn('qdone','Valider','','main'):q.t==='serv'?btn('servok','Continuer','','main',q.on&&!q.s?'disabled':''):q.t==='carte'?btn('qdone','Garder, continuer','','main'):['role','ipl'].includes(q.t)?'<span class="g"></span>':btn('qdone','Personne','','main')):f?btn(f[0],typeof f[1]==='function'?f[1]():f[1],'','main',f[2]()?'':'disabled'):'<span class="g"></span>'}</div>`}
 function sheet(id){const p=P(id);$('dlg').className='';$('dlg').innerHTML=`<form id="fs" data-v="${id}"><label>Prénom<input id="s_n" value="${esc(p.name)}"></label><label>Carte<select id="s_r">${opts(inGame(),p.role,'À identifier')}</select></label>${p.role?`<p class="dim">${esc(role(p.role).d)}</p>`:''}
 <label>Métier ou charge<select id="s_m">${opts(MET.map(m=>({id:m,nom:m})),p.metier,'Aucun')}</select></label>
 ${[['c','Capitaine',S.cap===id],['t','Devenu loup',p.turned],['h','Charmé',p.charmed],['l','Amoureux',S.lovers?.includes(id)],['v','Ne vote pas',p.noVote],['p','Pouvoir perdu',p.nul],['b','Bombe posée',p.bomb],...(p.role==='renard'?[['f','Flair perdu',S.used.renard]]:[])].map(([k,t,v])=>`<label class="row"><input type="checkbox" id="s_${k}" ${v?'checked':''}> ${t}</label>`).join('')}
@@ -661,9 +661,13 @@ const rest=()=>{const u=S.players.filter(p=>!p.role),n=(S.comp.villageois||0)-he
 const go=()=>{rest();if(S.lovers?.length===2)log('Amoureux : '+S.lovers.map(nm).join(' et ')+'.');sel=null;S.gid=S.t0=Date.now();S.phase='election'};
 const zero=()=>{S.phase='nuit0';S.a={};S.z=rows0()[0]};
 const passe=()=>{if(S.tamb&&S.tamb===S.cap){S.q.push({t:'tamb',id:S.tamb,c:1});S.tamb=null}};
-const vote=()=>{const p=P(sel);if(!p.role)p.role=selRole;S.votes++;
-  if(p.role==='idiot'&&!p.graced&&ok(p)){p.graced=p.noVote=true;if(S.cap===p.id)S.cap=null;log(p.name+' est l’Idiot du Village : gracié, mais il ne vote plus.')}
-  else{if(p.role==='ange'&&S.votes===1)S.win='L’Ange';kill(p.id,'vote')}
+// Servante encore en vie et libre de prendre une carte ; à défaut, les joueurs qui pourraient l'être
+const servantes=v=>{const l=live().filter(p=>p.role==='servante');return(l.length?l:S.comp.servante&&!held('servante').length?live().filter(p=>!p.role):[]).filter(p=>p.id!==v&&!S.lovers?.includes(p.id)&&!nul(p))};
+const reprise=(s,p)=>{const r=p.role;p.pris=s.id;Object.assign(s,{role:r,ex:1,charmed:false,nul:false,hit:false,model:p.model,choice:p.choice});if(r==='enfant'&&p.turned)s.turned=true;if(isWolf(s))s.nl=S.n;
+  ({sorciere:['soin','poison'],ipl:['infect'],renard:['renard'],juge:['juge'],pyromane:['pyro'],singe:['singe']}[r]||[]).forEach(k=>delete S.used[k]);if(S.cap===s.id)S.cap=null;log(s.name+' (Servante) récupère la carte '+rn(r)+' de '+p.name+'.')};
+const vote=(id=sel)=>{const p=P(id);if(!p.role)p.role=selRole;S.votes++;
+  if(!p.pris&&p.role==='idiot'&&!p.graced&&ok(p)){p.graced=p.noVote=true;if(S.cap===p.id)S.cap=null;log(p.name+' est l’Idiot du Village : gracié, mais il ne vote plus.')}
+  else{if(!p.pris&&p.role==='ange'&&S.votes===1)S.win='L’Ange';kill(p.id,'vote')}
   S.voted=true;sel=null;selRole='';T.run=0};
 const names=t=>t.split(/[,;\n]/).map(x=>x.trim()).filter(Boolean).forEach(name=>S.players.push({id:S.uid++,name}));
 const garde=()=>{if(S.n&&S.phase!=='fin')ranger()};
@@ -697,15 +701,15 @@ evl:()=>evListe(),evp:v=>evCarte(v),evn:v=>evAdd(v,0),evt:v=>evAdd(v,1),evoff:v=
 evx:v=>mut(()=>{log('Carte du Tambour retirée : '+ev(S.ev[v].id).nom+'.');S.ev=S.ev.filter((x,i)=>i!==+v)}),
 evu:v=>mut(()=>{S.ev[v].s=S.n;log('Carte du Tambour utilisée : '+ev(S.ev[v].id).nom+'.')}),
 capo(){sel=sel==='cap'?null:'cap';draw()},cap:v=>{sel=null;mut(()=>{S.cap=id2(v);S.capW=null;passe();log(nm(S.cap)+' devient Capitaine.')})},
-vsel(v){const i=id2(v);sel=sel===i?null:i;selRole='';draw()},vote:()=>{mut(vote);top()},
-serv:v=>{mut(()=>{const s=P(+v),p=P(sel);const r=p.role||selRole;p.role='servante';s.role=r;s.charmed=false;s.nul=false;s.hit=false;({sorciere:['soin','poison'],ipl:['infect'],renard:['renard'],juge:['juge'],pyromane:['pyro'],singe:['singe']}[r]||[]).forEach(k=>delete S.used[k]);if(S.cap===s.id)S.cap=null;log(s.name+' (Servante) prend la carte '+rn(r)+' de '+p.name+'.');vote()});top()},
+vsel(v){const i=id2(v);sel=sel===i?null:i;selRole='';draw()},vote:()=>{mut(()=>{const p=P(sel);if(!p.role)p.role=selRole;if(servantes(p.id).length){S.q.push({t:'serv',id:p.id});sel=null;selRole=''}else vote()});top()},
+servq:v=>mut(()=>S.q[0].s=S.q[0].s===id2(v)?null:id2(v)),servok:()=>{mut(()=>{const q=S.q.shift();if(q.on&&q.s)reprise(P(q.s),P(q.id));vote(q.id)});top()},
 egal:()=>{mut(()=>{S.votes++;S.voted=true;T.run=0;const b=live().find(p=>p.role==='bouc');log('Égalité au vote.');if(b&&ok(b)){kill(b.id,'égalité (Bouc Émissaire)');S.ban=[];S.q.push({t:'bouc',id:b.id})}});top()},
 novote:()=>{mut(()=>{S.votes++;S.voted=true;T.run=0;log('Personne n’est éliminé par le vote.')});top()},
 revote:()=>mut(()=>{evOn().forEach(x=>{if(['mecont','enthou'].includes(x.id))x.fait=1});S.voted=false;log('Le village revote (carte du Tambour).')}),
 potion:v=>mut(()=>{delete S.used[v];evOn().forEach(x=>{if(x.id==='cueil')x.fait=1})}),
 juge:()=>mut(()=>{S.used.juge=1;S.voted=false;log('Le Juge Bègue impose un second vote.')}),
 singe(v){mut(()=>{const l=S.a.singe||[],i=id2(v);if(l.includes(i))S.a.singe=l.filter(x=>x!==i);else if(!l.some(x=>isWolf(P(x))))S.a.singe=[...l,i]})},
-quel:v=>mut(()=>{const p=P(S.q.shift().id);p.role=v;log(p.name+' était '+rn(v)+'.')}),
+quel:v=>mut(()=>{const p=P(S.q.shift().id);p.role=v;if(p.pris)P(p.pris).role=v;log(p.name+' était '+rn(v)+'.')}),
 show:v=>montre(P(+v)),vis:v=>visuel(v.split('|')[0],id2(v)),
 flairR:v=>mut(()=>S.a.flairR=v),renard(v){mut(()=>{S.a.flairR=null;const l=flair(),i=id2(v);S.a.renard=l.includes(i)?l.filter(x=>x!==i):l.length<3?[...l,i]:l})},
 tirc:v=>mut(()=>{S.q.shift();kill(id2(v),'Colosse')}),
@@ -726,7 +730,7 @@ open:v=>sheet(+v),close:()=>$('dlg').close(),mkill:v=>{$('dlg').close();mut(()=>
 tmin(){T.run?T.run-=6e4:T.left=Math.max(60,T.left-60);draw()},tplus(){T.run?T.run+=6e4:T.left+=60;draw()},
 trun(){if(T.run){T.left=Math.max(0,(T.run-Date.now())/1000);T.run=0}else{try{T.ac=T.ac||new AudioContext()}catch{}T.run=Date.now()+(T.left||300)*1000}draw()}};
 const C={
-ck:(v,x,e)=>mut(()=>S.a[v+'_k']=e.checked)};
+serv:(v,x,e)=>mut(()=>{const q=S.q[0],l=servantes(q.id);q.on=e.checked;q.s=q.on&&l.length===1?l[0].id:null}),ck:(v,x,e)=>mut(()=>S.a[v+'_k']=e.checked)};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b&&!b.disabled)A[b.dataset.a](b.dataset.v)});
 // réduit la photo avant de l'enregistrer
 async function prendre(fi){const id=present()[dia].id;try{const b=await createImageBitmap(fi),k=Math.min(1,520/Math.max(b.width,b.height)),c=document.createElement('canvas');c.width=Math.round(b.width*k);c.height=Math.round(b.height*k);c.getContext('2d').drawImage(b,0,0,c.width,c.height);localStorage.setItem(PH+id,c.toDataURL('image/jpeg',.78))}catch{pherr='La photo n’a pas pu être enregistrée. Essaie une autre image, ou retire une ancienne photo.'}draw();diapo(dia)}
