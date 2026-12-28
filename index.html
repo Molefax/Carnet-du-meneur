@@ -228,9 +228,9 @@ const near=(id,k)=>{const l=S.players.filter(p=>!p.dead||p.id===id),i=l.findInde
 
 // ---------- étapes de nuit
 // un loup mort dont le village a vu la carte : inutile d'appeler encore le Grand Méchant Loup
-const loupConnu=()=>S.players.some(p=>p.dead&&(p.turned?statut(p):!p.pris&&wolfCard(p.role)));
-// annoncé au village à la mort : infecté, changé par le Tambour, et Enfant Sauvage transformé ou non (sauf si la Servante a pris sa carte)
-const statut=p=>!p.dead?'':p.role==='enfant'?p.pris?'':p.turned?'Il était transformé en loup':'Il n’était pas transformé':p.turned?'Il était '+(p.inf==='t'?'devenu loup':'infecté'):'';
+const loupConnu=()=>S.players.some(p=>p.dead&&(isWolf(p)&&!wolfCard(p.role)?statut(p):!p.pris&&wolfCard(p.role)));
+// annoncé au village à la mort : infecté, changé par le Tambour, Enfant Sauvage transformé ou non, choix du Chien-Loup (ces deux-là sauf si la Servante a pris la carte)
+const statut=p=>!p.dead?'':p.role==='enfant'?p.pris?'':p.turned?'Il était transformé en loup':'Il n’était pas transformé':p.role==='chienloup'&&p.choice&&!p.pris?p.choice==='loup'?'Il avait choisi d’être loup':'Il avait choisi d’être chien'+(p.turned?p.inf==='t'?', puis il est devenu loup':', puis il a été infecté':''):p.turned?'Il était '+(p.inf==='t'?'devenu loup':'infecté'):'';
 const mot=p=>statut(p)&&`<br><b>${statut(p)}</b>`;
 const all=()=>ORDER.flatMap(k=>k[0]==='@'?S.custom.filter(c=>c.when===k.slice(1)).map(c=>c.id):[k]);
 const known=()=>S.players.filter(p=>wolfCard(p.role)).length>=nWolf()||S.comp.voleur>0;
