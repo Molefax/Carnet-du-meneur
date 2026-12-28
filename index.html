@@ -892,7 +892,10 @@ qdone:()=>mut(()=>S.q.shift()),
 night(){sel=null;mut(()=>{S.players.forEach(p=>{if(p.banned){p.noVote=p.banned=false}});(S.ban||[]).forEach(i=>{const p=P(i);if(!p.noVote)p.noVote=p.banned=true});S.ban=null;startNight()});top()},
 end:v=>{mut(()=>{S.win=v;log('Victoire : '+v+'.');S.phase='fin'});top()},stop(){if(sel!=='stop'){sel='stop';draw();return}sel=null;tab='partie';mut(()=>S.phase='fin');top()},
 cacher:()=>cache2(),regl(){vue='regl';home=true;recu=null;draw();top()},rest:v=>restaure(v==='1'),restno(){recu=null;draw();top()},
-sv(){const f=fichier('application/json','json'),a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=f.name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),6e4);sauvee('Fichier créé : '+f.name+'. Il est dans tes téléchargements.')},
+async sv(){const f=fichier('application/json','json');
+  // version claude.ai : elle a sa propre façon d'enregistrer un fichier
+  if(window.claude?.use){let ok=false;try{const d=await window.claude.use('downloads');if(d){await d.save({filename:f.name,data:f});ok=true}}catch{}if(ok)sauvee('Fichier créé : '+f.name+'.');else{svDit='Le fichier n’a pas été enregistré.';draw()}return}
+  const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=f.name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),6e4);sauvee('Fichier créé : '+f.name+'. Il est dans tes téléchargements.')},
 svp(){navigator.share({files:[fichier('text/plain','txt')]}).then(()=>sauvee('Sauvegarde envoyée.')).catch(()=>{})},
 menu(){home=true;neuf=false;vue=null;sel=null;draw();top()},hist(){vue='hist';suppr=false;copie=null;draw();top()},fiche(v){vue=+v;suppr=false;copie=null;draw();top()},suppr(v){if(!suppr){suppr=true;draw();return}hist=hist.filter(g=>g.id!==+v);if(S.phase==='fin'&&S.gid===+v){S=fresh({custom:S.custom});H=[];save()}saveHist();A.hist()},
 copie(v){const g=+v===S.gid&&S.phase==='fin'?fiche():hist.find(x=>x.id===+v);navigator.clipboard?.writeText(texte(g)).then(()=>{copie=g.id;draw()}).catch(()=>{})},
