@@ -12,7 +12,7 @@
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
 html{background:var(--bg)}
-body::before{content:"";position:fixed;left:0;right:0;top:0;height:100lvh;z-index:-1;background:var(--bg) url(img/fond.webp) center bottom/cover}
+body::before{content:"";position:fixed;left:0;right:0;top:0;height:100lvh;z-index:-1;background:var(--bg) var(--fc,url(img/fond.webp)) center bottom/cover}
 body{margin:0;color:var(--ink);font:17px/1.45 "Alegreya Sans",system-ui,sans-serif;overflow-x:clip}
 h1,h2{font-family:"Grenze Gotisch",Georgia,serif;font-weight:600;line-height:1.05;margin:0}
 h2{font-size:32px}h3{font-size:18px;margin:22px 0 8px}p{margin:8px 0}
@@ -30,7 +30,7 @@ button:disabled{opacity:.4;cursor:default}
 [hidden]{display:none!important}
 </style></head><body>
 <style>
-header{position:relative;height:168px;overflow:hidden;background:var(--bg) url(img/fond-nuit.webp) center bottom/cover}
+header{position:relative;height:168px;overflow:hidden;background:var(--bg) var(--fh,url(img/fond-nuit.webp)) center bottom/cover}
 header.jour{background-image:url(img/fond-jour.webp)}
 header div{position:absolute;left:16px;top:10px;right:84px}
 header h1{font-size:33px;white-space:nowrap}header div{text-shadow:0 1px 3px #000,0 0 14px #000c}
@@ -94,11 +94,13 @@ dialog.plein{width:100vw;max-width:none;height:100dvh;max-height:none;border-rad
 <script>
 // Illustrations originales des rôles : art(id, nom, camp) renvoie un SVG 200 x 240 qui contient l'image img/<id>.webp
 const DESSINS=["ancien", "ancien1", "ange", "artificier", "autre", "bouc", "chasseur", "chevalier", "chienloup", "colosse", "comedien", "corbeau", "cupidon", "enfant", "fille", "flute", "freres", "gitane", "gml", "idiot", "infecte", "ipl", "juge", "lgb", "loup", "loupne", "marion1", "marionnettiste", "mere", "ours", "pyromane", "renard", "salvateur", "sectaire", "servante", "singe", "soeurs", "sorciere", "villageois", "voleur", "voyante", "vv"];
+// décors des tours de la nuit : t-<id> pour le bandeau, c-<id> derrière le texte
+const LIEUX=["corbeau", "loups", "renard", "salvateur", "sorciere", "voyante"];
 // version en un seul fichier : les images sont incluses dans la page (CARNET_IMG)
-const SRC=(()=>{const o={};for(const k of DESSINS){const d=window.CARNET_IMG?.[k];o[k]=d?URL.createObjectURL(new Blob([Uint8Array.from(atob(d),c=>c.charCodeAt(0))],{type:'image/webp'})):`img/${k}.webp`}return o})();
+const SRC=(()=>{const o={};for(const k of[...DESSINS,...LIEUX.flatMap(k=>['t-'+k,'c-'+k])]){const d=window.CARNET_IMG?.[k];o[k]=d?URL.createObjectURL(new Blob([Uint8Array.from(atob(d),c=>c.charCodeAt(0))],{type:'image/webp'})):`img/${k}.webp`}return o})();
 const art=(id,nom='',camp='v')=>`<svg viewBox="0 0 200 240" role="img" aria-label="${String(nom).replace(/[&<>"]/g,'')}"><rect width="200" height="240" fill="#07090b"/><image href="${SRC[id]||SRC.autre}" width="200" height="240"/></svg>`;
 // chargées à l'avance, pour s'afficher aussitôt quand le meneur montre son écran
-addEventListener('load',()=>setTimeout(()=>{window.__pre=[...DESSINS.map(k=>SRC[k]),...(window.CARNET_IMG?[]:['img/fond-jour.webp','img/fond-nuit.webp'])].map(u=>{const i=new Image();i.src=u;return i})},600));
+addEventListener('load',()=>setTimeout(()=>{window.__pre=[...Object.values(SRC),...(window.CARNET_IMG?[]:['img/fond-jour.webp','img/fond-nuit.webp'])].map(u=>{const i=new Image();i.src=u;return i})},600));
 // carte cassée en deux, en gris : chaque moitié suit la même cassure, puis s'écarte
 const brise=(()=>{let n=0;const L='104,0 88,34 112,66 84,104 116,140 90,178 110,210 98,240';
 return(id,nom='',camp='v')=>{const s=art(id,nom,camp).replace(/^<svg[^>]*>|<\/svg>$/g,''),u=++n,
@@ -600,6 +602,8 @@ non:()=>({r:'renard',g:1,t:'Non',s:'Aucun loup parmi les trois. Tu perds ton fla
 charme:()=>({r:'flute',t:'Tu es charmé',s:'Le Joueur de Flûte t’a envoûté.'}),
 amour:()=>({r:'cupidon',t:'Vous êtes amoureux',s:S.lovers.map(nm).join(' et ')+'. Si l’un meurt, l’autre meurt aussi.'}),
 victime:p=>({r:'sorciere',t:p.name,s:'Victime des loups cette nuit.'})};
+// décor du rôle appelé, sinon le village
+const decor=k=>[['--fh','t-'],['--fc','c-']].forEach(([v,q])=>LIEUX.includes(k)?document.body.style.setProperty(v,`url("${new URL(SRC[q+k],document.baseURI).href}")`):document.body.style.removeProperty(v));
 const plein=h=>{$('dlg').className='plein';$('dlg').innerHTML=`<button data-a="close">${h}<span class="dim">Toucher pour fermer</span></button>`;if(!$('dlg').open)$('dlg').showModal()};
 const img=m=>`<span class="im ${m.g?'gris':''}">${m.b?brise(m.r,rn(m.r),role(m.r)?.camp):m.c?art(m.r,m.t,m.c):pic(m.r)}</span>`;
 const visuel=(k,id)=>{const m=MSG[k](P(id));plein(`${img(m)}<b>${esc(m.t)}</b><span class="ph">${esc(m.s)}</span>`)};
@@ -797,14 +801,14 @@ function reglVue(){const n=PHk().length,x=recu,dit=svDit;svDit='';
   <div class="menu">${btn('sv','Enregistrer le fichier<small>Dans les téléchargements</small>','','main')}${peutEnvoyer()?btn('svp','Envoyer la sauvegarde<small>Drive, mail, message…</small>'):''}<label class="fbtn">Restaurer une sauvegarde<input id="svf" type="file"></label></div>
   <h2 style="margin-top:34px">Réglages</h2><label class="row coche"><input type="checkbox" data-c="veille" ${reg.veille?'checked':''} ${navigator.wakeLock?'':'disabled'}><span>Garder l’écran allumé pendant la partie</span></label>${navigator.wakeLock?'':'<p class="dim">Ce navigateur ne le permet pas.</p>'}`}
 function accueil(){const g=enCours(),k=(a,t,d,c='')=>btn(a,t+(d?`<small>${d}</small>`:''),'',c);
-  $('hd').className='';$('ti').textContent='Carnet du meneur';$('su').textContent='Partie de loup-garou';$('nav').hidden=$('ft').hidden=true;
+  decor('');$('hd').className='';$('ti').textContent='Carnet du meneur';$('su').textContent='Partie de loup-garou';$('nav').hidden=$('ft').hidden=true;
   if(vue){$('m').innerHTML=vue==='photos'?photosVue():vue==='tous'?tousVue():vue==='regl'?reglVue():historique();return}
   $('m').innerHTML=`<div class="trio">${['voyante','loup','sorciere'].map(pic).join('')}</div><div class="menu">`+(neuf?`<h2>Nouvelle partie</h2><p class="dim">Elle remplace la partie enregistrée.</p>${k('memes','Mêmes joueurs, même compo','','main')}${k('zero','Repartir de zéro','','')}${k('retour','Retour','','ghost')}`
    :(g?k('reprendre',S.phase==='fin'?'Revoir la partie':'Reprendre',etat(),'main'):'')+k('neuve','Nouvelle partie','',g?'':'main')+k('tousr','Tous les rôles',roles().length+' cartes et leur pouvoir')+k('photos','Prendre mes cartes en photo',(n=>n?n+' carte'+(n>1?'s':'')+' en photo':'')(roles().filter(x=>photo(x.id)).length))+k('hist','Historique',hist.length?hist.length+' partie'+(hist.length>1?'s':''):'Aucune partie pour l’instant')+k('regl','Sauvegarde et réglages',reg.sauve?'Dernière sauvegarde : '+dateC(reg.sauve):'Jamais sauvegardé'))+(stock?'':'<p class="dim">Ce navigateur ne permet pas d’enregistrer : la partie sera perdue si tu fermes la page.</p>')+'</div>'}
 function draw(){veille();
   if(home)return accueil();$('nav').hidden=$('ft').hidden=false;
   const g=!!S.n||['nuit0','election'].includes(S.phase),day=['aube','jour','election'].includes(S.phase);
-  $('hd').className=day?'jour':'';$('ti').textContent=S.phase==='fin'?'Fin de partie':S.phase==='election'?'Élection':g?(day?'Jour ':'Nuit ')+S.n:'Carnet du meneur';
+  decor(tab!=='partie'?'':S.phase==='nuit'?S.step:S.phase==='nuit0'?S.z==='loup'?'loups':S.z:'');$('hd').className=day?'jour':'';$('ti').textContent=S.phase==='fin'?'Fin de partie':S.phase==='election'?'Élection':g?(day?'Jour ':'Nuit ')+S.n:'Carnet du meneur';
   $('su').textContent=g?live().length+' en vie, '+(!known()?'loups à noter':'dont '+live().filter(isWolf).length+' loup'+(live().filter(isWolf).length>1?'s':'')):'Partie de loup-garou';
   $('nav').innerHTML=[['partie','Partie'],['village','Village'],['journal','Journal']].map(([a,b])=>btn('tab',b,a,'',`aria-current="${tab===a}"`)).join('')+btn('menu','Menu')+(g&&S.phase!=='fin'?btn('cacher','<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M3 12s3.500-6 9-6 9 6 9 6-3.500 6-9 6-9-6-9-6Z"/><circle cx="12" cy="12" r="2.600"/><path d="M4 20 20 4"/></svg>','','oeil','aria-label="Cacher l’écran"'):'');$('nav').className=g&&S.phase!=='fin'?'oe':'';
   const w=winner(),q=S.q[0];let h='';
