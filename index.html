@@ -199,7 +199,7 @@ const SINGEQ=['Qui fait mourir le Singe Savant, en plus des cartes Loup ?',[[AS
 const MORTQ=(l,t)=>['Que dit-on à sa mort ?',[[lp(14),'Conseil au meneur : garder le secret sur '+l+' peut être drôle.'],[TB,t,1]]];
 const RENQ=['Le Renard passe-t-il avant ou après les loups ?',[[lp(24),'Avant, juste après la Voyante.'],[bo(23),'Après, à la suite de la Sorcière.',1]]];
 const BOUCQ=['Égalité avec un Capitaine et un Bouc Émissaire en vie : qui décide ?',[[lp(12),'Le Capitaine départage.'],[lp(10),'Le Bouc Émissaire meurt à la place des joueurs à égalité.'],[AP,'Les deux sont possibles : tu choisis le condamné, ou tu touches « Égalité, le Bouc meurt ».',1]]];
-const SERVQ=['Si elle prend la carte de l’Enfant Sauvage ou du Chien-Loup ?',[[lp(13),'Son nouveau rôle recommence comme à la première nuit. Elle devrait donc choisir elle-même un modèle ou un camp.'],[AP,'Elle garde le modèle ou le camp que le mort avait choisi.',1]]];
+const SERVQ=['Si elle prend un rôle qui agit la première nuit ?',[[lp(13),'Elle joue sa nouvelle carte comme si c’était la première nuit. Aucun de ces rôles n’est cité.'],[AP,'La nuit suivante, l’Enfant Sauvage choisit un modèle, le Chien-Loup son camp, et le Juge Bègue te montre un signe. Pour Cupidon, le premier couple reste et il n’y en a pas de second.',1]]];
 const RG={
 gen:{s:lp('6 à 12'),r:['Un joueur éliminé montre sa carte et ne communique plus avec les autres. Tout le monde a le droit de mentir, mais pas de montrer sa carte.','Le Capitaine est élu par ceux qui votent, avec le plus de voix. Il ne peut pas refuser. Son vote compte double et il départage les égalités.','Quand le Capitaine meurt, il désigne son successeur.','Le village gagne quand il n’y a plus de loup. Les loups gagnent quand il ne reste qu’eux.','Si tout le monde est mort, personne ne gagne (p. 10).'],
  d:[['Égalité au vote, sans Capitaine',[['Boîte de base, p. 4','On revote entre les joueurs à égalité. Encore égalité : personne ne meurt.'],[bo(7),'Pareil : un second vote, puis personne.'],[lp(10),'Le Bouc Émissaire meurt, s’il est en jeu.'],[AP,'C’est toi qui conclus : un joueur, le Bouc Émissaire ou personne.',1]]],
@@ -245,16 +245,18 @@ voleur:{s:lp(13),r:['On ajoute deux Simples Villageois au paquet. Après la dist
 comedien:{s:lp(13),r:['Avant la partie, tu poses au centre trois cartes à pouvoir, visibles de tous. Jamais des loups.','Chaque nuit, il peut en montrer une et utiliser son pouvoir jusqu’à la nuit suivante. La carte sort ensuite du jeu.','Avec le Voleur, pose d’abord ses deux cartes, puis les trois du Comédien.'],a:['Un pouvoir qui sert de jour est à appliquer à la main.']},
 chienloup:{s:lp(14),r:['La première nuit, il choisit son camp : simple villageois ou loup. C’est définitif.','S’il choisit loup, il se réveille et dévore avec la meute chaque nuit, et gagne avec elle.','S’il choisit villageois, il dort la nuit et joue comme un simple villageois.'],d:[MORTQ('le camp qu’il avait choisi','On annonce s’il avait choisi chien ou loup.'),GMLQ],f:[SINGEQ],a:['S’il a choisi loup, il compte comme loup pour le Renard et le Montreur d’Ours.']},
 enfant:{s:lp(14),r:['La première nuit, il choisit un joueur modèle.','Tant que son modèle est en vie, il est villageois, même si ce modèle est un loup.','Si son modèle est éliminé, il devient loup : il se réveille avec la meute dès la nuit suivante et gagne avec elle.','Il a le droit de voter contre son modèle.'],d:[MORTQ('ce qu’il était devenu','On annonce s’il était transformé ou non.'),GMLQ],f:[SINGEQ],a:['Une fois transformé, il compte comme loup pour le Renard et le Montreur d’Ours.']},
-servante:{s:lp(13),r:['Après un vote, avant qu’on retourne la carte du condamné, elle peut se montrer et prendre cette carte, sans la dévoiler. Laisse-lui un instant pour se décider.','Elle joue ce rôle dès la nuit suivante, avec un pouvoir tout neuf.','Elle ne récupère pas l’état du mort (infecté, amoureux, charmé, Capitaine). Elle perd aussi le charme et la charge de Capitaine qu’elle avait, mais reste infectée si elle l’était.','Amoureuse, elle ne peut pas utiliser son pouvoir.','Si elle devient Joueur de Flûte, dis-lui qui est déjà charmé.'],d:[SERVQ],a:['La carte prise n’a aucun effet à la mort de son premier propriétaire (pas de tir du Chasseur, par exemple).']},
+servante:{s:lp(13),r:['Après un vote, avant qu’on retourne la carte du condamné, elle peut se montrer et prendre cette carte, sans la dévoiler. Laisse-lui un instant pour se décider.','Elle joue ce rôle dès la nuit suivante, avec un pouvoir tout neuf.','Elle ne récupère pas l’état du mort (infecté, amoureux, charmé, Capitaine). Elle perd aussi le charme et la charge de Capitaine qu’elle avait, mais reste infectée si elle l’était.','Amoureuse, elle ne peut pas utiliser son pouvoir.','Si elle devient Joueur de Flûte, dis-lui qui est déjà charmé.'],f:[SERVQ],a:['La carte prise n’a aucun effet à la mort de son premier propriétaire (pas de tir du Chasseur, par exemple).']},
 flute:{s:lp(15),r:['Il joue seul. Chaque nuit, après les autres, il charme deux nouveaux joueurs, jamais lui-même.','Tu touches les charmés, puis ils se réveillent pour se reconnaître.','Il gagne dès que tous les autres survivants sont charmés, peu importe qui a tué les autres.','Les charmés gardent leur pouvoir et leur camp. Les loups peuvent être charmés. Un amoureux charmé ne charme pas l’autre.','Ni le Salvateur ni la Sorcière n’y peuvent rien.','Infecté, il devient loup et ne charme plus.']},
-ange:{s:lp(15),r:['Il joue seul. S’il est éliminé au premier tour, par le vote, les loups ou le poison, il gagne et la partie s’arrête.','Sinon, il devient simple villageois.','Rappelle au village qu’il est dans la partie : les débats du premier jour n’en seront que plus vifs.'],d:[['Quand commence le premier tour ?',[[lp(15),'Avec l’Ange, la partie s’ouvre sur un débat et un vote, avant la première nuit.'],[AP,'Pas de vote avant la nuit 1. Le premier tour, c’est la nuit 1 et le vote qui suit.',1]]],['Et s’il est amoureux ?',[[bo(21),'Il oublie son but et cherche à survivre avec l’autre.'],[AP,'Elle n’en tient pas compte : il gagne quand même s’il meurt au premier tour.',1]]]]},
+ange:{s:lp(15),r:['Il joue seul. S’il est éliminé au premier tour, par le vote, les loups ou le poison, il gagne et la partie s’arrête.','Sinon, il devient simple villageois.','Rappelle au village qu’il est dans la partie : les débats du premier jour n’en seront que plus vifs.'],d:[['Quand commence le premier tour ?',[[lp(15),'Avec l’Ange, la partie s’ouvre sur un débat et un vote, avant la première nuit.'],[AP,'Pas de vote avant la nuit 1. Le premier tour, c’est la nuit 1 et le vote qui suit.',1]]],['Et s’il est amoureux ?',[[lp(15),RI],[bo(21),'Il oublie son but et cherche à survivre avec l’autre.',1]]]]},
 sectaire:{s:lp('15 et 16'),r:['Il joue seul et n’a pas de pouvoir.','Avant la partie, tu partages le village en deux groupes, selon un critère visible annoncé à voix haute (lunettes, barbe…). Ils n’ont pas besoin d’être égaux.','Il gagne seul quand tous les joueurs du groupe opposé au sien sont éliminés.','Infecté, il devient loup.'],a:['Il doit être encore en vie pour gagner.']}};
 const LIVRET='https://cdn.svc.asmodee.net/production-asmodeeca/uploads/2023/07/WerewolvesThePact_FR_Rules.pdf',ART25='https://www.asmodee.fr/tout-savoir-sur-les-nouveaux-personnages-des-loups-garous-de-thiercelieux-a-decouvrir-dans-ledition-collector-25-ans/';
 const TY={i:'Effet immédiat',d:'Effet différé',p:'Effet permanent'},ev=id=>EV.find(e=>e.id===id);
 const CAMP={v:'Village',l:'Loups',a:'Ambigus',s:'Solitaires'};
 const MET=['Fermier','Confesseur','Barbier','Tavernier','Boulanger','Rebouteux','Institutrice','Châtelain','Bailli','Vagabond'];
-const ORDER=['salvateur','comedien','singe','voyante','soeurs','freres','corbeau','pyromane','artificier','@avant','loups','boulanger','lgb','gml','mere','sorciere','renard','gitane','flute','@apres'];
+const ORDER=['salvateur','comedien','singe','voyante','soeurs','freres','juge','enfant','chienloup','corbeau','pyromane','artificier','@avant','loups','boulanger','lgb','gml','mere','sorciere','renard','gitane','flute','@apres'];
 const SKIP0=['villageois','ipl'];
+// rôles de première nuit : rappelés seulement si la Servante vient d'en prendre la carte
+const NEUF=['juge','enfant','chienloup'];
 const KEY='carnet-meneur-1';
 // x.s : jour où la carte prend effet. La nuit qui suit ce jour en fait encore partie.
 const jourCourant=()=>S.phase==='nuit'?S.n-1:S.n;
@@ -285,11 +287,11 @@ const P=id=>S.players.find(p=>p.id===id),nm=id=>P(id)?.name||'?';
 const live=()=>S.players.filter(p=>!p.dead);
 const wolfCard=r=>role(r)?.camp==='l';
 const isWolf=p=>wolfCard(p.role)||p.turned||(p.role==='chienloup'&&p.choice==='loup');
-// passé le premier tour, l'Ange devient simple villageois
-const camp=p=>isWolf(p)?'l':p.role==='ange'&&S.n>1?'v':role(p.role)?.camp;
+// passé le premier tour, ou s'il est amoureux, l'Ange devient simple villageois
+const camp=p=>isWolf(p)?'l':p.role==='ange'&&(S.n>1||S.lovers?.includes(p.id))?'v':role(p.role)?.camp;
 const log=t=>S.log.push({w:S.n?(S.phase==='nuit'||S.reveil?'Nuit ':'Jour ')+S.n:'Début',t});
 const mut=f=>{H.push(JSON.stringify(S));if(H.length>60)H.shift();f();trier();save();draw()};
-const held=r=>S.players.filter(p=>p.role===r);
+const held=r=>S.players.filter(p=>p.role===r),porte=r=>held(r).find(p=>!p.dead)||held(r)[0];
 const cards=()=>Object.values(S.comp).reduce((a,b)=>a+b,0);
 const need=()=>S.players.length+(S.comp.voleur?2:0);
 const nWolf=()=>roles().filter(r=>r.camp==='l').reduce((a,r)=>a+(S.comp[r.id]||0),0);
@@ -309,6 +311,7 @@ const steps=()=>all().filter(k=>{
   // une carte pas encore attribuée reste appelée : son porteur est forcément en vie
   const here=live().some(p=>pouv(p)===k)||(S.comp[k]||0)-(S.hors||[]).filter(x=>x===k).length>held(k).length;
   if(folle()){if(k==='loups')return meute().length>0;if(k==='voyante')return live().some(isWolf);if(['gml','lgb','mere','sorciere'].includes(k))return false}
+  if(NEUF.includes(k))return live().some(p=>p.role===k&&p.neuf===S.n);
   if(k==='loups')return live().some(isWolf)||!known();
   if(k==='boulanger')return live().some(p=>p.metier==='Boulanger');
   if(k==='soeurs'||k==='freres')return here&&S.n>1&&S.n%2===1;
@@ -345,7 +348,7 @@ const inactif=k=>{if(k==='loups'||(k==='voyante'&&folle()))return'';const w=live
   if(k==='gml'&&S.wolfDead)return'<b>Un loup est mort sans que le village le sache</b> : plus de seconde victime.';
   return spent(k)?({renard:'<b>Le Renard a perdu son flair.</b>',sorciere:'<b>La Sorcière n’a plus de potion.</b>',singe:'<b>Le Singe Savant a déjà fait ses visites.</b>',pyromane:'<b>Le Pyromane a déjà mis le feu.</b>',comedien:'<b>Le Comédien a déjà joué toutes ses cartes.</b>'})[k]:''};
 const titre=k=>k==='loups'?'Les loups':k==='boulanger'?'Le Boulanger':rn(k);
-const muet=k=>['soeurs','freres','boulanger'].includes(k)||!!inactif(k)||exclu(k);
+const muet=k=>['soeurs','freres','boulanger','juge'].includes(k)||!!inactif(k)||exclu(k);
 // ce qui a été choisi à cette étape, en clair
 const loupVu=p=>isWolf(p)&&!(p.turned&&p.role!=='enfant'&&!wolfCard(p.role));
 const fait=k=>{const a=S.a,l=x=>(x||[]).map(nm).join(', ');
@@ -353,6 +356,7 @@ const fait=k=>{const a=S.a,l=x=>(x||[]).map(nm).join(', ');
   if(k==='sorciere')return[a.soin&&'sauve '+nm(a.soin),a.poison&&'tue '+nm(a.poison)].filter(Boolean).join(', ');
   if(k==='comedien')return a.comedien?rn(a.comedien)+(DUR.includes(a.comedien)&&fait(a.comedien)?' : '+fait(a.comedien):''):'';
   if(k==='renard')return trioOk()?l(flair())+(reponse()?' : '+reponse():''):'';
+  if(k==='enfant')return porte(k)?.model?'modèle '+nm(porte(k).model):'';if(k==='chienloup')return({loup:'loup',chien:'chien (village)'})[porte(k)?.choice]||'';
   if(k==='flute'||k==='singe')return l(a[k]);
   return typeof a[k]==='number'?nm(a[k]):''};
 const DUR=['salvateur','voyante','renard','corbeau','pyromane','artificier','singe'];
@@ -428,7 +432,7 @@ const reponse=()=>!trioOk()?'':flair().map(P).some(sent)?'oui':known()?'non':S.a
 const trier=()=>S.q.sort((a,b)=>rang(a.t)-rang(b.t));
 const lever=d=>{S.reveil=true;d.forEach(x=>kill(x.id,x.c));if(S.capW&&!S.cap)S.q.push({t:'cap',id:S.capW});if(S.tambW&&!S.tamb)S.q.push({t:'tamb',id:S.tambW});S.capW=S.tambW=null;S.reveil=false;evs().forEach((x,i)=>{if(x.s===S.n&&!x.off)S.q.push({t:'carte',i})});trier()};
 const rang=k=>({cap:1,tamb:2,carte:3})[k]||0;
-function kill(id,c){const p=P(id);if(p.dead)return;p.dead=c;if(p.role==='ange'&&!p.pris&&!p.turned&&S.n===1&&['vote','loups','poison'].includes(c))S.win='L’Ange';S.dern=id;S.prem=S.prem||id;p.nuit=S.n;p.quand=(S.phase==='nuit'||S.reveil?'Nuit ':'Jour ')+S.n;log(p.name+(p.role?' ('+rn(p.role)+')':'')+' est éliminé : '+Maj(c)+'.'+(statut(p)?' '+statut(p)+'.':''));
+function kill(id,c){const p=P(id);if(p.dead)return;p.dead=c;if(p.role==='ange'&&!p.pris&&!p.turned&&!S.lovers?.includes(id)&&S.n===1&&['vote','loups','poison'].includes(c))S.win='L’Ange';S.dern=id;S.prem=S.prem||id;p.nuit=S.n;p.quand=(S.phase==='nuit'||S.reveil?'Nuit ':'Jour ')+S.n;log(p.name+(p.role?' ('+rn(p.role)+')':'')+' est éliminé : '+Maj(c)+'.'+(statut(p)?' '+statut(p)+'.':''));
   if(p.role){if(!p.pris)after(p)}else S.q.push({t:'role',id});
   if(p.role==='loup'&&iplN()>0&&!held('ipl').length){if(S.comp.loup)S.q.push({t:'ipl',id});else p.role='ipl'}
   // capitaine mort de jour : son successeur n'est désigné qu'au réveil suivant
@@ -457,7 +461,7 @@ function winner(){
   const f=l.find(p=>p.role==='flute'&&!p.turned);if(f&&l.every(p=>p===f||p.charmed))return'Le Joueur de Flûte';
   const s=l.find(p=>p.role==='sectaire'&&!p.turned);if(s&&S.sect?.length&&S.sect.every(i=>P(i).dead))return'L’Abominable Sectaire';
   if(!known()||!S.players.some(isWolf))return;
-  if(!w.length)return'Le village';
+  if(!w.length)return l.some(p=>p.role==='chienloup'&&!p.choice&&p.neuf>S.n)?undefined:'Le village';
   if(w.length===l.filter(p=>p.id!==bredin()||isWolf(p)).length&&!w.some(p=>p.role==='lgb'))return'Les loups-garous'}
 
 // ---------- vues
@@ -659,15 +663,17 @@ const sortV=()=>{const a=S.a;if(a.nt)return note('s',[`<b>${esc(nm(a.nt))}</b> n
   else if(!m&&aCarte('spectre'))h+=note('s',[`${n} ${saved(a.loups)?'est protégé par le Salvateur':'résiste à sa première attaque'} : il ne devient pas loup.`]);
   return h};
 const zoneSect=()=>`<h3><label for="sectT" style="margin:0">Le groupe opposé</label></h3><textarea id="sectT" data-t="sectT" rows="2" maxlength="160" autocomplete="off" placeholder="Exemple : ceux qui portent des lunettes">${esc(S.sectT||'')}</textarea>`;
+const neuve=t=>S.phase==='nuit'?note('f',['L’ancienne Servante joue ce rôle comme à la première nuit : elle '+t+'.']):'';
 const N={
+juge:()=>neuve('te montre son signe secret'),
 voleur(){const p=P(S.a.voleur)||held('voleur')[0],m=S.mid,o=m?.every(wolfCard);return(m?`<div class="res">Au centre : <b>${m.map(rn).map(esc).join('</b> et <b>')}</b></div>`:'')+(p&&!auMid('voleur')?`<h3>Carte choisie par ${esc(p.name)}</h3>`+(m?(o?note('f',['Les deux cartes sont des loups : il est obligé d’en prendre une.']):'')+`<div class="grid">${[...new Set(m)].map(k=>btn('vol',esc(rn(k)),k,'',`aria-pressed="${p.role===k}"`)).join('')}${o?'':btn('vol','Il garde sa carte','voleur','',`aria-pressed="${p.role==='voleur'}"`)}</div>`:gridR('vol',inGame(),p.role)):'')+`<p style="margin-top:18px">${btn('toMid',m?'Modifier les cartes du centre':'Noter les deux cartes du centre','','ghost','style="width:100%"')}</p>`},
 comedien(){if(S.phase==='nuit0')return`<h3>Ses 3 cartes exposées</h3>${gridR('com3',roles().filter(r=>r.camp==='v'&&!['villageois','vv'].includes(r.id)&&!S.comp[r.id]),'',S.com3)}`;
 return`<h3>Rôle joué cette nuit</h3>${gridR('com',S.com3?.length?S.com3.filter(k=>!S.comU?.includes(k)).map(role):roles().filter(r=>r.camp==='v'&&!['villageois','vv'].includes(r.id)&&!S.comp[r.id]&&!S.comU?.includes(r.id)),S.a.comedien)}${DUR.includes(S.a.comedien)?N[S.a.comedien]():S.a.comedien==='sorciere'?'<div class="res">La Sorcière sera appelée après les loups, pour lui.</div>':S.a.comedien?`<div class="res">${esc(role(S.a.comedien).d)} À appliquer à la main si ça se présente.</div>`:''}`},
 voyante(){if(folle()){const e=(S.a.espion||[]).map(P),n=live().filter(isWolf).length;return`<h3>Chaque loup espionne un joueur</h3>`+grid('espion',live(),p=>e.includes(p))+`<p class="dim">${e.length} sur ${n}.</p>`+e.slice(-1).map(p=>p.role?carte(p):'').join('')}
 const p=P(S.a.voyante);return pick('voyante',live().filter(p=>pouv(p)!=='voyante'))+(p?p.role?carte(p):`<div class="res">Carte de ${esc(p.name)} pas encore notée.</div>${btn('open','Noter sa carte',p.id,'ghost')}`:'')},
 renard(){const t=flair().map(P),m=Math.min(3,live().length)-t.length,w=t.filter(sent);return'<h3>Les 3 joueurs flairés</h3>'+grid('renard',live(),p=>t.includes(p))+(m>0?`<p class="dim">Encore ${m} joueur${m>1?'s':''} à choisir.</p>`:(known()||w.length?'':note('f',['Les loups ne sont pas tous notés : regarde les trois cartes, puis dis-moi s’il y a un loup.'])+`<div class="row">${['oui','non'].map(x=>btn('flairR',x==='oui'?'Il y a un loup':'Aucun loup',x,'g',`aria-pressed="${S.a.flairR===x}"`)).join('')}</div>`)+(reponse()?ecran(reponse(),0,'au Renard')+(reponse()==='non'&&S.a.comedien!=='renard'?note('s',['<b>Le Renard perd son flair.</b> C’est noté pour les nuits suivantes.']):''):''))},
-enfant(){const e=held('enfant')[0];return e?'<h3>Son modèle</h3>'+grid('model',live().filter(p=>p!==e),p=>e.model===p.id):''},
-chienloup(){const e=held('chienloup')[0];return e?`<div class="grid">${[['chien','Chien (village)'],['loup','Loup']].map(([a,b])=>btn('choice',b,a,'',`aria-pressed="${e.choice===a}"`)).join('')}</div>`:''},
+enfant(){const e=porte('enfant');return e?neuve('choisit son modèle')+'<h3>Son modèle</h3>'+grid('model',live().filter(p=>p!==e),p=>e.model===p.id):''},
+chienloup(){const e=porte('chienloup');return e?neuve('choisit son camp')+`<div class="grid">${[['chien','Chien (village)'],['loup','Loup']].map(([a,b])=>btn('choice',b,a,'',`aria-pressed="${e.choice===a}"`)).join('')}</div>`:''},
 sectaire:()=>zoneSect()+'<h3>Qui en fait partie ?</h3><p class="dim">Touche-les : l’appli annoncera sa victoire quand ils auront tous disparu.</p>'+grid('sect',live().filter(p=>p.role!=='sectaire'),p=>S.sect?.includes(p.id)),
 corbeau:()=>pick('corbeau')+none('corbeau'),
 pyromane:()=>'<h3>Bâtiment de</h3>'+pick('pyromane')+'<p class="dim">Utilisable une seule fois.</p>',
@@ -844,7 +850,7 @@ const carte=p=>`<p class="ecran">${btn('show',`Montrer la carte de ${esc(p.name)
 const montre=p=>plein(`<span class="im">${pic(p.role)}</span><b>${esc(rn(p.role))}</b>`);
 const TOUR={voyante:'la Voyante',loups:'les loups',sorciere:'la Sorcière'};
 const Q={
-serv:q=>{const l=servantes(q.id),p=P(q.id),s=P(q.s);return`<h2>${esc(p.name)} est éliminé</h2><p class="dim">${esc(rn(p.role))}</p><label class="row coche"><input type="checkbox" data-c="serv" ${q.on?'checked':''}><span>${l.length===1?`<b>${esc(l[0].name)}</b> (Servante Dévouée)`:'La Servante Dévouée'} a récupéré son rôle</span></label>${q.on&&l.length>1?`<h3>Qui est la Servante ?</h3>${grid('servq',l,x=>x.id===q.s)}`:''}${q.on&&s?note('s',[`<b>${esc(s.name)}</b> devient <b>${esc(rn(p.role))}</b>, avec un pouvoir tout neuf.`,`La carte de <b>${esc(p.name)}</b> n’a aucun effet à sa mort.`]):''}`},
+serv:q=>{const l=servantes(q.id),p=P(q.id),s=P(q.s);return`<h2>${esc(p.name)} est éliminé</h2><p class="dim">${esc(rn(p.role))}</p><label class="row coche"><input type="checkbox" data-c="serv" ${q.on?'checked':''}><span>${l.length===1?`<b>${esc(l[0].name)}</b> (Servante Dévouée)`:'La Servante Dévouée'} a récupéré son rôle</span></label>${q.on&&l.length>1?`<h3>Qui est la Servante ?</h3>${grid('servq',l,x=>x.id===q.s)}`:''}${q.on&&s?note('s',[`<b>${esc(s.name)}</b> devient <b>${esc(rn(p.role))}</b>, avec un pouvoir tout neuf.`+({enfant:' La nuit prochaine, elle choisira son modèle.',chienloup:' La nuit prochaine, elle choisira son camp.',juge:' La nuit prochaine, elle te montrera son signe.'}[p.role]||''),`La carte de <b>${esc(p.name)}</b> n’a aucun effet à sa mort.`]):''}`},
 carte:q=>{const x=evs()[q.i];if(!x||x.off)return'<p>Cette carte est terminée.</p>';const e=ev(x.id);return`<p class="dim">Carte du Tambour</p><h2>${esc(e.nom)}</h2><p class="say">${esc(e.d)}</p>${effet(x,q.i)}<p style="margin-top:26px">${btn('evoff',FINI.includes(x.id)?'C’est fait, effacer la carte':'Retirer la carte, sans effet',q.i,FINI.includes(x.id)?'':'ghost','style="width:100%"')}</p>${FINI.includes(x.id)?'':`<p class="dim">${e.ty==='p'?'Son effet dure toute la partie.':'Elle s’effacera toute seule une fois son effet passé.'}</p>`}`},
 bour:q=>`<h2>Le bourreau est mort</h2><h3>Successeur choisi par ${esc(nm(q.id))}</h3>${grid('bours',live(),()=>0,q.i)}`,
 tamb:q=>`<h2>${q.c?esc(nm(q.id))+' devient Capitaine':'Le Tambour est mort'}</h2><h3>Nouveau Tambour, choisi par le Capitaine</h3>${grid('stamb',live().filter(p=>p.id!==S.cap),()=>0)}`,
@@ -961,7 +967,10 @@ const zero=()=>{S.phase='nuit0';S.a={};S.z=rows0()[0]};
 const passe=()=>{if(S.tamb&&S.tamb===S.cap){S.q.push({t:'tamb',id:S.tamb,c:1});S.tamb=null}};
 // Servante encore en vie et libre de prendre une carte ; à défaut, les joueurs qui pourraient l'être
 const servantes=v=>{const l=live().filter(p=>p.role==='servante');return(l.length?l:S.comp.servante&&!held('servante').length?live().filter(p=>!p.role):[]).filter(p=>p.id!==v&&!S.lovers?.includes(p.id)&&!nul(p))};
-const reprise=(s,p)=>{const r=p.role;p.pris=s.id;Object.assign(s,{role:r,ex:1,charmed:false,nul:false,hit:false,model:p.model,choice:p.choice});if(r==='enfant'&&p.turned)s.turned=true;if(isWolf(s))s.nl=S.n;
+// tout recommence comme à la première nuit : ni modèle, ni camp, ni infection repris du mort
+const reprise=(s,p)=>{const r=p.role,av=isWolf(s);p.pris=s.id;Object.assign(s,{role:r,ex:1,charmed:false,nul:false,hit:false,model:null,choice:null,neuf:NEUF.includes(r)?S.n+1:null});if(isWolf(s)&&!av)s.nl=S.n;
+  // elle peut être dans l'autre groupe : l'opposé du Sectaire est alors le reste du village
+  if(r==='sectaire'&&S.sect?.includes(s.id)){S.sect=S.players.filter(x=>x!==s&&!S.sect.includes(x.id)).map(x=>x.id);if(S.sectT?.trim())S.sectT='Tous sauf : '+S.sectT.trim()}
   ({sorciere:['soin','poison'],ipl:['infect'],renard:['renard'],juge:['juge'],pyromane:['pyro'],singe:['singe']}[r]||[]).forEach(k=>delete S.used[k]);if(S.cap===s.id)S.cap=null;log(s.name+' (Servante) récupère la carte '+rn(r)+' de '+p.name+'.')};
 let piece='';
 // joueurs éliminés d'un coup : les plus cités (Cauchemar) ou ceux qui n'ont aucune voix (Grande méfiance)
@@ -996,7 +1005,7 @@ set0:v=>mut(()=>{const k=v.split('|')[0],p=P(id2(v));if(cap0(k)<=0)return;if(k==
 go:()=>{mut(go);top()},
 pick(v){mut(()=>{const k=v.split('|')[0];tog(S.a,k,id2(v));if(k==='loups'){S.a.nt=null;S.a.spectre=null;S.a.soin=null;S.a.infect=null;S.a.faux=null;if(S.a.gml===S.a.loups)S.a.gml=null;if(!S.a.loups||S.a.loups2===S.a.loups)S.a.loups2=null}if(k==='loups2'){S.a.soin=null;if(S.a.gml===S.a.loups2)S.a.gml=null}if(k==='gml')S.a.soin=null})},
 lover:v=>mut(()=>{const i=id2(v);if(S.lovers){S.a.l1=S.lovers.includes(i)?S.lovers.find(x=>x!==i):i;S.lovers=null}else if(S.a.l1===i)S.a.l1=null;else if(S.a.l1){S.lovers=[S.a.l1,i];S.a.l1=null}else S.a.l1=i}),
-model:v=>mut(()=>tog(held('enfant')[0],'model',id2(v))),choice:v=>mut(()=>held('chienloup')[0].choice=v),sect:v=>mut(()=>S.sect=togL(S.sect,id2(v),99)),flute:v=>mut(()=>S.a.flute=togL(S.a.flute,id2(v),2)),
+model:v=>mut(()=>tog(porte('enfant'),'model',id2(v))),choice:v=>mut(()=>{const p=porte('chienloup');p.choice=v;if(S.phase==='nuit'&&!p.turned)p.nl=v==='loup'?S.n-1:null}),sect:v=>mut(()=>S.sect=togL(S.sect,id2(v),99)),flute:v=>mut(()=>S.a.flute=togL(S.a.flute,id2(v),2)),
 vol:x=>mut(()=>{const p=P(S.a.voleur)||held('voleur')[0];S.a.voleur=p.id;if(S.mid){S.center=[...S.mid];if(x!=='voleur')S.center[S.center.indexOf(x)]='voleur'}p.role=x}),
 com:x=>mut(()=>{[...DUR,'soin','poison'].forEach(k=>{if(!live().some(p=>p.role===k))delete S.a[k]});tog(S.a,'comedien',x)}),com3:x=>mut(()=>S.com3=togL(S.com3,x,3)),whoo(){sel=sel==='who'?null:'who';draw()},who:v=>{sel=null;mut(()=>P(id2(v)).role=v.split('|')[0])},
 vrole(x){selRole=x;draw()},qrole:x=>mut(()=>{const q=S.q.shift(),p=P(q.id);p.role=x;log(p.name+' était '+rn(x)+'.');after(p)}),
