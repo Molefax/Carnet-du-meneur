@@ -1049,7 +1049,7 @@ function reglVue(){const n=PHk().length,x=recu,dit=svDit;svDit='';
   <h2 style="margin-top:34px">Mes cartes en photo</h2><div class="menu">${(n=>btn('photos',`Prendre mes cartes en photo<small>${n?n+' carte'+(n>1?'s':'')+' en photo':'Aucune pour l’instant'}</small>`,'regl'))(roles().filter(x=>photo(x.id)).length)}</div>
   <h2 style="margin-top:34px">Réglages</h2><label class="row coche"><input type="checkbox" data-c="veille" ${reg.veille?'checked':''} ${navigator.wakeLock?'':'disabled'}><span>Garder l’écran allumé pendant la partie</span></label>${navigator.wakeLock?'':'<p class="dim">Ce navigateur ne le permet pas.</p>'}`}
 // accueil : trois rôles au hasard, jamais ceux qu'on vient de voir (seulement les cartes déjà refaites)
-const REFAITES=['loup','gml','ipl','lgb','mere','chienloup','enfant'],tirage=(a=[])=>REFAITES.filter(k=>!a.includes(k)).map(k=>[Math.random(),k]).sort((x,y)=>x[0]-y[0]).slice(0,3).map(x=>x[1]);
+const REFAITES=['loup','gml','ipl','lgb','mere','chienloup','enfant','voleur','comedien','ange','flute','sectaire'],tirage=(a=[])=>REFAITES.filter(k=>!a.includes(k)).map(k=>[Math.random(),k]).sort((x,y)=>x[0]-y[0]).slice(0,3).map(x=>x[1]);
 let TRIO=tirage();
 function accueil(){const g=enCours(),k=(a,t,d,c='')=>btn(a,t+(d?`<small>${d}</small>`:''),'',c);
   decor('');$('hd').className='';$('ti').textContent='Carnet du meneur';$('su').textContent='Partie de loup-garou';$('nav').hidden=$('ft').hidden=true;
