@@ -141,13 +141,19 @@ ${
                       i,
                       'ic',
                       `aria-label="Une voix de moins pour ${esc(nm(x.id))}" ${x.n ? '' : 'disabled'}`,
-                    )}<span class="n">${x.n}</span>${btn(
-                      'acp',
-                      '+',
+                    )}${btn(
+                      'acn',
+                      x.n,
                       i,
-                      'ic',
-                      `aria-label="Une voix de plus pour ${esc(nm(x.id))}"`,
-                    )}${btn('acx', '×', i, 'ic ghost', `aria-label="Retirer ${esc(nm(x.id))}"`)}</li>`,
+                      'n',
+                      `aria-label="${x.n} voix pour ${esc(nm(x.id))}, choisir le nombre" aria-expanded="${voixDe === x.id}"`,
+                    )}${btn('acp', '+', i, 'ic', `aria-label="Une voix de plus pour ${esc(nm(x.id))}"`)}${btn(
+                      'acx',
+                      '×',
+                      i,
+                      'ic ghost',
+                      `aria-label="Retirer ${esc(nm(x.id))}"`,
+                    )}</li>${voixDe === x.id ? choixVoix(x, i, live().length - nv.length) : ''}`,
                 )
                 .join('')}</ul><p class="dim">${tot} voix notée${tot > 1 ? 's' : ''}.${
                 mx && ac.filter(x => x.n === mx).length > 1

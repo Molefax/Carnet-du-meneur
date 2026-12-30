@@ -1,0 +1,18 @@
+fermé [] 0 voix pour Alexandre, choisir le nombre
+ouvert pour Alexandre ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9', '10'] choisi ['0']
+visibles au-dessus de la barre du bas True
+après 7 : Alexandre 7, Bob 0 refermé [] | annulations 1
+après 10 : Alexandre 7, Bob 10
++ marche encore : Alexandre 7, Bob 11
+- aussi : Alexandre 6, Bob 11
+rouvert ['6']
+refermé par le même chiffre []
+un seul ouvert 1 ['11']
+annuler Alexandre 7, Bob 11 []
+nombre déjà plus haut 14 ['14']
+accusé retiré Bob 11 []
+16 joueurs, Capitaine et Corbeau : 17
+largeur 390
+sans Corbeau 15
+['Au vote : 9 voix contre Cléo et 2 contre Alexandre (dont 2 du Corbeau).', 'Le village élimine Cléo (Voyante).']
+erreurs []

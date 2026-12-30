@@ -21,7 +21,7 @@ node outils/verifie.js                  noms inconnus ou inutilisés, boutons sa
   sans eux, la page est seulement plus lourde et la relecture plus courte.
 - Un écran a changé volontairement : `python3 tests/hasard.py --contre DOSSIER` montre la différence avec une autre version
   (`git worktree add /tmp/avant HEAD`), puis `--note` enregistre la nouvelle référence. Pareil avec `tests/scenarios.py --note NOM`.
-- Voir un écran : `python3 tests/scenarios.py --captures /tmp/c page-du-jour`. Les titres y ont une police de secours : la vraie
+- Voir un écran : `python3 tests/scenarios.py --captures /tmp/captures page-du-jour`. Les titres y ont une police de secours : la vraie
   (Grenze Gotisch) vient de Google Fonts, souvent bloqué ici.
 
 ## Habitudes du projet

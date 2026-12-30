@@ -14,7 +14,7 @@ Object.assign(A, {
     top();
   },
   night() {
-    sel = null;
+    sel = voixDe = null;
     mut(() => {
       S.players.forEach(p => {
         if (p.banned) {
@@ -153,13 +153,30 @@ Object.assign(A, {
   },
   aca: v =>
     mut(() => {
+      voixDe = null;
       const i = id2(v),
         l = S.acc || [];
       S.acc = l.some(x => x.id === i) ? l.filter(x => x.id !== i) : [...l, { id: i, n: S.corbeau === i ? 2 : 0 }];
     }),
   acp: v => mut(() => S.acc[v].n++),
   acm: v => mut(() => S.acc[v].n--),
-  acx: v => mut(() => S.acc.splice(v, 1)),
+  acx: v =>
+    mut(() => {
+      voixDe = null;
+      S.acc.splice(v, 1);
+    }),
+  acn(v) {
+    const i = S.acc[v].id;
+    voixDe = voixDe === i ? null : i;
+    draw();
+    document.querySelector('.nbs')?.scrollIntoView({ block: 'nearest' });
+  },
+  acv: v =>
+    mut(() => {
+      const [i, n] = v.split('|');
+      S.acc[i].n = +n;
+      voixDe = null;
+    }),
   vsel(v) {
     piece = '';
     const i = id2(v);

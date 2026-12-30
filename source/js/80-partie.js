@@ -107,6 +107,17 @@ const reprise = (s, p) => {
 
 let piece = '';
 
+// mémo des accusations : le joueur dont on choisit le nombre de voix d'un seul appui, au lieu de toucher + plusieurs fois
+let voixDe = null;
+// de 0 à tous les votants, plus la voix double du Capitaine et les 2 voix du Corbeau
+const choixVoix = (x, i, votants) => {
+  const max = Math.max(x.n, votants + (S.cap ? 1 : 0) + (S.corbeau === x.id ? 2 : 0));
+  return `<li class="nbs" role="group" aria-label="Voix pour ${esc(nm(x.id))}">${Array.from(
+    { length: max + 1 },
+    (_, k) => btn('acv', k, i + '|' + k, '', `aria-pressed="${x.n === k}"`),
+  ).join('')}</li>`;
+};
+
 // joueurs éliminés d'un coup : les plus cités (Cauchemar) ou ceux qui n'ont aucune voix (Grande méfiance)
 const cites = () => {
   const m = carteOn('mefiance');

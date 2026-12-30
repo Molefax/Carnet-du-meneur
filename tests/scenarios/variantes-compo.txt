@@ -28,17 +28,17 @@ sansegal   plein -> 9 Ajouté : Colosse. Retiré : Villageois. |
 menace     plein -> 9 Ajouté : Puissante Mère des Loups. Retiré : Loup-Garou. | 
 crocs      plein -> 9 Ajouté : Puissante Mère des Loups, Marionnettiste, Singe Savant, Colosse. Retiré : Loup-Garou, Chasseur, Cupidon, Villageois. | 
 retour identique True
-moisson    0 fin 34 Les loups-garous 10 / 12 360
-doubleje   0 jour 46 None 8 / 9 360
-fascin     0 fin 23 Le village 11 / 12 360
-peste      0 fin 17 Le village 9 / 12 360
-lune       0 fin 42 Personne : le village est vide 12 / 12 360
-paslui     0 fin 13 Le village 11 / 12 360
-bougies    0 fin 10 Les loups-garous 9 / 12 360
-murs       0 fin 29 Les loups-garous 10 / 12 360
-hameaux    0 fin 9 Le village 8 / 12 360
-doublure   0 fin 17 Le village 6 / 12 360
-sansegal   0 fin 16 Le village 9 / 12 360
-menace     0 fin 16 Le village 10 / 12 360
-crocs      0 fin 13 Le village 9 / 12 360
+moisson    0 fin 31 Les loups-garous 10 / 12 360
+doubleje   0 jour 49 None 8 / 9 360
+fascin     0 fin 17 Les loups-garous 4 / 12 360
+peste      0 fin 14 Le village 3 / 12 360
+lune       0 fin 18 Les loups-garous 9 / 12 360
+paslui     0 fin 23 Le village 11 / 12 360
+bougies    0 fin 13 Les loups-garous 11 / 12 360
+murs       0 fin 26 Le village 11 / 12 360
+hameaux    0 fin 19 Les loups-garous 8 / 12 360
+doublure   0 fin 10 Le village 5 / 12 360
+sansegal   0 fin 27 Les loups-garous 10 / 12 360
+menace     0 fin 6 Le village 4 / 12 360
+crocs      0 fin 11 Le village 10 / 12 360
 ERR set()

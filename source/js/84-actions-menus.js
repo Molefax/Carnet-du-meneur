@@ -13,7 +13,7 @@ Object.assign(A, {
       S = JSON.parse(H.pop());
       if (t && !S.sectT && S.comp.sectaire && S.phase === 'nuit0') S.sectT = t;
       old();
-      sel = null;
+      sel = voixDe = null;
       selRole = '';
       save();
       draw();
