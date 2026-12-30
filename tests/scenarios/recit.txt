@@ -1,0 +1,475 @@
+== 1. grande partie
+Loup-Garou, mardi 30 décembre 2025
+Victoire : Le Loup-Garou Blanc
+16 joueurs, 4 nuits
+
+Ana : Loup-Garou, Vote du village, jour 1
+Bob : Infect Père des Loups, Tir du Chasseur, jour 3
+Cléo : Voyante (Infecté), Crocs du Loup-Garou Blanc, nuit 4
+Dan : Salvateur, survivant
+Eva : Sorcière, survivant
+Fred : Chasseur, Vote du village, jour 3
+Gus : Cupidon, survivant
+Hal : Ancien (Amoureux), survivant
+Ian : Renard, Crocs des loups, nuit 4
+Jo : Corbeau, survivant
+Kim : Enfant Sauvage (Modèle : Cléo, Devenu loup), survivant
+Léa : Servante Dévouée (Amoureux), survivant
+Max : Montreur d’Ours, survivant
+Nina : Loup-Garou Blanc, survivant, gagnant
+Oli : Artificier, survivant
+Paul : Chevalier à l’Épée Rouillée, Poison de la Sorcière, nuit 2
+
+NUIT 0
+- Cupidon (Gus) unit Hal (Ancien) et Léa (Servante Dévouée).
+- La meute se reconnaît : Ana, Bob (Infect Père des Loups) et Nina (Loup-Garou Blanc).
+- L’Enfant Sauvage (Kim) prend Cléo (Voyante) pour modèle.
+- Cléo devient Tambour.
+- Le village choisit Ana comme Capitaine.
+
+NUIT 1
+- Le Salvateur (Dan) protège Hal.
+- La Voyante (Cléo) découvre la carte d’Ana : Loup-Garou.
+- Le Corbeau (Jo) fait peser deux voix sur Fred pour le prochain vote.
+- Les loups (Ana, Bob et Nina) attaquent Hal (Ancien).
+- La Sorcière (Eva) n’utilise aucune potion.
+- Le Renard (Ian) flaire Ana, Bob et Cléo : il y a des loups dans le groupe (Ana et Bob).
+- La protection du Salvateur sauve Hal.
+Au réveil :
+- Personne ne meurt cette nuit.
+- L’ours de Max grogne : un loup est assis à côté (Nina).
+
+JOUR 1
+- Le Tambour (Cléo) joue la carte « Mécontentement ».
+- Au vote : 5 voix contre Fred (dont 2 du Corbeau) et 3 contre Ana.
+- Le village élimine Ana (Loup-Garou).
+
+NUIT 2
+- Le Salvateur (Dan) se protège lui-même.
+- La Voyante (Cléo) découvre la carte de Kim : Enfant Sauvage.
+- Le Corbeau (Jo) n’accuse personne.
+- L’Artificier (Oli) pose une bombe chez Gus.
+- Les loups (Bob et Nina) attaquent Cléo (Voyante).
+- L’Infect Père des Loups (Bob) infecte Cléo, qui rejoint la meute en secret.
+- Le Loup-Garou Blanc (Nina) épargne sa meute.
+- La Sorcière (Eva) empoisonne Paul (Chevalier à l’Épée Rouillée).
+- Le Renard (Ian) flaire Hal, Ian et Jo : aucun loup dans le groupe. Il perd son flair.
+Au réveil :
+- Le poison de la Sorcière tue Paul (Chevalier à l’Épée Rouillée).
+- L’ours de Max grogne : un loup est assis à côté (Nina).
+
+JOUR 2
+- Au vote : 4 voix contre Jo et 4 contre Ian.
+- Le village n’élimine personne.
+
+NUIT 3
+- Le Salvateur (Dan) protège Gus.
+- La Voyante (Cléo) découvre la carte de Cléo : Voyante, sans savoir que c’est un loup.
+- Le Corbeau (Jo) n’accuse personne.
+- L’Artificier (Oli) ne pose pas de bombe.
+- Les loups (Bob, Cléo et Nina) attaquent Hal (Ancien).
+- La Sorcière (Eva) garde sa potion de vie.
+- Le Renard (Ian) flaire Hal, Ian et Jo : aucun loup dans le groupe. Il perd son flair.
+- Hal (Ancien) survit à cette première attaque. La prochaine sera mortelle.
+Au réveil :
+- Personne ne meurt cette nuit.
+- L’ours de Max grogne : un loup est assis à côté (Nina).
+
+JOUR 3
+- Au vote : 7 voix contre Fred.
+- Le village élimine Fred (Chasseur).
+- Fred (Chasseur) tire sur Bob (Infect Père des Loups) avant de mourir.
+
+NUIT 4
+- Le Salvateur (Dan) ne protège personne.
+- La Voyante (Cléo) ne découvre aucune carte.
+- Le Corbeau (Jo) n’accuse personne.
+- Les loups (Cléo et Nina) attaquent Ian (Renard).
+- Le Loup-Garou Blanc (Nina) dévore Cléo (Voyante), un loup de sa propre meute.
+- La Sorcière (Eva) garde sa potion de vie.
+Au réveil :
+- Les loups dévorent Ian (Renard).
+- Le Loup-Garou Blanc dévore Cléo (Voyante). Il était infecté.
+- Son modèle est mort : Kim (Enfant Sauvage) devient loup.
+- L’ours de Max grogne : un loup est assis à côté (Nina).
+
+DÉNOUEMENT
+- Le Loup-Garou Blanc (Nina) gagne. Survivants : Dan, Eva, Gus, Hal, Jo, Kim, Léa, Max, Nina et Oli.
+-----
+taille fiche 6793
+== 2. autres rôles
+Loup-Garou, mardi 30 décembre 2025
+Victoire : Les loups-garous
+16 joueurs, 3 nuits
+
+Ana : Loup-Garou (Capitaine, Charmé), survivant, gagnant
+Bob : Grand Méchant Loup, survivant, gagnant
+Cléo : Puissante Mère des Loups (Charmé), survivant, gagnant
+Dan : Comédien (Charmé), survivant
+Eva : Singe Savant (Pouvoir perdu), Découverte d’un loup, nuit 1
+Fred : Joueur de Flûte, survivant
+Gus : Gitane (Charmé), survivant
+Hal : Pyromane, survivant
+Ian : Idiot du Village (Gracié), Crocs des loups, nuit 1
+Jo : Juge Bègue (Pouvoir perdu), Crocs des loups, nuit 3
+Kim : Marionnettiste, Crocs des loups, nuit 2
+Léa : Colosse, Crocs des loups, nuit 2
+Max : Deux Sœurs, survivant
+Nina : Deux Sœurs, survivant
+Oli : Abominable Sectaire, Poison de la Sorcière, nuit 2
+Paul : Chien-Loup (Camp des loups), survivant, gagnant
+
+NUIT 0
+- Le Chien-Loup (Paul) choisit le camp des loups.
+- La meute se reconnaît : Ana, Bob (Grand Méchant Loup), Cléo (Puissante Mère des Loups) et Paul (Chien-Loup).
+- Les Deux Sœurs se reconnaissent : Max et Nina.
+- Le Comédien (Dan) pourra jouer Voyante, Sorcière et Corbeau.
+- L’Abominable Sectaire (Oli) veut voir disparaître ce groupe : ceux qui portent des lunettes (Ana, Bob et Eva).
+- Le village choisit Ana comme Capitaine.
+
+NUIT 1
+- Le Comédien (Dan) joue la carte Voyante et découvre la carte de Paul : Chien-Loup, sans savoir que c’est un loup.
+- Le Singe Savant (Eva) visite Ian (Idiot du Village) et Ana (Loup-Garou), et tombe sur un loup.
+- Le Pyromane (Hal) n’allume aucun feu.
+- Les loups (Ana, Bob, Cléo et Paul) attaquent Kim (Marionnettiste).
+- Le Grand Méchant Loup (Bob) attaque aussi Ian (Idiot du Village).
+- La Puissante Mère des Loups (Cléo) retire son pouvoir à Eva (Singe Savant).
+- La Gitane (Gus) choisit Gus pour interroger les morts.
+- Le Joueur de Flûte (Fred) charme Ana et Cléo.
+- Kim (Marionnettiste) survit : sa marionnette meurt à sa place. Plus un mot jusqu’à la fin.
+Au réveil :
+- Les loups dévorent Ian (Idiot du Village).
+- Eva (Singe Savant) meurt pour avoir découvert un loup.
+
+JOUR 1
+- Au vote : 3 voix contre Ian.
+- Le village condamne Ian, mais découvre l’Idiot du Village : la vie sauve, et plus de droit de vote.
+- Le Juge Bègue (Jo) fait son signe : le village vote une seconde fois.
+- Égalité au vote : personne ne meurt.
+
+NUIT 2
+- Le Comédien (Dan) joue la carte Sorcière.
+- Le Pyromane (Hal) met le feu au bâtiment de Bob.
+- Les loups (Ana, Bob, Cléo et Paul) attaquent Kim (Marionnettiste).
+- Le Grand Méchant Loup (Bob) attaque aussi Léa (Colosse).
+- La Puissante Mère des Loups (Cléo) retire son pouvoir à Jo (Juge Bègue).
+- Le Comédien (Dan), en Sorcière, empoisonne Oli (Abominable Sectaire).
+- La Gitane (Gus) n’interroge pas les morts.
+- Le Joueur de Flûte (Fred) charme Dan et Gus.
+Au réveil :
+- Les loups dévorent Kim (Marionnettiste).
+- Les loups dévorent Léa (Colosse).
+- Le poison de la Sorcière tue Oli (Abominable Sectaire).
+
+JOUR 2
+- Le village n’élimine personne.
+
+NUIT 3
+- Le Comédien (Dan) joue la carte Corbeau et fait peser deux voix sur Cléo pour le prochain vote.
+- Les Deux Sœurs (Max et Nina) se concertent en silence.
+- Les loups (Ana, Bob, Cléo et Paul) attaquent Jo (Juge Bègue).
+- Le Grand Méchant Loup (Bob) ne fait pas de seconde victime.
+- La Gitane (Gus) n’interroge pas les morts.
+- Le Joueur de Flûte (Fred) ne charme personne.
+Au réveil :
+- Les loups dévorent Jo (Juge Bègue).
+
+DÉNOUEMENT
+- Les loups-garous gagnent. Survivants : Ana, Bob, Cléo, Dan, Fred, Gus, Hal, Max, Nina et Paul.
+-----
+== 3. Voleur, variante, Bouc
+Loup-Garou, mardi 30 décembre 2025
+Victoire : Le village
+10 joueurs, 2 nuits, Nouvelle Lune
+
+Ana : Loup-Garou (Charmé), Tir du Chasseur, jour 2
+Bob : Villageois (Au départ, Voleur, Charmé), survivant, gagnant
+Cléo : Voyante, survivant, gagnant
+Dan : Bouc Émissaire, Égalité (Bouc Émissaire), jour 1, gagnant
+Eva : Sorcière, survivant, gagnant
+Fred : Chasseur, Crocs des loups, nuit 2, gagnant
+Gus : Joueur de Flûte, survivant
+Hal : Villageois, survivant, gagnant
+Ian : Salvateur, survivant, gagnant
+Jo : Villageois, survivant, gagnant
+
+NUIT 0
+- Variante jouée : Nouvelle Lune.
+- Au centre de la table : Villageois et Loup-Garou.
+- Le Voleur (Bob) prend la carte Villageois.
+- Un seul loup rôde : Ana (Loup-Garou).
+- Le village choisit Ana comme Capitaine.
+
+NUIT 1
+- Le Salvateur (Ian) ne protège personne.
+- La Voyante (Cléo) ne découvre aucune carte.
+- Le loup (Ana) attaque Dan (Bouc Émissaire).
+- La Sorcière (Eva) sauve Dan avec sa potion de vie.
+- Le Joueur de Flûte (Gus) charme Ana et Bob.
+Au réveil :
+- Personne ne meurt cette nuit.
+
+JOUR 1
+- Égalité au vote : Dan (Bouc Émissaire) meurt à la place des autres.
+- Le Bouc Émissaire interdit de vote Ana et Bob pour le lendemain.
+
+NUIT 2
+- Le Salvateur (Ian) ne protège personne.
+- La Voyante (Cléo) ne découvre aucune carte.
+- Le loup (Ana) attaque Fred (Chasseur).
+- La Sorcière (Eva) garde sa potion de mort.
+- Le Joueur de Flûte (Gus) ne charme personne.
+Au réveil :
+- Les loups dévorent Fred (Chasseur).
+
+JOUR 2
+- Fred (Chasseur) tire sur Ana (Loup-Garou) avant de mourir.
+
+DÉNOUEMENT
+- Le village gagne : il ne reste plus aucun loup. Survivants : Bob, Cléo, Eva, Gus, Hal, Ian et Jo.
+-----
+== 5. cas rares
+Chevalier, Servante, bombe
+NUIT 0
+- La meute se reconnaît : Ana, Bob (Infect Père des Loups) et Cléo (Loup-Garou Blanc).
+- Le village choisit Ana comme Capitaine.
+
+NUIT 1
+- La Voyante (Dan) ne découvre aucune carte.
+- Les loups (Ana, Bob et Cléo) attaquent Gus (Chevalier à l’Épée Rouillée).
+- La Sorcière (Eva) n’utilise aucune potion.
+Au réveil :
+- Les loups dévorent Gus (Chevalier à l’Épée Rouillée).
+- L’épée rouillée du Chevalier contamine Ana (Loup-Garou), qui mourra à la fin de la nuit prochaine.
+
+JOUR 1
+- Au vote : 6 voix contre Kim.
+- Le village élimine Kim (Ancien).
+- La Servante Dévouée (Hal) prend la carte de Kim et devient Ancien.
+
+NUIT 2
+- La Voyante (Dan) ne découvre aucune carte.
+- L’Artificier (Léa) pose une bombe chez Ian.
+- Les loups (Ana, Bob et Cléo) attaquent Fred (Chasseur).
+- Le Loup-Garou Blanc (Cléo) épargne sa meute.
+- La Sorcière (Eva) n’utilise aucune potion.
+Au réveil :
+- Les loups dévorent Fred (Chasseur).
+- L’épée rouillée du Chevalier tue Ana (Loup-Garou).
+
+JOUR 2
+- Fred (Chasseur) tire sur Léa (Artificier) avant de mourir.
+- La bombe de l’Artificier explose et tue Ian (Villageois).
+-----
+Infection ratée, chagrin, Nuit des fous, Spectre
+NUIT 0
+- Cupidon (Hal) unit Eva (Sorcière) et Jo (Villageois).
+- La meute se reconnaît : Ana et Bob (Infect Père des Loups).
+- Le village choisit Ana comme Capitaine.
+
+NUIT 1
+- Le Salvateur (Gus) protège Cléo.
+- La Voyante (Dan) ne découvre aucune carte.
+- Les loups (Ana et Bob) attaquent Cléo (Colosse).
+- L’Infect Père des Loups (Bob) veut infecter Cléo, mais le Salvateur veille : l’infection est perdue.
+- La Sorcière (Eva) n’utilise aucune potion.
+Au réveil :
+- Personne ne meurt cette nuit.
+
+JOUR 1
+- Le village élimine Fred (Chasseur).
+- Fred (Chasseur) tire sur Eva (Sorcière) avant de mourir.
+- Jo (Villageois) meurt de chagrin d’amour.
+- Une carte du Tambour est jouée : « Nuit des fous ».
+
+NUIT 2
+- Le Salvateur (Gus) ne protège personne.
+- Les loups espionnent à la place de la Voyante (Nuit des fous) : Cléo (Colosse) et Dan (Voyante).
+- Le groupe des fous (Dan) attaque Ian (Villageois).
+Au réveil :
+- Le groupe des fous élimine Ian (Villageois).
+
+JOUR 2
+- Une carte du Tambour est jouée : « Le Spectre ».
+
+NUIT 3
+- Le Salvateur (Gus) ne protège personne.
+- La Voyante (Dan) ne découvre aucune carte.
+- Les loups (Ana et Bob) attaquent Dan (Voyante).
+- Dan survit et devient loup (Le Spectre).
+Au réveil :
+- Le Spectre : le nouveau loup élimine Ana (Loup-Garou).
+-----
+Colosse, Retour de flamme
+NUIT 0
+- La meute se reconnaît : Ana, Bob et Gus.
+- Le village choisit Ana comme Capitaine.
+
+NUIT 1
+- La Voyante (Dan) ne découvre aucune carte.
+- Les loups (Ana, Bob et Gus) attaquent Cléo (Colosse).
+- Le Colosse (Cléo) se débat et désigne le loup qu’il emporte : Ana (Loup-Garou).
+- La Sorcière (Eva) n’utilise aucune potion.
+Au réveil :
+- Les loups dévorent Cléo (Colosse).
+- Le Colosse emporte Ana (Loup-Garou) dans la mort.
+
+JOUR 1
+- Une carte du Tambour est jouée : « Retour de flamme ».
+
+NUIT 2
+- La Voyante (Dan) ne découvre aucune carte.
+- Les loups (Bob et Gus) attaquent Ian (Villageois).
+- Ian survit et devient loup (Retour de flamme).
+- La Sorcière (Eva) n’utilise aucune potion.
+Au réveil :
+- Personne ne meurt cette nuit.
+
+JOUR 2
+- Une carte du Tambour est jouée : « Retour de flamme ».
+
+NUIT 3
+- La Voyante (Dan) ne découvre aucune carte.
+- Les loups (Bob, Gus et Ian) attaquent Dan (Voyante).
+- Dan survit (Retour de flamme). Gus (Loup-Garou), premier loup à sa gauche, va le payer de sa vie.
+- La Sorcière (Eva) n’utilise aucune potion.
+Au réveil :
+- Le retour de flamme tue Gus (Loup-Garou), premier loup à la gauche de la victime.
+-----
+Fête de la moisson
+NUIT 0
+- Variante jouée : Fête de la moisson.
+- Cupidon (Ian) unit Bob (Villageois) et Cléo (Voyante).
+- Bob trompe déjà Cléo avec Dan.
+- Un seul loup rôde : Ana (Loup-Garou).
+- Le village choisit Ana comme Capitaine.
+
+NUIT 1
+- Le Salvateur (Gus) protège Ian.
+- La Voyante (Cléo) découvre trois cartes, celles de Dan (Villageois), Eva (Villageois) et Cléo (Voyante).
+- Le loup (Ana) attaque Bob (Villageois).
+- La Sorcière (Hal) donne sa seule potion à Bob (Villageois), qui guérit mais devient loup.
+Au réveil :
+- Les loups dévorent Bob (Villageois). Il était devenu loup.
+- Cléo (Voyante) meurt de chagrin d’amour.
+- Dan (Villageois) meurt de chagrin d’amour.
+
+JOUR 1
+- Le village condamne Eva, mais Fred (Bouc Émissaire) meurt à sa place.
+-----
+Cartes pas encore notées, puis notées
+NUIT 0
+- La meute se reconnaît : Ana et Bob.
+- Le village choisit Ana comme Capitaine.
+
+NUIT 1
+- La Voyante (Cléo) découvre la carte d’Eva : Chasseur.
+- Les loups (Ana et Bob) attaquent Eva (Chasseur).
+- La Sorcière (Gus) n’utilise aucune potion.
+Au réveil :
+- Les loups dévorent Eva (Chasseur).
+
+JOUR 1
+- note
+-----
+Peste
+NUIT 0
+- Variante jouée : La peste noire.
+- Le village choisit Ana comme Capitaine.
+
+NUIT 1
+- La Voyante (Cléo) découvre la carte de Bob : Villageois.
+- La peste noire frappe Dan (Villageois).
+- La Sorcière (Eva) n’utilise aucune potion.
+Au réveil :
+- La peste noire emporte Dan (Villageois).
+-----
+Fascination
+NUIT 0
+- Variante jouée : Fascination lycanthropique.
+- Un seul loup rôde : Ana (Loup-Garou).
+- Le village choisit Ana comme Capitaine.
+
+NUIT 1
+- La Voyante (Cléo) découvre la carte d’Ana : Loup-Garou.
+- Le loup (Ana) attaque Dan (Villageois).
+- La Sorcière (Eva) n’utilise aucune potion.
+- La fascination opère : Dan (Villageois) reste en jeu, sans pouvoir.
+Au réveil :
+- Personne ne meurt cette nuit.
+
+NUIT 2
+- La Voyante (Cléo) ne découvre aucune carte.
+- Le loup (Ana) attaque Bob (Villageois).
+- La Sorcière (Eva) n’utilise aucune potion.
+- La fascination opère : Bob (Villageois) reste en jeu, sans pouvoir.
+Au réveil :
+- Personne ne meurt cette nuit.
+
+JOUR 2
+- Le village élimine Bob (Villageois).
+- Dan (Villageois) meurt aussi, sous une fascination plus ancienne.
+-----
+Double je
+NUIT 0
+- Variante jouée : Double « je ».
+- Les loups cachés sont Dan (Villageois) et Fred (Villageois).
+- Le village choisit Ana comme Capitaine.
+
+NUIT 1
+- La Voyante (Ana) découvre la carte de Dan : Loup-Garou (carte cachée).
+- Les loups (Dan et Fred) attaquent Eva (Chasseur).
+- La Sorcière (Cléo) n’utilise aucune potion.
+Au réveil :
+- Les loups dévorent Eva (Chasseur). Sa carte cachée : Villageois.
+-----
+== 4. ancienne partie
+Loup-Garou, mardi 30 décembre 2025
+Victoire : Le village
+7 joueurs, 2 nuits, 1 h 07
+
+Ana : Salvateur, survivant
+Bob : Loup-Garou, survivant
+Cléo : Sorcière, survivant
+Dan : Voyante, survivant
+Eva : Voyante, Vote du village, jour 1
+Fred : Renard, survivant
+Gus : Chasseur, Poison de la Sorcière, nuit 1
+
+DÉBUT
+- Cupidon unit Ana et Bob.
+
+NUIT 1
+- Le Salvateur (Ana) se protège lui-même.
+- La Voyante (Eva) découvre la carte de Bob : Loup-Garou.
+- Les loups attaquent Cléo (Sorcière).
+- L’Infect Père des Loups infecte Cléo, qui rejoint la meute en secret.
+- La Sorcière (Cléo) sauve Cléo avec sa potion de vie et empoisonne Gus (Chasseur).
+- Le Renard (Fred) flaire Ana, Bob et Dan : il y a un loup dans le groupe.
+Au réveil :
+- Le poison de la Sorcière tue Gus (Chasseur).
+
+JOUR 1
+- Le village choisit Dan comme Capitaine.
+- Au vote : 4 voix contre Eva et 2 contre Ana.
+- La Servante Dévouée (Dan) prend la carte d’Eva et devient Voyante.
+- Le village élimine Eva (Voyante).
+
+NUIT 2
+- La Voyante (Dan) découvre la carte de Dan : Voyante.
+- Les loups attaquent Fred (Renard).
+Au réveil :
+- Personne ne meurt cette nuit.
+
+JOUR 2
+- Le village gagne la partie.
+invisibles restants à l’écran False journal Journal
+
+Tout réduire
+
+Nuit 1
+1 mort
+Les loups dévorent Eva (Chasseur). Sa carte cachée : Villageois.
+La Sorcière (Cléo) n’utilise aucune potion.
+Les loups (Dan
+erreurs []

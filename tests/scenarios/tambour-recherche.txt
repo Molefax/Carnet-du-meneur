@@ -1,0 +1,11 @@
+'eclipse' [] ['Éclipse'] []
+'ÉCLIPSE' [] ['Éclipse'] []
+'mira' [] ['Miraculée'] []
+'ni moi' [] ['Ni moi ni loup'] []
+'vote' ['Trouvé dans l’effet'] ['Le Petiot', 'Mécontentement', 'Enthousiasme', 'Influences', 'Cauchemar', 'Éclipse', 'Grande méfiance', 'Pacte avec le Diable', 'Jour des fous'] []
+'xyz' [] [] ['Aucune carte trouvée.']
+'jour fous' [] ['Jour des fous'] []
+'' ['Effet immédiat', 'Effet différé', 'Effet permanent'] ['Cauchemar', 'Pile ou face', 'Éclipse', 'Grande méfiance', 'Châtiment', 'Pacte avec le Diable', 'Jour des fous', 'Qui va à la chasse', 'Cueillette sylvestre'] []
+Éclipse
+''
+[]

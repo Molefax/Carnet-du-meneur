@@ -1,0 +1,49 @@
+1. la meute dévore le Colosse
+  loups: ['À faire maintenant Cleo est le Colosse : laisse les loups éveillés et touche «\xa0Suivant\xa0». Il emporte un loup tout de suite.']
+  colosse: ['À faire maintenant Les loups gardent les yeux ouverts. Réveille Cleo : il montre le loup qu’il emporte. Ensuite, tout le monde se rendort.'] ['Ana', 'Bob', 'Hal', 'Ian', 'Jo']
+    ['Secret, pour toi Cleo et Ana meurent. La Sorcière ne peut sauver ni l’un ni l’autre.']
+  lgb cibles: ['Bob', 'Hal', 'Ian']
+  gml: ['Secret, pour toi Un loup vient de mourir (Colosse) : plus de seconde victime. Appelle-le quand même, sans effet, pour ne rien révéler.']
+  sorcière: ['Secret, pour toi Cleo (Colosse) est mort et a emporté Ana. La Sorcière ne peut sauver ni l’un ni l’autre.'] | potion de vie proposée 0 | poison possible ['Bob', 'Dan', 'Eva', 'Fred', 'Gus', 'Hal', 'Ian', 'Jo']
+  appels ['salvateur', 'voyante', 'loups', 'colosse', 'lgb', 'gml', 'mere', 'sorciere']
+  morts Cleo : loups, Ana : Colosse
+  file 0 jour ['Le Colosse (\u2063Cleo\u2063) se débat et désigne le loup qu’il emporte : \u2063Ana\u2063 (Loup-Garou).', 'Le Loup-Garou Blanc (\u2063Jo\u2063) épargne sa meute.', 'La Puissante Mère des Loups (\u2063Ian\u2063) ne vole aucun pouvoir.', 'La Sorcière (\u2063Eva\u2063) n’utilise aucune potion.', 'Les loups dévorent \u2063Cleo\u2063 (Colosse).', 'Le Colosse emporte \u2063Ana\u2063 (Loup-Garou) dans la mort.']
+  nuit suivante salvateur,voyante,loups,sorciere
+2. il emporte le GML / la Mère / le LGB
+       lgb []
+       gml ['Secret, pour toi Hal vient d’être emporté par le Colosse. Appelle-le quand même, sans effet, pour ne rien révéler.']
+       mere []
+   Hal ['salvateur', 'voyante', 'loups', 'colosse', 'lgb', 'gml', 'mere', 'sorciere'] Cleo : loups, Hal : Colosse
+       lgb []
+       gml ['Secret, pour toi Un loup vient de mourir (Colosse) : plus de seconde victime. Appelle-le quand même, sans effet, pour ne rien révéler.']
+       mere ['Secret, pour toi Ian vient d’être emporté par le Colosse. Appelle-le quand même, sans effet, pour ne rien révéler.']
+   Ian ['salvateur', 'voyante', 'loups', 'colosse', 'lgb', 'gml', 'mere', 'sorciere'] Cleo : loups, Ian : Colosse
+       lgb ['Secret, pour toi Jo vient d’être emporté par le Colosse. Appelle-le quand même, sans effet, pour ne rien révéler.']
+       gml ['Secret, pour toi Un loup vient de mourir (Colosse) : plus de seconde victime. Appelle-le quand même, sans effet, pour ne rien révéler.']
+       mere []
+   Jo ['salvateur', 'voyante', 'loups', 'colosse', 'lgb', 'gml', 'mere', 'sorciere'] Cleo : loups, Jo : Colosse
+3. protégé
+   ['salvateur', 'voyante', 'loups', 'lgb', 'gml', 'mere', 'sorciere'] aucun
+4. GML l’attaque
+   ['À faire maintenant Cleo est le Colosse : laisse le Grand Méchant Loup éveillé et touche «\xa0Suivant\xa0». Il emporte un loup tout de suite.']
+   ['À faire maintenant Le Grand Méchant Loup garde les yeux ouverts. Réveille aussi les autres loups. Réveille Cleo : il montre le loup qu’il emporte. Ensuite, tout le monde se rendort.']
+   ['Secret, pour toi Cleo (Colosse) est mort et a emporté Hal. La Sorcière ne peut sauver ni l’un ni l’autre. Fred est attaqué.'] ['Fred']
+   ['salvateur', 'voyante', 'loups', 'lgb', 'gml', 'colosse', 'mere', 'sorciere'] Fred : loups, Cleo : loups, Hal : Colosse
+5. infecté
+   []
+   ['loups', 'sorciere'] aucun True
+6. pouvoir perdu
+   soin 1
+   ['salvateur', 'voyante', 'loups', 'lgb', 'gml', 'mere', 'sorciere'] Cleo : loups
+7. étape passée
+   ['Secret, pour toi Cleo (Colosse) est mort. La Sorcière ne peut pas le sauver.']
+   ['salvateur', 'voyante', 'loups', 'colosse', 'lgb', 'gml', 'mere', 'sorciere'] Cleo : loups
+   au réveil: Cleo était le Colosse Quel loup emporte-t-il ? Ana Bob Cleo Dan Eva Fred Gus Hal
+8. changement de victime
+   [None, 'salvateur,voyante,loups,lgb,gml,mere,sorciere']
+9. dernier loup
+   Bob : loups, Ana : Colosse
+   Le village
+10. loups pas notés
+   colosse ['Ana', 'Bob', 'Dan', 'Eva', 'Fred', 'Gus']
+[]

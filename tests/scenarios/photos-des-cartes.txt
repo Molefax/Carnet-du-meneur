@@ -1,0 +1,10 @@
+Sorcière : photo enregistrée.
+C’est quelle carte ? |  | Une image n’a pas pu être lue. Essaie avec une autre. |  | Encore 1 photo après celle-ci. |  | Abominable 
+photos 2 ['carnet-meneur-1-ph-voyante', 'carnet-meneur-1-ph-sorciere']
+aide avant pret: 0
+ière | Voyante |  | Sans photo dans ta compo : Chasseur, Enfant Sauvage, Loup-Garou, Villageois.
+roles Les rôles en jeu
+tuile Voyante -> Voyante
+glisser Voyante -> Sorcière
+Enfant Sauvage | Tu es gentil, mais tu peux devenir méchant | Cette première nuit, tu choisis un modèle. Tu es villageois tant qu’il est en vie. S’il meurt, tu deviens loup. | Toucher pour fermer
+ferme 0 nuit0 []

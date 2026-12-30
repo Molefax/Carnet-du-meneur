@@ -1,0 +1,25 @@
+cartes Ajoute au moins un loup
+1 joueur en trop
+Continuer
+  écran: Vous êtes amoureux / Eva et Gus. Si l’un meurt, l’autre meurt aussi. / Toucher pour fermer
+election Continuer sans capitaine
+Commencer la nuit 1
+loups | []
+mere | []
+sorciere | ['Montrer à Fred / « Tu perds une vie »']
+  écran: Tu perds une vie / Les loups t’ont attaqué. La prochaine fois, tu meurs. / Toucher pour fermer
+renard | ['Montrer au Renard / « Oui »']
+aube [{'n': 'Fred', 't': '(Ancien) attaqué, il lui reste une vie.', 'j': '\u2063Fred\u2063 (Ancien) survit à cette première attaque. La prochaine sera mortelle.'}]
+loups | ['Montrer à Dan / « Tu es infecté »']
+  écran: Tu es infecté / Tu deviens loup-garou. Dès la nuit prochaine, tu te réveilles avec la meute. / Toucher pour fermer
+mere | ['Montrer à Gus / « Tu perds ton pouvoir »']
+  écran: Tu perds ton pouvoir / Tu es maintenant un simple villageois. Ne le dis à personne. / Toucher pour fermer
+sorciere | []
+renard | []
+aube [{'n': 'Dan', 't': 'infecté, il est maintenant loup.'}, {'n': 'Gus', 't': 'a perdu son pouvoir (Mère des Loups).'}]
+loups | ['Montrer à Hal / « Tu deviens loup »']
+  écran: Tu deviens loup / Ton modèle est mort. Tu rejoins la meute. / Toucher pour fermer
+sorciere | ['Montrer à Ian / « Ta marionnette est morte »']
+renard | []
+aube []
+[]

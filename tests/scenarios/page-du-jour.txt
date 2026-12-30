@@ -1,0 +1,62 @@
+1. ni moi ni loup
+   ['Récap du matin −', 'Capitaine et Tambour −', 'Accusations −', 'Qui meurt ? −']
+   ['Récap du matin −', 'Capitaine et Tambour Cleo, Hal +', 'Ni moi ni loup −', 'Accusations −', 'Qui meurt ? −'] défilé True
+   Accusations −  Ne votent pas : Ana, Gus.  Ton mémo : ajoute les joueurs accusés, puis leurs voix.  Ajouter un accusé
+   ['Récap du matin −', 'Capitaine et Tambour Cleo, Hal +', 'Ni moi ni loup sans vote : Ana, Gus +', 'Accusations −', 'Qui meurt ? −']
+   ['Récap du matin Eva +', 'Capitaine et Tambour Cleo, Hal +', 'Ni moi ni loup sans vote : Ana, Gus +', 'Accusations −', 'Qui meurt ? −']
+   ['Récap du matin Eva +', 'Capitaine et Tambour Cleo, Hal +', 'Ni moi ni loup sans vote : Ana, Gus +', 'Accusations Bob 2, Fred 0 +', 'Qui meurt ? Bob +']
+   voté ['Capitaine et Tambour Cleo, Hal +', 'Ni moi ni loup sans vote : Ana, Gus +'] Le vote est passé
+2. toutes les cartes
+   somn | Somnambulisme −  La Voyante fait annoncer le rôle qu’elle a vu, sans dire à qui il est.  Rappelé à chaque tour de la Voyante, avec le rôle à annoncer.  Retirer la carte
+   toucher | Toucher mortel −  Un loup doit toucher la victime, sinon il n’y a pas de mort.  Pendant le tour des loups, un bouton te permet d’indiquer que la victime n’a pas été touchée.  Retirer la carte
+   bourreau | Bourreau −  Le village élit un bourreau, seul à connaître la carte des condamnés.  Qui est élu bourreau ? Ana Bob Cleo Dan Eva Fred Gus Hal Ian Jo  Retirer la carte
+   ensev | Ensevelissement −  Les cartes des victimes des loups ne sont plus révélées.  Les victimes des loups seront marquées « ne pas révéler » chaque matin.  Retirer la carte
+   bredin | Méchant Bredin −  Un villageois apprend en secret qui sont les loups et devient leur allié.  Eva, dernier éliminé, choisit un joueur qui n’est pas loup.  Qui devient l’allié des loups ? Ana Bob Cleo Dan Eva Fred Gus Hal Ian Jo  Re
+   petiot | Le Petiot −  Le plus jeune s’absente, revient le lendemain matin et vote triple.  Qui est le plus jeune ? Ana Bob Cleo Dan Eva Fred Gus Hal Ian Jo  Retirer la carte
+   flamme | Retour de flamme −  La nuit suivante, un simple villageois attaqué devient loup. Sinon la victime survit et le premier loup à sa gauche meurt.  S’applique tout seul la nuit prochaine, dès que tu notes la victime des loups.  Retire
+   mecont | Mécontentement −  Si le prochain éliminé au vote n’est pas un loup, on revote aussitôt.  Après le vote, l’appli te propose de revoter si le condamné n’est pas un loup.  À faire maintenant Si le condamné n’est pas un loup, on revot
+   enthou | Enthousiasme −  Si le prochain éliminé au vote est un loup, on revote aussitôt.  Après le vote, l’appli te propose de revoter si le condamné est un loup.  À faire maintenant Si le condamné est un loup, on revote aussitôt.  Retirer
+   infl | Influences −  Le prochain vote se fait chacun son tour, en désignant du doigt.  Eva, dernier éliminé, choisit qui commence.  Qui vote en premier ? Ana Bob Cleo Dan Eva Fred Gus Hal Ian Jo  Retirer la carte
+   nuitfous | Nuit des fous −  La nuit suivante, les loups espionnent comme la Voyante. Chasseur, Sorcière et Voyante font une victime ensemble.  La nuit prochaine, les tours changent tout seuls.  Retirer la carte
+   spectre | Le Spectre −  La prochaine victime devient loup et élimine un des anciens loups.  S’applique la nuit prochaine, dès que tu notes la victime des loups.  Retirer la carte
+   cauch | Cauchemar −  Sans débat, chacun accuse un joueur. Les plus cités sont éliminés, même à égalité. Remplace le vote.  Note les voix dans « Accusations » : un bouton élimine les plus cités.  À faire maintenant Pas de débat : chacun ac
+   pile | Pile ou face −  Une pièce décide si le condamné du jour est gracié.  Choisis le condamné dans « Qui meurt ? » : les deux côtés de la pièce te seront proposés.  À faire maintenant Choisis le condamné, puis indique si la pièce le gr
+   eclipse | Éclipse −  Le débat se fait dos à dos. Celui qui se retourne ne vote pas.  Qui s’est retourné ? Ana Bob Cleo Dan Eva Fred Gus Hal Ian Jo  Retirer la carte
+   mefiance | Grande méfiance −  Chacun désigne ses deux amis en même temps. Qui n’a aucune voix est éliminé. Remplace le vote.  Dans la fenêtre « Qui n’a aucune voix ? », touche ceux qui n’ont aucune voix.  À faire maintenant Chacun désigne se
+   chatiment | Châtiment −  Le dernier éliminé désigne un joueur, sauvé seulement si deux autres le défendent.  Eva, dernier éliminé, choisit.  Qui est désigné ? Ana Bob Cleo Dan Eva Fred Gus Hal Ian Jo  C’est fait, effacer la carte
+   pacte | Pacte avec le Diable −  Le condamné peut échapper au vote. S’il finit dans le camp perdant, il ne joue pas la partie suivante.  Choisis le condamné dans « Qui meurt ? » : tu pourras indiquer qu’il signe.  À faire maintenant Choisi
+   jourfous | Jour des fous −  Sorcière et Voyante, Chasseur et Petite Fille, Salvateur et Ancien échangent leurs pouvoirs. Les amoureux votent l’un contre l’autre.  Les pouvoirs sont échangés jusqu’à l’aube.  À faire maintenant Gus et Cleo éch
+   chasse | Qui va à la chasse −  Les hommes partent jusqu’à l’aube : ni vote, ni danger.  Quels hommes partent ? Ana Bob Cleo Dan Eva Fred Gus Hal Ian Jo  Retirer la carte
+   cueil | Cueillette sylvestre −  Les femmes s’absentent et ne votent pas. La Sorcière gagne une potion.  Quelles femmes partent ? Ana Bob Cleo Dan Eva Fred Gus Hal Ian Jo  Retirer la carte
+   philippe | Saint Philippe −  Le village élit un nouveau Capitaine.  Qui est élu Capitaine ? Cleo Ana Bob Cleo Dan Eva Fred Gus Hal Ian Jo  C’est fait, effacer la carte
+   miracle | Miraculée −  La dernière victime revient en vie, simple villageoise.  Qui revient en vie ?  Il revient tout de suite en simple Villageois.  Eva  C’est fait, effacer la carte
+   manieres | Bonnes manières −  On parle chacun son tour. Couper la parole fait perdre son vote.  Qui a coupé la parole ? Ana Bob Cleo Dan Eva Fred Gus Hal Ian Jo  Retirer la carte
+   nimoi | Ni moi ni loup −  Dire « moi » ou « loup » fait perdre son vote.  Qui a dit un mot interdit ? Ana Bob Cleo Dan Eva Fred Gus Hal Ian Jo  Retirer la carte
+   deluge | Déluge −  Pas de vote aujourd’hui. Les loups peuvent faire deux victimes.  Qui est à l’église ? (les femmes) Ana Bob Cleo Dan Eva Fred Gus Hal Ian Jo  Retirer la carte
+   repas | Repas des anciens −  La moitié la plus âgée s’absente et ne vote pas.  Qui part au banquet ? Ana Bob Cleo Dan Eva Fred Gus Hal Ian Jo  Retirer la carte
+   bal | Bal du samedi soir −  La moitié la plus jeune s’absente : pas de vote, protégée des loups.  Qui part au bal ? Ana Bob Cleo Dan Eva Fred Gus Hal Ian Jo  Retirer la carte
+   moissons | Fin des moissons −  Journée normale, sauf si tu ajoutes une variante.  C’est fait, effacer la carte
+   dimanche | Radieux dimanche −  Journée normale, sauf si tu ajoutes une variante.  C’est fait, effacer la carte
+   lundi | Sombre lundi −  Journée normale, sauf si tu ajoutes une variante.  C’est fait, effacer la carte
+   spirit | Spiritisme −  Un joueur pose une question à la première victime, qui répond par oui ou non.  À faire maintenant Gus, à gauche du dernier éliminé, pose une question à Eva, première victime, qui répond par oui ou non.  C’est fait, e
+3. saint philippe, châtiment, miraculée
+  cap Ana
+   ['Récap du matin −', 'Capitaine et Tambour −', 'Accusations −', 'Qui meurt ? −']
+   Châtiment ['chasseur', 'tamb'] Hal était le Chasseur
+   []
+   None ['Récap du matin −', 'Capitaine et Tambour −', 'Accusations −', 'Qui meurt ? −']
+4. prévue demain puis utilisée
+   ['Récap du matin −', 'Capitaine et Tambour −', 'Accusations −', 'Qui meurt ? −']
+   ['Récap du matin −', 'Capitaine et Tambour Cleo, Hal +', 'Éclipse −', 'Accusations −', 'Qui meurt ? −']
+5. permanente le lendemain
+   ['Récap du matin −', 'Capitaine et Tambour −', 'Bourreau Hal +', 'Accusations −', 'Qui meurt ? −'] ['À ne pas oublier, carte du Tambour\nBourreau\nMontre la carte du condamné à Hal seulement.']
+   ['Récap du matin −', 'Capitaine et Tambour −', 'Bourreau −', 'Accusations −', 'Qui meurt ? −'] []
+6. élection
+   ['Tambour Hal +', 'Somnambulisme −']
+7. ancienne partie avec carte en attente
+   0 ['Récap du matin −', 'Capitaine et Tambour Cleo, Hal +', 'Ni moi ni loup −', 'Accusations −', 'Qui meurt ? −']
+8. déluge, cauchemar, méfiance
+   ['Récap du matin −', 'Capitaine et Tambour Cleo, Hal +', 'Déluge −'] ['Pas de vote, continuer']
+   ['Récap du matin −', 'Capitaine et Tambour Cleo, Hal +', 'Cauchemar −', 'Accusations −', 'Qui meurt ? −'] []
+   ['Récap du matin −', 'Capitaine et Tambour Cleo, Hal +', 'Grande méfiance −', 'Accusations −', 'Qui n’a aucune voix ? −'] []
+erreurs []

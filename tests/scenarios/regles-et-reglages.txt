@@ -1,0 +1,8 @@
+menu ['Nouvelle partie', 'Règles', 'Historique', 'Sauvegarde et réglages']
+['Sauvegarde', 'Mes cartes en photo', 'Réglages']
+Mes cartes en photo | Retour aux réglages
+-> Sauvegarde
+-> 4 boutons
+Mes cartes en photo | Retour aux rôles
+-> Les rôles en jeu
+[]

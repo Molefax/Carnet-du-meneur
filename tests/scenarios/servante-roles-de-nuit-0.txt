@@ -1,0 +1,30 @@
+== Enfant Sauvage transformé
+Eva est éliminé |  | Enfant Sauvage |  | Serv (Servante Dévouée) a récupéré son rôle | Secret, pour toi | Serv devient Enfant Sauvage, avec un pouvoir tout neuf. La nuit prochaine, elle choisira son modèle. | La carte de Eva n’a aucun effet à sa mort.
+   ['enfant', 'modèle -', 'camp -', 'pas loup', 'en vie'] ['enfant', 'modèle Fred', 'camp -', 'LOUP', 'vote']
+    Rôle 2 sur 3 |  | Enfant Sauvage |  | Serv |  | À faire maintenant | L’ancienne Servante joue ce rôle comme à la première nuit : elle choisit son modèle. | Son modèle | Ana | Bob | Serv | Dan | Eva | Fred | Gus | Hal | Ian | C
+    fil: ['Voyante aucun choix', 'Enfant Sauvage modèle Fred', 'Les loups en cours']
+   appels ['voyante', 'enfant', 'loups']
+   ['enfant', 'modèle Fred', 'camp -', 'pas loup', 'en vie']
+   modèle mort ['enfant', 'modèle Fred', 'camp -', 'LOUP', 'en vie']
+    loups: Ana,Bob,Serv À faire maintenant Serv (Enfant Sauvage, modèle mort) se réveille avec la meute pour la première fois.
+   appels ['voyante', 'loups']
+== Chien-Loup côté loup
+   ['chienloup', 'modèle -', 'camp -', 'pas loup', 'en vie'] victoire: None
+    ['chienloup', 'modèle -', 'camp loup', 'LOUP', 'en vie']
+    meute: Ana,Bob,Serv | À faire maintenant Serv (Servante devenue loup) se réveille avec la meute pour la première fois.
+   appels ['voyante', 'chienloup', 'loups']
+   journal ['Le village élimine \u2063Eva\u2063 (Chien-Loup).', 'La Servante Dévouée (\u2063Serv\u2063) prend la carte d’\u2063Eva\u2063 et devient Chien-Loup.', 'Le Chien-Loup (\u2063Serv\u2063) choisit le camp des loups.']
+== Chien-Loup, dernier loup
+   victoire avant son choix: None
+   appels ['voyante', 'chienloup']
+   après chien: Le village
+== Juge
+    À faire maintenant L’ancienne Servante joue ce rôle comme à la première nuit : elle te montre son signe secret.
+   appels ['voyante', 'juge', 'loups']
+   juge utilisable: True
+== Sectaire
+   opposés Ana,Bob,Eva,Gus,Hal,Ian | Tous sauf : les lunettes
+== Ange
+   seul éliminé au vote du jour 1 : L’Ange en vie
+   amoureux éliminé au vote du jour 1 : la partie continue chagrin d’amour
+[]

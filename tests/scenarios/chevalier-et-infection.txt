@@ -1,0 +1,27 @@
+A. chevalier devore, puis loup contamine = Infect Pere suppose; voisin gauche de Dan = Eva
+nb propose 12
+12 cartes, dont 3 loups. | 12 joueurs entrés : le compte est bon.
+  morts [('Dan', 'loups')] []
+rouille: Eva
+Secret, pour toi | Eva est contaminé par le Chevalier : il jouera la nuit prochaine, puis mourra au réveil.
+6 voix notées. Égalité en tête. chrono ouvert 0
+    loups ['Secret, pour toi | Eva est contaminé par le Chevalier. Il joue normalement et mourra au réveil.', 'Secret, pour toi | Ian n’est pas infecté : l’Infect Père est contaminé, son pouvoir est sans effet. La victime est dévorée normalement. N’en dis rien aux loups.']
+  morts [('Ian', 'loups'), ('Eva', 'épée rouillée')] ['Ian n’est pas infecté : l’Infect Père était contaminé.']
+B. contamine = Grand Mechant Loup
+  morts [('Dan', 'loups')] []
+    loups ['Secret, pour toi | Eva est contaminé par le Chevalier. Il joue normalement et mourra au réveil. Son pouvoir n’aura aucun effet.']
+    gml ['Secret, pour toi | Eva est contaminé : note son choix et fais comme si son pouvoir marchait. Il n’aura aucun effet.']
+  morts [('Ian', 'loups'), ('Eva', 'épée rouillée')] []
+['loups', 'gml']
+C. enfant transforme mort -> GML perd
+  morts [('Lou', 'loups')] []
+  morts [('Ian', 'loups')] []
+['loups']
+D. singe sur infecte
+  morts [] ['Dan infecté, il est maintenant loup.']
+    singe ['Secret, pour toi | Dan est devenu loup depuis.']
+  morts [('Lou', 'loups')] []
+E. corbeau
+  morts [('Lou', 'loups')] []
+[{'id': 7, 'n': 2}] Gus | dont 2 du Corbeau | − | 2 | + | ×
+chrono replie 5:00 []

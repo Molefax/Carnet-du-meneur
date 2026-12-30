@@ -1,0 +1,16 @@
+[('Ana', 'loup'), ('Bob', 'ipl'), ('Cleo', 'villageois'), ('Dan', 'sorciere'), ('Eva', 'chasseur'), ('Fred', 'villageois'), ('Gus', 'villageois'), ('Hal', 'villageois'), ('Ian', 'villageois'), ('Jo', 'renard')] ['voyante', 'voleur']
+--- nuit 1
+   voyante | ['Secret, pour toi Carte laissée au centre (Voleur), personne ne la joue. Appelle-le quand même, sans effet, pour ne rien révéler.']
+   loups | []
+   sorciere | ['Secret, pour toi Aucune victime des loups cette nuit.']
+   renard | []
+  aube: Aucun mort cette nuit | À annoncer au village |  | Personne n’est mort cette nuit. |  | Secret, pour toi | Gus infecté, il est maintenant loup. |  | Appelés sans choix : Sorcière, Renard. Si c’est un oubli, touche « Annuler », puis le rôle dans la liste de la nuit.
+  vote: Le vote est passé | À annoncer au village | Gus (Villageois) | Il était infecté | Capitaine | − | Capitaine | Aucun | Élire
+--- nuit 2
+   voyante | ['Secret, pour toi Carte laissée au centre (Voleur), personne ne la joue. Appelle-le quand même, sans effet, pour ne rien révéler.']
+   loups | []
+   sorciere | ['Secret, pour toi Fred est attaqué.']
+   renard | []
+  aube: Un mort cette nuit | À annoncer au village |  | Fred | Villageois | Loups |  | Épargner |  | Appelés sans choix : Sorcière, Renard. Si c’est un oubli, touche « Annuler », puis le rôle dans la liste de la nuit.
+  jour: Débat et vote | Récap du matin | − | Fred (Villageois) | Loups | Capitaine | − | Capitaine | Aucun | Élire | Chrono | 5:00 | + | Accusations | − |  | Ton mémo : ajoute les joueurs accusés, puis leurs voix. |  | Ajouter un accusé |  | Qui me
+['L’Infect Père des Loups (\u2063Bob\u2063) infecte \u2063Gus\u2063, qui rejoint la meute en secret.', 'Le village élimine \u2063Gus\u2063 (Villageois). Il était infecté.'] []

@@ -1,0 +1,67 @@
+===== Voleur prend la Voyante + Sectaire
+phase centre t-voleur.webp
+ bouton vide: Annuler | Passer sans les noter
+ bouton 1: Annuler | Encore une carte True
+ notes: [] ['voyante', 'villageois']
+ centre ['voleur', 'villageois'] Hal ['voyante']
+ centre ['voyante', 'voleur']
+ centre ['voyante', 'villageois']
+ centre ['voleur', 'villageois']
+   voleur t-voleur.webp [] choisi: ['Hal']
+   voyante t-voyante.webp [] choisi: ['Hal']
+ sectaire: Ceux qui portent des lunettes [1, 4, 7] | champ Ceux qui portent des lunettes
+   sectaire t-sectaire.webp [] choisi: ['Fred', 'Ana', 'Dan', 'Gus']
+   loup t-loups.webp [] choisi: ['Ana', 'Bob']
+   sorciere t-sorciere.webp [] choisi: ['Dan']
+   chasseur t-chasseur.webp [] choisi: ['Eva']
+[('Ana', 'loup'), ('Bob', 'loup'), ('Cleo', 'villageois'), ('Dan', 'sorciere'), ('Eva', 'chasseur'), ('Fred', 'sectaire'), ('Gus', 'villageois'), ('Hal', 'voyante'), ('Ian', 'villageois')]
+ tête: 9 en vie, dont 2 loups
+ village: n Sorcière | Cible du Sectaire | Eva Chasseur |  | Fred Abominable Sectaire |  | Gus Villageois | Cible du Sectaire | Hal Voyante |  | Ian Villageois |  | Cartes au centre |  | Voleur et Villageois |  | Le groupe opposé |  | Encore en vie : Ana, Dan, Gus. |  | Pouvoirs utilisés |  | Aucun pour l’instant Ceux qui portent des lunettes
+  nuit voyante []
+  nuit loups []
+  nuit sorciere ['Secret, pour toi Eva est attaqué.']
+ file: [{'t': 'chasseur', 'id': 5}] t-chasseur.webp
+ après t-vote.webp [] []
+===== Deux loups au centre
+phase centre t-voleur.webp
+ bouton vide: Annuler | Passer sans les noter
+ bouton 1: Annuler | Encore une carte True
+ notes: ['À faire maintenant Les deux cartes sont des loups : le Voleur devra en prendre une.'] ['loup', 'loup']
+ choix: ['Loup-Garou'] ['À faire maintenant Les deux cartes sont des loups : il est obligé d’en prendre une.']
+['voleur', 'loup']
+   voleur Carte 1 sur 3 |  | Voleur |  | Peut échanger sa carte avec une des 2 cartes au centre. |  | Cleo | Ana | Bob | Cleo | Dan | Eva | Fred | Gus | Au centre : Loup-Garou et
+   loup Carte 2 sur 3 |  | Les loups |  | Toute la meute se réveille. |  | 2 sur 2 | Ana | Bob | Cleo | Dan | Eva | Fred | Gus |  | Carte précédente
+   renard Carte 3 sur 3 |  | Renard |  | Flaire 3 joueurs voisins. Perd son flair s’il n’y a aucun loup. Ceux qui restent sans carte seront notés Villageois. | 
+[('Ana', 'loup'), ('Bob', 'renard'), ('Cleo', 'loup'), ('Dan', 'villageois'), ('Eva', 'villageois'), ('Fred', 'villageois'), ('Gus', 'villageois')] 7 en vie, dont 2 loups []
+===== Voleur et Cupidon au centre
+phase centre t-voleur.webp
+ bouton vide: Annuler | Passer sans les noter
+ bouton 1: Annuler | Encore une carte True
+ notes: ['Secret, pour toi Le Voleur est au centre : personne ne le joue cette partie. Il sera appelé quand même, pour ne rien révéler.'] ['voleur', 'cupidon']
+   voleur ['Secret, pour toi Carte restée au centre, personne ne la joue. Appelle-le quand même, sans effet, pour ne rien révéler.'] cercle 0
+   cupidon ['Secret, pour toi Carte restée au centre, personne ne la joue. Appelle-le quand même, sans effet, pour ne rien révéler.'] cercle 0
+   lovers ['Secret, pour toi Cupidon est resté au centre : pas d’amoureux. Appelle-les quand même, sans effet, pour ne rien révéler.'] cercle 0
+   ipl [] cercle 1
+   loup [] cercle 1
+   chasseur [] cercle 1
+[('Ana', 'loup'), ('Bob', 'loup'), ('Cleo', 'chasseur'), ('Dan', 'villageois'), ('Eva', 'villageois'), ('Fred', 'villageois'), ('Gus', 'villageois')] 7 en vie, dont 2 loups []
+===== Infect Père au centre, sans échange
+phase centre t-voleur.webp
+ bouton vide: Annuler | Passer sans les noter
+ bouton 1: Annuler | Encore une carte True
+ notes: [] ['ipl', 'chasseur']
+  loup: Carte 4 sur 4 |  | Les loups |  | Toute la meute se réveille. Ceux qui restent sans carte seront notés Villageois. |  | Ana | Ana | Bob | Voyante | Cleo | Voleur | Dan | Eva | Fred | Gus |  | Ca
+['voleur', 'voyante', 'ipl', 'loup'] [('Ana', 'loup'), ('Bob', 'voyante'), ('Cleo', 'voleur'), ('Dan', 'villageois'), ('Eva', 'villageois'), ('Fred', 'villageois'), ('Gus', 'villageois')] 7 en vie, dont 1 loup
+  infecter proposé: 0
+[]
+===== Sans noter
+phase centre t-voleur.webp
+ bouton vide: Annuler | Passer sans les noter
+ notes: [] None
+voleur None
+4 choix
+centre
+['villageois']
+['villageois', 'villageois']
+['villageois']
+voleur ['villageois', 'voyante'] [('Ana', None), ('Bob', None), ('Cleo', None), ('Dan', None), ('Eva', 'voleur')] []

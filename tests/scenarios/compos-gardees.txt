@@ -1,0 +1,27 @@
+1. fin de partie
+   ['Garder cette compo']
+2. depuis l’historique
+   menu 0
+   Partie du 30 décembre Les cartes : 10 joueurs, 3 méchants 0
+   [{'id': 1767052800000, 'n': 'Samedi à dix', 'c': {'loup': 2, 'gml': 1, 'voyante': 1, 'sorciere': 1, 'chasseur': 1, 'cupidon': 1, 'salvateur': 1, 'villageois': 1, 'renard': 1}, 'm': [], 't': 'Trop fort pour le village.\nEnlever le Renard, <ajouter> un loup.'}]
+   ['Modifier « Samedi à dix » / Mémo : Trop fort pour le village. / Enlever le Renard, <ajouter> un loup.'] 0
+3. menu, modifier
+   Les cartes : 12 joueurs, 4 méchants Samedi à dix 'Trop fort pour le village.\nEnlever le  soeurs + désactivé True
+   {'loup': 3, 'gml': 1, 'voyante': 1, 'sorciere': 1, 'chasseur': 1, 'cupidon': 1, 'salvateur': 1, 'villageois': 1} Samedi à dix 'Trop fort pour le village.\nEnlever le Renard, <ajouter> un loup.'
+   partie intacte {"loup":2,"gml":1,"voyante":1,"sorciere":1,"chasseur":1,"cupidon":1,"salvateur":1,"villageois":1,"renard":1}
+4. nouvelle partie
+   {"loup":3,"gml":1,"voyante":1,"sorciere":1,"chasseur":1,"cupidon":1,"salvateur":1,"villageois":1} ['Samedi à dix / 10 joueurs : 3 Loup-Garou, Grand Méchant Loup, Voyante, Sorcière, Chasseur, Cupidon, Salvateur, Villageoi']
+   ['Mettre à jour « Samedi à dix »'] ['Garder comme nouvelle compo']
+   1 'Trop fort pour le village.\nE 0 0
+   Compo à 10
+   [('Compo à 10', None), ('Samedi à dix', 'Trop fort pour le village.\nEnlever le Renard, <ajouter> un loup.')]
+5. effacer
+   Confirmer : effacer cette compo
+   []
+6. ancienne partie sans compo enregistrée
+   {"c":{"loup":2,"voleur":1,"x7":1,"servante":1,"voyante":1,"villageois":2,"chasseur":1},"m":[{"id":"x7","nom":"Barde","camp":"v","d":"","when":"jamais"}]}
+   Partie plus ancienne : compo retrouvée d’après les cartes notées. Vérifie-la avant de l’enregistrer. | Les cartes : 7 joueurs, 2 méchants ['Loup-Garou\n−\n2\n+', 'Villageois\n−\n2\n+', 'Voyante\n−\n1\n+', 'Chasseur\n−\n1\n+', 'Voleur\n−\n1\n+', 'Servante Dévouée\n−\n1\n+', 'Barde\n−\n1\n+']
+   {'id': 1767052800000, 'n': 'Partie du 30 décembre', 'c': {'loup': 2, 'voleur': 1, 'x7': 1, 'servante': 1, 'voyante': 1, 'villageois': 2, 'chasseur': 1}, 'm': [{'id': 'x7', 'nom': 'Barde', 'camp': 'v', 'd': '', 'when': 'jamais'}]}
+7. export / import
+   [["Partie du 30 décembre",null]]
+erreurs []

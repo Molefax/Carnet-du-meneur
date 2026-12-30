@@ -1,0 +1,81 @@
+salvateur | Mère des Loups | appelé | note
+salvateur | mort de l’Ancien | appelé | note
+comedien | Mère des Loups | appelé | note
+singe | Mère des Loups | appelé | note
+singe | mort de l’Ancien | appelé | note
+voyante | Mère des Loups | appelé | note
+voyante | mort de l’Ancien | appelé | note
+soeurs | Mère des Loups | appelé | note
+soeurs | mort de l’Ancien | appelé | note
+freres | Mère des Loups | appelé | note
+freres | mort de l’Ancien | appelé | note
+juge | Mère des Loups | PAS APPELÉ | SANS NOTE
+juge | mort de l’Ancien | PAS APPELÉ | SANS NOTE
+enfant | Mère des Loups | PAS APPELÉ | SANS NOTE
+chienloup | Mère des Loups | PAS APPELÉ | SANS NOTE
+corbeau | Mère des Loups | appelé | note
+corbeau | mort de l’Ancien | appelé | note
+pyromane | Mère des Loups | appelé | note
+pyromane | mort de l’Ancien | appelé | note
+artificier | Mère des Loups | appelé | note
+artificier | mort de l’Ancien | appelé | note
+sorciere | Mère des Loups | appelé | note
+sorciere | mort de l’Ancien | appelé | note
+renard | Mère des Loups | appelé | note
+renard | mort de l’Ancien | appelé | note
+gitane | Mère des Loups | appelé | note
+gitane | mort de l’Ancien | appelé | note
+flute | Mère des Loups | appelé | note
+renard | déjà utilisé | appelé | note
+sorciere | déjà utilisé | appelé | note
+singe | déjà utilisé | appelé | note
+pyromane | déjà utilisé | appelé | note
+comedien | déjà utilisé | appelé | note
+flute | infecté | appelé | note
+gml, Enfant Sauvage transformé mort : plus appelé
+gml, Chien-Loup (loup) mort : plus appelé
+gml, Chien-Loup (chien) mort : appelé, actif
+  Chien-Loup loup → Il avait choisi d’être loup
+  Chien-Loup chien → Il avait choisi d’être chien
+  Chien-Loup chien changé → Il avait choisi d’être chien, puis il a été infecté
+  Chien-Loup chien changé → Il avait choisi d’être chien, puis il est devenu loup
+  Chien-Loup  → (rien)
+  Chien-Loup changé → Il était infecté
+  Chien-Loup loup carte prise → (rien)
+Enfant dévoré, pas transformé
+  réveil : À annoncer au village B Enfant Sauvage Il n’était pas transformé Loups Épargner
+  jour : Récap du matin − B (Enfant Sauvage) Il n’était pas transformé Loups
+Modèle dévoré et Enfant empoisonné la même nuit
+  réveil : À annoncer au village B Enfant Sauvage Il était transformé en loup Poison Épargner D Villageois Loups Épargner
+  jour : Récap du matin − B (Enfant Sauvage) Il était transformé en loup Poison D (Villageois) Loups
+Enfant transformé, éliminé au vote
+  jour : À annoncer au village B (Enfant Sauvage) Il était transformé en loup
+Enfant pas transformé, éliminé au vote
+  jour : À annoncer au village B (Enfant Sauvage) Il n’était pas transformé
+gml, infecté mort (annoncé) : plus appelé
+salvateur | au centre | appelé | note
+comedien | au centre | appelé | note
+singe | au centre | appelé | note
+voyante | au centre | appelé | note
+soeurs | au centre | appelé | note
+freres | au centre | appelé | note
+juge | au centre | PAS APPELÉ | SANS NOTE
+enfant | au centre | PAS APPELÉ | SANS NOTE
+chienloup | au centre | PAS APPELÉ | SANS NOTE
+corbeau | au centre | appelé | note
+pyromane | au centre | appelé | note
+artificier | au centre | appelé | note
+lgb | au centre | appelé | note
+gml | au centre | appelé | note
+mere | au centre | appelé | note
+sorciere | au centre | appelé | note
+renard | au centre | appelé | note
+gitane | au centre | appelé | note
+flute | au centre | appelé | note
+gml, loup connu mort : plus appelé
+juge actif PAS APPELÉ
+enfant actif PAS APPELÉ
+chienloup actif PAS APPELÉ
+sorcière morte : plus appelée
+ours sans pouvoir : À annoncer au village Personne n’est mort cette nuit. L’ours reste calme. || Secret, pour toi C (Montreur d’Ours) a perdu son pouvoir : annonce l’ours calme tous les matins, pour ne rien révéler.
+erreurs []

@@ -1,0 +1,16 @@
+   Le village | animé 1 | assez fluide True | toile 780x1688 | Le village gagne la partie Cleo, Dan, Hal Toucher pour fermer
+     fermé, boucle arrêtée : True False
+   Les loups-garous | animé 1 | assez fluide True | toile 780x1688 | Les loups-garous gagnent la partie Ana, Bob, Eva Toucher pour fermer
+     fermé, boucle arrêtée : True False
+   Les amoureux | animé 1 | assez fluide True | toile 780x1688 | Les amoureux gagnent la partie Cleo, Hal Toucher pour fermer
+     fermé, boucle arrêtée : True False
+   Le Loup-Garou Blanc | animé 1 | assez fluide True | toile 780x1688 | Le Loup-Garou Blanc gagne la partie Eva Toucher pour fermer
+     fermé, boucle arrêtée : True False
+   Le Joueur de Flûte | animé 1 | assez fluide True | toile 780x1688 | Le Joueur de Flûte gagne la partie Fred Toucher pour fermer
+     fermé, boucle arrêtée : True False
+   L’Abominable Sectaire | animé 1 | assez fluide True | toile 780x1688 | L’Abominable Sectaire gagne la partie Gus Toucher pour fermer
+     fermé, boucle arrêtée : True False
+   L’Ange | animé 1 | assez fluide True | toile 780x1688 | L’Ange gagne la partie Dan Toucher pour fermer
+     fermé, boucle arrêtée : True False
+   animations réduites -> image fixe : True url("file://APPLI/img/v-village.webp")
+erreurs []

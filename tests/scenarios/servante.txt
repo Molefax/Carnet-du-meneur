@@ -1,0 +1,9 @@
+chasseur repris: chasseur vote file [] True
+puis Cleo devoree: ['chasseur']
+non coche: ['chasseur'] servante
+loup repris: loup 9 en vie, dont 2 loups
+['loups', ['À faire maintenant | Cleo (Servante devenue loup) se réveille avec la meute pour la première fois.'], 'sorciere']
+non notee, bouton bloque: True
+chasseur
+servante morte: ['chasseur']
+[]

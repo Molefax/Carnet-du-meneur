@@ -1,0 +1,20 @@
+dernier: Infect Père des Loups Méchant, camp des loups
+photo hors presentation: 0
+  salvateur []
+  voyante ['À ne pas oublier, carte du Tambour | Somnambulisme | Annonce à voix haute que la Voyante a vu : Sorcière. Ne dis pas chez qui.', 'Montrer la carte de Eva | Sorcière']
+  loups ['À ne pas oublier, carte du Tambour | Toucher mortel | Un loup doit toucher la victime. Sinon, indique-le sous son nom. | Déluge | Les loups peuvent faire deux victimes.', 'Secret, pour toi | Fred n’est pas infecté : c’est sa première attaque (Ancien). L’infection est perdue. N’en dis rien aux loups.']
+  sorciere ['Secret, pour toi | Fred est attaqué.', 'Montrer à Fred | « Tu perds une vie »']
+[] [{'n': 'Fred', 't': 'a résisté à l’infection, qui est perdue.'}, {'n': 'Fred', 't': '(Ancien) attaqué, il lui reste une vie.', 'j': '\u2063Fred\u2063 (Ancien) survit à cette première attaque. La prochaine sera mortelle.'}] {'infect': 1} None
+[]
+apres: À ne pas oublier, carte du Tambour | Mécontentement | Jo n’était pas un loup : le village revote, sans débat.
+vote rouvert False
+  salvateur []
+  voyante ['À ne pas oublier, carte du Tambour | Somnambulisme | Quand elle aura vu une carte, annonce le rôle à voix haute, sans dire chez qui.']
+  loups ['À ne pas oublier, carte du Tambour | Toucher mortel | Un loup doit toucher la victime. Sinon, indique-le sous son nom.']
+  sorciere ['Secret, pour toi | Ian est attaqué.']
+À annoncer au village |  | Ian | Villageois ne pas révéler | Loups |  | Épargner ['À ne pas oublier, carte du Tambour\nEnsevelissement\nNe révèle pas la carte des victimes des loups.']
+  salvateur []
+  loups ['Secret, pour toi | Jo n’est pas infecté : le Salvateur le protège. L’infection est perdue. N’en dis rien aux loups.']
+  gml []
+protege+infecte: None [{'n': 'Jo', 't': 'n’est pas infecté : le Salvateur le protégeait. L’infection est perdue.'}, {'n': 'Jo', 't': 'protégé par le Salvateur, il survit.', 'j': ''}] []
+apres Enfant Sauvage mort: ['salvateur', 'loups', 'gml'] []

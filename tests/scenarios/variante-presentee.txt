@@ -1,0 +1,16 @@
+aucune     ['Gentils', 'Méchants'] | Villageois x2 ( 0 lignes ) 1/10 puis Voyante | tuile juste True | fuite False 
+moisson    ['Variante', 'Gentils', 'Méchants'] | Fête de la moisson ( 7 lignes ) 1/11 puis Villageois | tuile juste True | fuite False 
+doubleje   ['Variante', 'Gentils', 'Méchants'] | Double « je » ( 3 lignes ) 1/9 puis Villageois x2 | tuile juste True | fuite False 
+fascin     ['Variante', 'Gentils', 'Méchants'] | Fascination lycanthropique ( 4 lignes ) 1/11 puis Villageois x2 | tuile juste True | fuite False 
+peste      ['Gentils', 'Méchants'] | Villageois x3 ( 0 lignes ) 1/8 puis Voyante | tuile juste True | fuite False 
+    Tout est prêt  12 joueurs, 12 cartes. Variante : La peste noire, secrète. Elle n’apparaît pas quand tu présentes les rôles.  Présenter les rôles Montre aux joueurs les ca
+lune       ['Variante', 'Gentils', 'Méchants'] | Nouvelle Lune ( 1 lignes ) 1/11 puis Villageois x2 | tuile juste True | fuite False 
+paslui     ['Variante', 'Gentils', 'Méchants'] | « C’est sûrement pas lui ! » ( 3 lignes ) 1/11 puis Villageois x2 | tuile juste True | fuite False 
+bougies    ['Variante', 'Gentils', 'Méchants'] | Clair de lune ( 2 lignes ) 1/11 puis Villageois x2 | tuile juste True | fuite False 
+murs       ['Variante', 'Gentils', 'Méchants'] | Murs-murs ( 4 lignes ) 1/11 puis Villageois x2 | tuile juste True | fuite False 
+hameaux    ['Variante', 'Gentils', 'Méchants'] | La communauté des hameaux ( 1 lignes ) 1/11 puis Villageois x2 | tuile juste True | fuite False 
+doublure   ['Variante', 'Gentils', 'Méchants'] | La doublure du Marionnettiste ( 1 lignes ) 1/12 puis Villageois | tuile juste True | fuite False 
+sansegal   ['Variante', 'Gentils', 'Méchants'] | Le Colosse sans égal ( 1 lignes ) 1/11 puis Villageois x2 | tuile juste True | fuite False 
+menace     ['Variante', 'Gentils', 'Méchants'] | La naissance d’une nouvelle menace ( 1 lignes ) 1/12 puis Villageois x2 | tuile juste True | fuite False 
+crocs      ['Variante', 'Gentils', 'Méchants'] | La fête des Crocs-Brisés ( 1 lignes ) 1/13 puis Voyante | tuile juste True | fuite False 
+[]

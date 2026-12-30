@@ -1,0 +1,1 @@
+jour t-vote.webp | idiot gracié t-idiot.webp 1true | jour suivant t-vote.webp | chasseur t-chasseur.webp | colosse t-colosse.webp | bouc t-bouc.webp | serv t-servante.webp | cap t-election.webp []

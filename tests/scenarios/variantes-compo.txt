@@ -1,0 +1,44 @@
+options 14
+moisson    vide  -> {} |  | 
+doubleje   vide  -> {'voyante': 1, 'chasseur': 1, 'sorciere': 1, 'cupidon': 1, 'salvateur': 1, 'ancien': 1, 'bouc': 1, 'villageois': 2} | Ajouté : Voyante, Chasseur, Sorcière, Cupidon, Salvateur, Ancien, Bouc Émissaire, 2 Villageois. | 
+fascin     vide  -> {} |  | 
+peste      vide  -> {} |  | 
+lune       vide  -> {} |  | 
+paslui     vide  -> {} |  | 
+bougies    vide  -> {} |  | 
+murs       vide  -> {} |  | 
+hameaux    vide  -> {} |  | 
+doublure   vide  -> {'marionnettiste': 1} | Ajouté : Marionnettiste. | 
+sansegal   vide  -> {'colosse': 1} | Ajouté : Colosse. | 
+menace     vide  -> {'mere': 1} | Ajouté : Puissante Mère des Loups. | 
+crocs      vide  -> {'mere': 1, 'marionnettiste': 1, 'singe': 1, 'colosse': 1} | Ajouté : Puissante Mère des Loups, Marionnettiste, Singe Savant, Colosse. | 
+aucune -> {}
+base {'loup': 2, 'enfant': 1, 'voyante': 1, 'sorciere': 1, 'chasseur': 1, 'cupidon': 1, 'renard': 1, 'villageois': 1} 9
+moisson    plein -> 9 Ajouté : Loup-Garou. Retiré : Villageois. | 
+doubleje   plein -> 9 Ajouté : Salvateur, Ancien, Bouc Émissaire, Villageois. Retiré : 2 Loup-Garou, Enfant Sauvage, Renard. | 
+fascin     plein -> 9  | 
+peste      plein -> 9 Ajouté : Villageois. Retiré : Enfant Sauvage. | 
+lune       plein -> 9  | 
+paslui     plein -> 9  | 
+bougies    plein -> 9  | 
+murs       plein -> 9  | 
+hameaux    plein -> 9  | 
+doublure   plein -> 9 Ajouté : Marionnettiste. Retiré : Villageois. | 
+sansegal   plein -> 9 Ajouté : Colosse. Retiré : Villageois. | 
+menace     plein -> 9 Ajouté : Puissante Mère des Loups. Retiré : Loup-Garou. | 
+crocs      plein -> 9 Ajouté : Puissante Mère des Loups, Marionnettiste, Singe Savant, Colosse. Retiré : Loup-Garou, Chasseur, Cupidon, Villageois. | 
+retour identique True
+moisson    0 fin 34 Les loups-garous 10 / 12 360
+doubleje   0 jour 46 None 8 / 9 360
+fascin     0 fin 23 Le village 11 / 12 360
+peste      0 fin 17 Le village 9 / 12 360
+lune       0 fin 42 Personne : le village est vide 12 / 12 360
+paslui     0 fin 13 Le village 11 / 12 360
+bougies    0 fin 10 Les loups-garous 9 / 12 360
+murs       0 fin 29 Les loups-garous 10 / 12 360
+hameaux    0 fin 9 Le village 8 / 12 360
+doublure   0 fin 17 Le village 6 / 12 360
+sansegal   0 fin 16 Le village 9 / 12 360
+menace     0 fin 16 Le village 10 / 12 360
+crocs      0 fin 13 Le village 9 / 12 360
+ERR set()

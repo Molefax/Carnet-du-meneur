@@ -1,0 +1,20 @@
+compo [('va', 1, 'Variante'), ('cps', 1, 'Tes compos 2'), ('prop', 1, 'Proposer une compo'), ('ta', 1, 'Ta compo'), ('r-v', 1, 'Village 8 cartes'), ('r-l', 1, 'Loups 3 cartes'), ('r-a', 1, 'Ambigus 1 carte'), ('lx', 0, 'Rôles moins joués'), ('x-v', 1, ''), ('x-a', 1, ''), ('x-s', 1, ''), ('maison', 0, 'Ajouter un rôle maison')]
+bouton Tout réduire
+  après Tout ouvrir 3
+gardé après rechargement 3 {"va":0,"cps":0,"prop":0,"ta":0,"r-v":0,"r-l":0,"r-a":0}
+texte gardé Barde ['va', 'r-l', 'lx', 'x-v', 'x-a', 'x-s', 'maison']
+après + ['va', 'r-l', 'lx', 'x-v', 'x-a', 'x-s', 'maison']
+joueurs [('tab', 1, 'La table'), ('lis', 1, 'La liste 12 joueurs')]
+rôles [('tg', 1, 'Gentils 8 rôles'), ('tm', 1, 'Méchants 2 rôles')]
+nuit [('nui', 1, 'Cette nuit 1 sur 4')]
+village [('vil', 1, 'Les joueurs 12'), ('pou', 1, 'Pouvoirs utilisés')]
+journal [('ch:j1767052800000Jour 1', 1, 'Jour 1 aucun mort'), ('ch:j1767052800000Nuit 1', 1, 'Nuit 1 1 mort'), ('ch:j1767052800000Nuit 0', 1, 'Nuit 0')] True
+récap [('qui', 1, 'Qui était qui 12 joueurs'), ('fil', 1, 'Le fil de la partie 1 nuit'), ('ch:1767052800000Nuit 0', 1, 'Nuit 0'), ('ch:1767052800000Nuit 1', 1, 'Nuit 1 1 mort'), ('ch:1767052800000Jour 1', 1, 'Jour 1 aucun mort'), ('ch:1767052800000Dénouement', 1, 'Dénouement')]
+  gardé après redessin [('qui', 0), ('fil', 1), ('ch:1767052800000Nuit 0', 0), ('ch:1767052800000Nuit 1', 0), ('ch:1767052800000Jour 1', 0), ('ch:1767052800000Dénouement', 0)]
+historique [('h-v', 1, 'Victoires'), ('h-p', 1, 'Parties 1'), ('h-c', 0, 'Copier l’historique en texte')]
+stats [('s-v', 1, 'Victoires par camp'), ('s-j', 1, 'Joueurs 12'), ('s-r', 0, 'Rôles 10'), ('s-m', 0, 'Causes de mort')]
+règles [('g-Village', 1, 'Village 24'), ('g-Loups', 1, 'Loups 5'), ('g-Ambigus', 1, 'Ambigus 5'), ('g-Solitaires', 1, 'Solitaires 3')]
+  recherche ['Village', 'Trouvé dans les règles 2'] 3 False
+  retour [('g-Village', 0, 'Village 24')]
+fiche [('v-d', 1, 'Versions différentes 3'), ('v-f', 1, 'Pas précisé par les règles 1'), ('v-a', 1, 'Dans l’appli')]
+erreurs []

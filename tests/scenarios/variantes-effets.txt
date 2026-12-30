@@ -1,0 +1,54 @@
+== MOISSON
+loups Ana, Eva -> ['Bob', 'Dan', 'Fred', 'Jo']
+salvateur Fred -> ['Eva', 'Fred', 'Gus']
+voyante sur Dan -> Montrer les trois cartes Loup-Garou, Villageois, Voyante
+sorcière -> Rôle 4 sur 4 |  | Sorcière |  | Jo |  | Variante, Fête de la moisson | Ian (Petite Fille) peut espionner la Sorcière. | Secret, pour toi | Bob est attaqué. |  | Montrer la victime : Bob |  | Sa seule potion, pour qui ? | Ana | Bob | Cleo | Dan | Eva | Fred | Gus | Hal | Ian | Jo | Cette nuit | 4 sur 4 | Salvateur | aucun choix | Voyante | aucun choix | Les loups | Bob | Sorcière | en cours
+    Guéri -> morts  | infos Bob sauvé par la Sorcière, il survit. | Bob villageois | potions 1
+    Guéri, et simple villageois -> morts  | infos Bob sauvé par la Sorcière, il survit. / Bob est guéri et devient simple Villageois (Sorcière). | Bob villageois | potions 1
+    Guéri, et loup -> morts  | infos Bob sauvé par la Sorcière, il survit. / Bob est guéri et devient loup (Sorcière). | Bob villageois LOUP | potions 1
+    Éliminé -> morts Bob loups | infos  | Bob villageois | potions 1
+vote Gus, voisin du Bouc Hal -> Variante, Fête de la moisson Hal (Bouc Émissaire) est assis à côté : il meurt à la place de Gus, dont la carte reste secrète.
+  morts Hal : à la place d’un voisin (Bouc Émissaire) | écran Le Bouc Émissaire est sacrifié | Qui ne votera pas demain ? | Ana | Bob | Cleo |
+  égalité absente True
+chasseur Gus -> ['Fred', 'Hal']
+rappel vote Variante, Fête de la moisson Cleo ne peut pas voter contre Bob. Bob et Dan ne votent pas l’un contre l’autre.
+   mort du trompé -> Cleo
+   mort du trompeur -> Bob,Cleo,Dan
+   mort du amant -> Bob,Cleo,Dan
+== MOISSON nuit 0
+['voleur', 'cupidon', 'lovers', 'voyante', 'loup'] Ana loup, Bob cupidon, Cleo voyante, Dan voleur, Eva loup, Fred villageois, Gus villageois {"a":6,"c":3} | Qui est élu Capitaine ? |  | Son vote compte double. S’il meurt, il désigne son successeur. |  | Ana | Bob | Cleo | Dan | Eva | Fred | Gus | Variante, Fête de la moisson | Le Voleur a échangé sa carte : fais revérifier sa carte à tout le monde.
+== DOUBLE JE
+dj Carte 1 sur 9 |  | Cartes Loup cachées |  | Les loups se réveillent : ce sont ceux dont la carte cachée est un Loup-Garou. 0 sur 2 notés. |  | 0 sur 2 | Ana | Bob | Cleo 
+voyante -> Montrer la carte cachée de Cleo Loup-Garou
+meute Ana,Cleo cibles ['Bob', 'Dan', 'Eva', 'Fred', 'Gus', 'Hal']
+['salvateur', 'voyante', 'loups', 'sorciere'] Un mort cette nuit | À annoncer au village |  | Hal | Villageois | Sa carte cachée : Villageois | Loups |  | Épargner |  | Appelés sans choix : Salvateur, Sorcière. Si c’est un oubli, touche « Annuler
+Le vote est passé | À annoncer au village | Cleo (Sorcière) | Sa carte cachée : Loup-Garou | Capitaine | − | Capitaine |
+annonce Sa carte cachée : Loup-Garou victoire None
+victoire Le village
+== FASCINATION
+[]
+chez la sorcière ['Variante, Fascination lycanthropique\nSi la Sorcière ne le soigne pas, touche discrètement la tête de Cleo : il est fasciné. Il reste en jeu, mais perd son pouvoir.']
+Aucun mort cette nuit | À annoncer au village |  | Personne n’est mort cette nuit. |  | Un joueur de plus est fasciné, sans dire qui. | Secret, pour toi | Cleo est fasciné : il reste en jeu, sans pouvoir. |  | Appelés sans choix : Voyante, Sorcière. Si c’est un oubli, touche « Annuler », puis le rôle dans la liste de la nuit.
+J1 8 <b>Un joueur de plus est fasciné</b>, sans dire qui.
+étapes voyante,loups,sorciere | voyante: <b>Pouvoir perdu</b> (fasciné par les loups).
+Dan voté, fasciné après Cleo -> Cleo : fascination,Dan : vote file 0 victoire None
+5 fascinés sur 6 -> Les loups-garous
+== PESTE
+Carte 2 sur 2 |  | Loup-Garou |  | Dévore une victime chaque nuit avec la meute. Ceux qui restent sans carte seront notés Villageois. |  | Variante, La peste noire | Il n’y a aucun loup : appelle-les quand même, personne ne se rév
+voyante,loups
+Rôle 2 sur 2 |  | Les loups | Variante, La peste noire | Il n’y a aucun loup. Appelle-les quand même, et choisis toi-même la victime. | La victime | Ana | Bob | Cleo | Dan | Eva | Fred | Gus | Hal |  | Rien de choisi : l’étape sera passée. |  | Cette nuit | 2 sur 2 | Voyante | aucun choix | Les loups | en cours
+Débat et vote | Récap du matin | − | Bob (Villageois) | Loups | Capitaine | − | Capitaine | Aucun | Élire | Chrono | 5:00 | + | Accusations | − |  | Ton mémo : ajoute les joueurs accusés, puis leurs voix. |  | Ajouter un accusé |  | Qui meurt ? | − | Variante, La peste noire | Préviens Bob en secret : c’était la peste, pas les loups. Il te désigne la victime de la nuit prochaine. | Ana | Bob | Cleo | Dan | Eva | Fred | Gus | Hal |  | Personne |  | Le village a compris : c’est la peste
+Variante, La peste noire
+Il n’y a aucun loup. Appelle-les quand même : la victime est celle que Bob t’a désignée.
+victoire None | rôles voyante,villageois,villageois,villageois,villageois,villageois,villageois,villageois
+La peste noire
+== LUNE
+jour 1 True
+Effet immédiat  Bal du samedi soir  La moitié la plus jeune s’absente : pas de vote, protégée des loups.  Quand l’utilis
+encore proposé False
+== RAPPELS
+paslui ['Variante, «\xa0C’est sûrement pas lui\xa0!\xa0» Tout le monde se lève. Gus, à gauche du dernier éliminé, innocente quelqu’un, qui s’assied et en innocente un autre. Le dernier debout est éliminé.'] | soir []
+bougies [] | soir []
+murs [] | soir ['Variante, Murs-murs Chacun écrit un mot anonyme. Mélange les papiers et lis-les à voix haute avant la nuit.']
+hameaux [] | soir ['Variante, La communauté des hameaux Attends que les autres villages soient prêts avant de lancer la nuit.']
+[]

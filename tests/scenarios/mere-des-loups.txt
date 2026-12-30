@@ -1,0 +1,10 @@
+nuit 1 mère -> Dan | boutons: ['Montrer à Dan / « Tu perds ton pouvoir »'] | notes: []
+  écran: Tu perds ton pouvoir
+Tu es maintenant un simple villageois. Ne le dis à personne.
+Toucher pour fermer
+  sorcière nuit 1 ['Secret, pour toi\nPouvoir perdu (Mère des Loups). Appelle-le quand même, sans effet, pour ne rien révéler.']
+  aube: Aucun mort cette nuit | À annoncer au village |  | Personne n’est mort cette nuit. |  | Secret, pour toi | Dan a perdu son pouvoir (Mère des Loups). |  | Appelés sans choix : Voyante, Les loups, Renard. Si c’est un oubli, touche « Annuler », puis le rôle dans la liste de la nuit. []
+nuit 2 mère -> Gus | boutons: [] | notes: ['Secret, pour toi\nGus n’a pas de pouvoir à perdre.']
+  sorcière nuit 2 ['Secret, pour toi\nPouvoir perdu (Mère des Loups). Appelle-le quand même, sans effet, pour ne rien révéler.']
+  aube: Aucun mort cette nuit | À annoncer au village |  | Personne n’est mort cette nuit. |  | Appelés sans choix : Voyante, Les loups, Renard. Si c’est un oubli, touche « Annuler », puis le rôle dans la liste de la nuit. []
+[]

@@ -1,0 +1,13 @@
+rôles sans fiche [] fiches en trop []
+sans version utilisée []
+longueur [1923,1155,1152]
+lignes 38 largeur [360, 360]
+infecté ['Trouvé dans les règles 16', 'Voyante', 'Sorcière', 'Ancien', 'Renard', 'Montreur d’Ours', 'Singe Savant', 'Colosse', 'Marionnettiste', 'Loup-Garou', 'Grand Méchant Loup', 'Infect Père des Loups', 'Chien-Loup', 'Enfant Sauvage']
+salvateur ['Village', 'Petite Fille', 'Salvateur', 'Trouvé dans les règles 6', 'Règles générales', 'Ancien', 'Colosse', 'Grand Méchant Loup', 'Infect Père des Loups', 'Joueur de Flûte']
+égalité ['Règles générales', 'Village', 'Bouc Émissaire']
+zzz []
+retour Retour
+carte Renard
+maison Druide | Fermer |  | Aucune description. |  | Rôle maison : aucun livret n’en parle.
+reprise Compo pour 1 joueur
+[]

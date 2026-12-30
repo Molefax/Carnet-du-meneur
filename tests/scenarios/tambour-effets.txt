@@ -1,0 +1,110 @@
+
+# chasse
+  tours ['salvateur', 'voyante', 'loups', 'sorciere'] morts [('Gus', 'loups')] []
+['Ana', 'Bob', 'Cleo', 'Dan', 'Eva', 'Fred', 'Gus', 'Hal', 'Ian', 'Jo', 'Kim', 'Lou']
+    loups choix: ['Ana', 'Bob', 'Cleo', 'Dan', 'Eva', 'Fred', 'Gus', 'Hal', 'Ian', 'Jo', 'Kim', 'Lou'] | notes: ['Secret, pour toi | Ana est parti : il ne dévore pas cette nuit.'] ['À ne pas oublier, carte du Tambour | Qui va à la chasse | Ana, Hal, Ian : partis, ils ne peuvent pas être dévorés.']
+  tours ['salvateur', 'voyante', 'loups', 'sorciere'] morts [('Jo', 'loups')] []
+
+# cueillette, prefill
+['Bob', 'Cleo', 'Dan', 'Eva', 'Fred', 'Kim', 'Lou']
+    sorciere choix: ['Potion de vie', 'Potion de mort'] | notes: ['Secret, pour toi | Aucune victime des loups cette nuit.'] ['À ne pas oublier, carte du Tambour | Cueillette sylvestre | La Sorcière reçoit une potion en plus.']
+  tours ['salvateur', 'voyante', 'loups', 'sorciere'] morts [('Hal', 'poison')] []
+{} {'poison': 0}
+
+# flamme villageois
+  tours ['salvateur', 'voyante', 'loups', 'sorciere'] morts [] []
+    loups choix: ['Montrer à Gus | « Tu deviens loup »'] | notes: ['Secret, pour toi | Gus ne meurt pas et devient loup (Retour de flamme). Il se réveillera avec la meute dès la nuit prochaine.'] ['À ne pas oublier, carte du Tambour | Retour de flamme | Un simple Villageois attaqué devient loup. Sinon la victime survit et le premier loup à sa gauche meurt.']
+    sorciere choix: ['Ana', 'Bob', 'Cleo', 'Dan', 'Eva', 'Fred', 'Gus', 'Hal', 'Ian', 'Jo', 'Kim', 'Lou'] | notes: ['Secret, pour toi | Aucune victime des loups cette nuit.'] []
+  tours ['salvateur', 'voyante', 'loups', 'sorciere'] morts [] ['Gus devient loup (Retour de flamme).']
+Gus loup True
+
+# flamme autre
+  tours ['salvateur', 'voyante', 'loups', 'sorciere'] morts [] []
+    loups choix: [] | notes: ['Secret, pour toi | Cleo survit. Ana, premier loup à sa gauche, meurt au réveil.'] ['À ne pas oublier, carte du Tambour | Retour de flamme | Un simple Villageois attaqué devient loup. Sinon la victime survit et le premier loup à sa gauche meurt.']
+  tours ['salvateur', 'voyante', 'loups', 'sorciere'] morts [('Ana', 'Retour de flamme')] ['Cleo survit (Retour de flamme).']
+
+# spectre
+  tours ['salvateur', 'voyante', 'loups', 'sorciere'] morts [] []
+    loups choix: ['Montrer à Cleo | « Tu deviens loup »'] | notes: ['Secret, pour toi | Cleo ne meurt pas et devient loup (Le Spectre). Il se réveillera avec la meute dès la nuit prochaine.'] ['À ne pas oublier, carte du Tambour | Le Spectre | La victime devient loup et élimine un des anciens loups.']
+  tours ['salvateur', 'voyante', 'loups', 'sorciere'] morts [('Bob', 'Spectre')] ['Cleo devient loup (Le Spectre).']
+
+# nuit des fous
+  tours ['salvateur', 'voyante', 'loups', 'sorciere'] morts [] []
+    voyante choix: ['Montrer la carte de Cleo | Voyante'] | notes: [] ['À ne pas oublier, carte du Tambour | Nuit des fous | Cette nuit, ce sont les loups qui espionnent.']
+    loups choix: ['Ana', 'Bob', 'Cleo', 'Dan', 'Eva', 'Fred', 'Gus', 'Hal', 'Ian', 'Jo', 'Kim', 'Lou'] | notes: [] ['À ne pas oublier, carte du Tambour | Nuit des fous | Cette nuit, les loups dorment. La victime est choisie par Cleo, Dan, Eva.']
+  tours ['salvateur', 'voyante', 'loups'] morts [('Ana', 'loups')] []
+
+# toucher
+  tours ['salvateur', 'voyante', 'loups', 'sorciere'] morts [] []
+    loups choix: [] | notes: ['Secret, pour toi | Gus n’a pas été touché : pas de victime des loups.'] ['À ne pas oublier, carte du Tambour | Toucher mortel | Un loup doit toucher la victime. Sinon, indique-le sous son nom.']
+  tours ['salvateur', 'voyante', 'loups', 'sorciere'] morts [] ['Gus n’a pas été touché : pas de victime des loups (Toucher mortel).']
+
+# jour des fous
+  tours ['voyante', 'loups', 'sorciere'] morts [] []
+q [{'t': 'chasseur', 'id': 6}] ['Fred a le pouvoir du Chasseur'] Hal mort None
+    voyante choix: ['Ana', 'Bob', 'Cleo', 'Dan', 'Eva', 'Fred', 'Gus', 'Hal', 'Ian', 'Jo', 'Kim', 'Lou'] | notes: [] ['À ne pas oublier, carte du Tambour | Jour des fous | C’est Dan (Sorcière) qui joue ce rôle cette nuit.']
+    sorciere choix: ['Ana', 'Bob', 'Cleo', 'Dan', 'Eva', 'Fred', 'Gus', 'Hal', 'Ian', 'Jo', 'Kim', 'Lou'] | notes: ['Secret, pour toi | Aucune victime des loups cette nuit.'] ['À ne pas oublier, carte du Tambour | Jour des fous | C’est Cleo (Voyante) qui joue ce rôle cette nuit.']
+  tours ['voyante', 'loups', 'sorciere'] morts [] []
+
+# deluge
+  tours ['salvateur', 'voyante', 'loups', 'sorciere'] morts [] []
+    loups choix: ['Ana', 'Bob', 'Cleo', 'Dan', 'Eva', 'Fred', 'Gus', 'Hal', 'Ian', 'Jo', 'Kim', 'Lou'] | notes: [] ['À ne pas oublier, carte du Tambour | Déluge | À l’église : Ana, Cleo, Gus, Jo. Les autres sont à l’auberge. Une victime par refuge où il y a un loup.']
+    loups choix: ['Ana', 'Bob', 'Cleo', 'Dan', 'Eva', 'Fred', 'Gus', 'Hal', 'Ian', 'Jo', 'Kim', 'Lou', 'Ana', 'Bob', 'Cleo', 'Dan', 'Eva', 'Fred', 'Gus', 'Hal', 'Ian', 'Jo', 'Kim', 'Lou'] | notes: [] ['À ne pas oublier, carte du Tambour | Déluge | À l’église : Ana, Cleo, Gus, Jo. Les autres sont à l’auberge. Une victime par refuge où il y a un loup.']
+  tours ['salvateur', 'voyante', 'loups', 'sorciere'] morts [('Gus', 'loups'), ('Hal', 'loups')] []
+
+# cauchemar egalite
+  tours ['salvateur', 'voyante', 'loups', 'sorciere'] morts [] []
+['Éliminer Eva, Gus']
+q [{'t': 'chasseur', 'id': 5}] ['Eva', 'Gus']
+
+# mefiance
+  tours ['salvateur', 'voyante', 'loups', 'sorciere'] morts [] []
+['Éliminer Gus, Hal']
+['Gus', 'Hal'] True
+
+# pile
+  tours ['salvateur', 'voyante', 'loups', 'sorciere'] morts [] []
+True None
+
+# pacte
+  tours ['salvateur', 'voyante', 'loups', 'sorciere'] morts [] []
+{'id': 7, 'name': 'Gus', 'role': 'villageois', 'pacte': True}
+
+# miracle
+  tours ['salvateur', 'voyante', 'loups', 'sorciere'] morts [('Cleo', 'loups')] []
+{'id': 3, 'name': 'Cleo', 'role': 'villageois', 'dead': None, 'nuit': 1, 'quand': '', 'nul': False, 'hit': False, 'bomb': False, 'noVote': False} []
+  tours ['salvateur', 'loups', 'sorciere'] morts [] []
+
+# chatiment
+[{'t': 'chasseur', 'id': 5}] Châtiment
+
+# philippe
+[{'t': 'tamb', 'id': 11, 'c': 1}] 11
+['Kim devient Capitaine']
+
+# spirit
+['À faire maintenant | Bob, à gauche du dernier éliminé, pose une question à Cleo, première victime, qui répond par oui ou non.']
+
+# bourreau
+
+# petiot
+['Ana', 'Bob', 'Cleo', 'Dan', 'Eva', 'Fred', 'Gus', 'Hal', 'Ian', 'Jo', 'Kim', 'Lou']
+['Le bourreau est mort']
+['Montrer au bourreau (Jo) | La carte de Ian']
+    loups choix: ['Ana', 'Bob', 'Cleo', 'Dan', 'Eva', 'Fred', 'Gus', 'Hal', 'Ian', 'Jo', 'Kim', 'Lou'] | notes: [] ['À ne pas oublier, carte du Tambour | Le Petiot | Hal est parti : il ne peut pas être dévoré.']
+  tours ['salvateur', 'loups', 'sorciere'] morts [] []
+['À ne pas oublier, carte du Tambour | Bourreau | Montre la carte du condamné à Jo seulement. | Le Petiot | Hal est revenu : son vote compte triple aujourd’hui.']
+
+# nimoi+infl
+['À ne pas oublier, carte du Tambour | Bourreau | Montre la carte du condamné à Jo seulement. | Le Petiot | Hal est revenu : son vote compte triple aujourd’hui.']
+
+# mecont
+  tours ['salvateur', 'voyante', 'loups', 'sorciere'] morts [] []
+['À ne pas oublier, carte du Tambour | Mécontentement | Gus n’était pas un loup : le village revote, sans débat.']
+[] []
+
+# bredin
+  tours ['loups'] morts [('Gus', 'loups')] []
+    loups choix: ['Montrer les loups à Hal | « Tu es l’allié des loups »'] | notes: [] []
+  tours ['loups'] morts [] []
+[]

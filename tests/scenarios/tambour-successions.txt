@@ -1,0 +1,10 @@
+   loups: []
+   loups: []
+Juste après l’annonce | Cleo (Chasseur) choisit qui il emporte. | Jouer la carte du Tambour : Bal du samedi soir. | Jouer la carte du Tambour : Somnambulisme.
+ordre ['chasseur']
+Capitaine et Tambour | aucun, Kim | +
+[]
+   loups: []
+q cap
+lendemain: [] Capitaine et Tambour | − | Capitaine | Ana (vote double) | Changer | Tambour | Kim | Changer |  | Noter une carte du Tambour
+bal grisé True []

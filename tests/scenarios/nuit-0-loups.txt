@@ -1,0 +1,71 @@
+1. tout
+   voyante,chienloup,lgb,ipl,gml,mere,loup,sorciere
+   chienloup | Chien-Loup / Choisit son camp la première nuit. | milieu: ['Ana'] | pressés: ['Ana'] | actifs: 12
+   choix ['Chien (village)', 'Loup']
+   lgb | Loup-Garou Blanc / Une nuit sur deux, peut tuer un loup. Gagne s’il reste seul. | milieu: ['Bob'] | pressés: ['Bob'] | actifs: 11
+   ipl | Infect Père des Loups / Une fois : transforme la victime en loup au lieu de la tuer. | milieu: ['Ian'] | pressés: ['Ian'] | actifs: 10
+   gml | Grand Méchant Loup / Dévore une 2e victime tant qu’aucun loup n’est mort. | milieu: ['Cleo'] | pressés: ['Cleo'] | actifs: 9
+   mere | Puissante Mère des Loups / Les nuits 1 et 2, retire en secret son pouvoir à un villageois. | milieu: [] | pressés: [] | actifs: 8
+   loup | Les loups / Toute la meute se réveille. Les loups spéciaux sont déjà notés : touche les autres. Pas encore noté : Puissante Mère des Loups. | milieu: ['4 sur 7'] | pressés: ['Ana=Chien-Loup', 'Bob=Loup Blanc', 'Cleo=Grand Méchant', 'Ian=Infect Père'] | actifs: 8
+   loup | Les loups / Toute la meute se réveille. Les loups spéciaux sont déjà notés : touche les autres. Pas encore noté : Puissante Mère des Loups. | milieu: ['6 sur 7'] | pressés: ['Ana=Chien-Loup', 'Bob=Loup Blanc', 'Cleo=Grand Méchant', 'Eva', 'Fred', 'Ian=Infect Père'] | actifs: 8
+   rôles Ana:chienloup,Bob:lgb,Cleo:gml,Dan:undefined,Eva:loup,Fred:loup,Gus:undefined,Hal:undefined,Ian:ipl,Jo:undefined,Kim:undefined,Lou:undefined
+2. un seul loup simple
+   voyante,loup
+   loup | Loup-Garou / Dévore une victime chaque nuit avec la meute. Ceux qui restent sans carte seront notés Villageois. | milieu: ['Ana'] | pressés: ['Ana'] | actifs: 5
+3. que des spéciaux
+   voyante,lgb,gml,loup
+   lgb | Loup-Garou Blanc / Une nuit sur deux, peut tuer un loup. Gagne s’il reste seul. | milieu: ['Ana'] | pressés: ['Ana'] | actifs: 6
+   gml | Grand Méchant Loup / Dévore une 2e victime tant qu’aucun loup n’est mort. | milieu: ['Bob'] | pressés: ['Bob'] | actifs: 5
+   loup | Les loups / Toute la meute se réveille. Ils sont déjà tous notés. Ceux qui restent sans carte seront notés Villageois. | milieu: ['2 sur 2'] | pressés: ['Ana=Loup Blanc', 'Bob=Grand Méchant'] | actifs: 0
+   electionloup
+4. un spécial seul
+   voyante,gml
+5. loups simples
+   voyante,loup
+   loup | Les loups / Toute la meute se réveille. Ceux qui restent sans carte seront notés Villageois. | milieu: ['2 sur 2'] | pressés: ['Ana', 'Bob'] | actifs: 6
+6. voleur : loup au centre
+   voleur,voyante,gml,loup
+   voleur | Voleur / Peut échanger sa carte avec une des 2 cartes au centre. | milieu: ['Dan'] | pressés: ['Dan'] | actifs: 6
+   gml | Grand Méchant Loup / Dévore une 2e victime tant qu’aucun loup n’est mort. | milieu: ['Ana'] | pressés: ['Ana'] | actifs: 5
+   loup | Les loups / Toute la meute se réveille. Les loups spéciaux sont déjà notés : touche les autres. Ceux qui restent sans carte seront notés Villageois. | milieu: ['2 sur 2'] | pressés: ['Ana=Grand Méchant', 'Bob'] | actifs: 4
+7. voleur : seul loup simple au centre
+   lgb | Loup-Garou Blanc / Une nuit sur deux, peut tuer un loup. Gagne s’il reste seul. | milieu: ['Bob'] | pressés: ['Bob'] | actifs: 6
+   gml | Grand Méchant Loup / Dévore une 2e victime tant qu’aucun loup n’est mort. | milieu: ['Ana'] | pressés: ['Ana'] | actifs: 5
+   loup | Les loups / Toute la meute se réveille. Ils sont déjà tous notés. Ceux qui restent sans carte seront notés Villageois. | milieu: ['2 sur 2'] | pressés: ['Ana=Grand Méchant', 'Bob=Loup Blanc'] | actifs: 0
+8. gml au centre
+   gml | Grand Méchant Loup / Dévore une 2e victime tant qu’aucun loup n’est mort. | milieu: [] | pressés: [] | actifs: 0
+   loup | Les loups / Toute la meute se réveille. Ceux qui restent sans carte seront notés Villageois. | milieu: ['2 sur 2'] | pressés: ['Ana', 'Bob'] | actifs: 6
+9. rôle perso loup
+   voyante,gml,c1,loup
+   gml | Grand Méchant Loup / Dévore une 2e victime tant qu’aucun loup n’est mort. | milieu: ['Ana'] | pressés: ['Ana'] | actifs: 7
+   c1 | Loup Ombre / x | milieu: ['Bob'] | pressés: ['Bob'] | actifs: 6
+   loup | Les loups / Toute la meute se réveille. Les loups spéciaux sont déjà notés : touche les autres. Ceux qui restent sans carte seront notés Villageois. | milieu: ['3 sur 3'] | pressés: ['Ana=Grand Méchant', 'Bob=Loup Ombre', 'Cleo'] | actifs: 5
+10. variantes
+   peste voyante,gml,loup
+   loup | Loup-Garou / Dévore une victime chaque nuit avec la meute. Ceux qui restent sans carte seront notés Villageois. | milieu: [] | pressés: [] | actifs: 0
+   doubleje dj,voyante,gml,loup
+   loup | Les loups / Toute la meute se réveille. Pas encore noté : Grand Méchant Loup. Ceux qui restent sans carte seront notés Villageois. | milieu: ['0 sur 3'] | pressés: [] | actifs: 7
+11. suite
+   lgb | Loup-Garou Blanc / Une nuit sur deux, peut tuer un loup. Gagne s’il reste seul. | milieu: ['Ana'] | pressés: ['Ana'] | actifs: 9
+   gml | Grand Méchant Loup / Dévore une 2e victime tant qu’aucun loup n’est mort. | milieu: ['Bob'] | pressés: ['Bob'] | actifs: 8
+   loup | Les loups / Toute la meute se réveille. Les loups spéciaux sont déjà notés : touche les autres. | milieu: ['4 sur 4'] | pressés: ['Ana=Loup Blanc', 'Bob=Grand Méchant', 'Cleo', 'Dan'] | actifs: 7
+   voyante,loups,gml,sorciere True lgb,gml,loup,loup,,,,,
+12. Infect pas noté puis retrouvé
+   ipl | Infect Père des Loups / Une fois : transforme la victime en loup au lieu de la tuer. | milieu: [] | pressés: [] | actifs: 7
+   loup | Les loups / Toute la meute se réveille. L’Infect Père n’est pas encore noté : si tu ne sais pas qui c’est, touche-le avec les autres. Ceux qui restent sans carte seront notés Villageois. | milieu: ['3 sur 3'] | pressés: ['Ana', 'Bob', 'Cleo'] | actifs: 7
+   ipl | Infect Père des Loups / Une fois : transforme la victime en loup au lieu de la tuer. | milieu: ['Bob'] | pressés: ['Bob'] | actifs: 7
+   loup | Les loups / Toute la meute se réveille. Les loups spéciaux sont déjà notés : touche les autres. Ceux qui restent sans carte seront notés Villageois. | milieu: ['3 sur 3'] | pressés: ['Ana', 'Bob=Infect Père', 'Cleo'] | actifs: 6
+   loup,ipl,loup,,,,
+13. Infect seul / au centre
+   voyante,ipl
+   ipl | Infect Père des Loups / Une fois : transforme la victime en loup au lieu de la tuer. Ceux qui restent sans carte seront notés Villageois. | milieu: ['Ana'] | pressés: ['Ana'] | actifs: 5
+   ipl | Infect Père des Loups / Une fois : transforme la victime en loup au lieu de la tuer. | milieu: [] | pressés: [] | actifs: 0
+   gml | Grand Méchant Loup / Dévore une 2e victime tant qu’aucun loup n’est mort. | milieu: ['Ana'] | pressés: ['Ana'] | actifs: 5
+   loup | Les loups / Toute la meute se réveille. Ils sont déjà tous notés. Ceux qui restent sans carte seront notés Villageois. | milieu: ['Ana'] | pressés: ['Ana=Grand Méchant'] | actifs: 0
+14. nuit avec Infect connu
+   ipl | Infect Père des Loups / Une fois : transforme la victime en loup au lieu de la tuer. | milieu: ['Ana'] | pressés: ['Ana'] | actifs: 8
+   loup | Les loups / Toute la meute se réveille. Les loups spéciaux sont déjà notés : touche les autres. | milieu: ['2 sur 2'] | pressés: ['Ana=Infect Père', 'Bob'] | actifs: 7
+   ['La victime', 'L’Infect Père (Ana) fait signe ?', 'Cette nuit']
+   Cleo doute False
+   Infect mort : ['La victime', 'Cette nuit']
+erreurs []

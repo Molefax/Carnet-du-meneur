@@ -1,0 +1,19 @@
+Retour à l’historique |  | Statistiques |  | 8 parties terminées, 45 min en moyenne, 3,9 nuits en moyenne. |  | Tout réduire |  | En bref | Le plus de victoires | Bob, 6 sur 7 | Mort le plus souvent la première nuit | Gus, Eva, 2 fois | Survit le mieux | Fred, Cléo, 50 % des parties | Victoires par camp | Le village | 5 | Les loups-garous | 3 | Joueurs | 9 | Bob | 7 parties, 6 victoires (86 %) | Loup 2 fois, survivant 3 fois | Dan | 7 parties, 4 victoires (57 %) | Mort la première nuit 1 fois, survivant 1 fois | Gus | 7 parties, 2 victoires (29 %) | Loup 2 fois, mort la première nuit 2 fois, survivant 2 fois | Eva | 6 parties, 4 victoires (67 %) | Loup 2 fois, mort la première nuit 2 fois, survivant 2 fois | Fred | 6 parties, 4 victoires (67 %) | Loup 1 fois, mort la première nuit 1 fois, survivant 3 fois | Ana | 6 parties, 3 victoires (50 %) | Loup 1 fois, mort la première nuit 1 fois, survivant 1 fois | Cléo | 6 parties, 3 victoires (50 %) | Loup 2 fois, survivant 3 fois | Hal | 6 parties, 3 victoires (50 %) | Loup 2 fois, mort la première nuit 1 fois, survivant 2 fois | Ian | 5 parties, 1 victoire (20 %) | Loup 2 fois, mort la première nuit 1 fois, survivant 1 fois | Rôles | 6 | Causes de mort
+gardée [('Soirée à sept', {'loup': 2, 'voyante': 1, 'sorciere': 1, 'chasseur': 1, 'villageois': 2})] bouton restant 0
+['Compo à 8', 'Soirée à sept']
+comp {'loup': 2, 'voyante': 1, 'sorciere': 1, 'chasseur': 1, 'villageois': 2, 'cupidon': 1} 8
+habitués ['Bob', 'Dan', 'Gus', 'Ana', 'Cléo', 'Eva', 'Fred', 'Hal', 'Ian']
+['Ana', 'Eva', 'Zelda', 'Gus'] actifs ['Gus', 'Ana', 'Eva']
+sans Hal ['Bob', 'Dan', 'Gus', 'Ana', 'Cléo', 'Eva', 'Fred', 'Ian']
+[('Ana', None), ('Eva', None), ('Zelda', None), ('Gus', None), ('Jeanne', 1), ('Théo', 1), ('Lina', 1), ('Paul', 1)]
+perso ['Ana', 'Eva', 'Zelda', 'Gus'] ['hal']
+ jour 1 7 égalité: [] []
+ jour 2 6 égalité: [] []
+ jour 3 5 égalité: [] []
+ jour 4 4 égalité: ['Secret, pour toi Il reste autant de loups que d’autres joueurs (2 contre 2). La partie continue, sauf si vous arrêtez là.'] ['Donner la victoire aux loups']
+fin fin Les loups-garous [('Ana', 'loup'), ('Eva', 'voyante'), ('Zelda', 'sorciere'), ('Gus', 'loup'), ('Jeanne', 'villageois'), ('Théo', 'villageois'), ('Lina', 'chasseur'), ('Paul', None)]
+Montrer à toute la table | L’image de la victoire |  | Les loups-garous |  | gagnent la partie |  | Mardi 30 décembre 2025 | 8 joueurs, 4 nuits |  | Écrire un mémo pour « 0 []
+fichier 15010 ['carnet', 'date', 'partie', 'maison', 'hist', 'perso', 'photos']
+Restaurer cette sauvegarde ? |  | Faite le 30 décembre 2025. |  | Une partie terminée avec 8 joueurs | 9 parties dans l’historique | 2 compos gardées | 4 joueurs habitués |  | Ce qui est déjà sur ce téléphone est gardé. |  | Restaurer | Annuler
+Restauré : 9 parties dans l’historique, la partie en cours, 2 compos, 4 joueurs de tes habitués.
+{'plus': ['Ana', 'Eva', 'Zelda', 'Gus'], 'moins': ['hal'], 'compos': [{'id': 1767052800000, 'n': 'Compo à 8', 'c': {'loup': 2, 'voyante': 1, 'sorciere': 1, 'chasseur': 1, 'villageois': 2, 'cupidon': 1}, 'm': []}, {'id': 1767052800000, 'n': 'Soirée à sept', 'c': {'loup': 2, 'voyante': 1, 'sorciere': 1, 'chasseur': 1, 'villageois': 2}, 'm': []}]} []
